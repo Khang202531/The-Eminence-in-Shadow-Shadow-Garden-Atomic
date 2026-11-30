@@ -8,6 +8,8 @@
 🌐 **Language / 言語切替**: **🇯🇵 日本語 Wiki (現在)** ｜ **[🇺🇸 English Wiki (Switch to English)](Home-EN.md)**
 </div>
 
+**[v1.1.0 Beta Wiki（日本語）](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic-Beta/blob/main/wiki/Home.md)**（Betaリポジトリの閲覧権限が必要です）
+
 ---
 
 ## 1.0.8の更新内容
