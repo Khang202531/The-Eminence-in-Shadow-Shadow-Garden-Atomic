@@ -1,0 +1,56 @@
+# Lore-Overpowered Preset (Classic v1.1.0 / Anime Power Scale)
+# Restores classic 1,000+ damage Atomics, 100% Slime Suit MP barrier, starter weapons, and high-tier bosses.
+# Copy to: <server_or_instance>/config/eminence_shadow-common.toml
+
+blastRadius = 96
+expandSpeed = 1.0
+blastDamage = 1000.0
+destroyBlocks = true
+blocksPerTick = 40000
+cooldownTicks = 600
+casterImmune = true
+crossModNonPlayerScale = 3.0
+bossPowerMultiplier = 2.0
+bossSingleHitDamageCapRatio = 0.2
+challengeModdedBosses = true
+clientAuraDensity = 1.0
+fastCraterMode = true
+maxConcurrentAtomics = 0
+simpleWeaponSkillsOnly = false
+possessedNaturalSpawn = true
+superSlimeBounceMultiplier = 2.2
+disabledSkills = []
+spawnBuildingNpcs = true
+starterOriginSelector = true
+starterGuideBook = true
+commonEnemiesNaturalSpawn = true
+
+# v1.1.1 Combat & PvP Controls
+playerSkillDamageMultiplier = 2.2
+pvpSkillDamageMultiplier = 0.5
+skillManaCostMultiplier = 0.75
+skillCooldownMultiplier = 0.75
+allowAtomicPvp = true
+atomicAllowedDimensions = []
+atomicSpawnProtectionRadius = 0
+
+# v1.1.1 Defense, Mana, Movement & Progression Controls
+slimeSuitMaxAbsorption = 1.0
+manaRegenMultiplier = 2.5
+enableShadowDash = true
+enableJustGuardParry = true
+enableShadowRankBonuses = true
+originGrantsStarterWeapons = true
+originGrantsStarterAttire = true
+requireShadowMasteryForOrbAtomic = false
+enableManaCompression = true
+
+# v1.1.1 Boss, Companion & World Limit Controls
+bossHealthMultiplier = 2.5
+bossPassiveRegenEnabled = true
+maxActiveBossesPerWorld = 0
+allowCompanionRecruitment = true
+maxCompanionsPerPlayer = 0
+companionDamageMultiplier = 1.25
+allowPossessedChurchSpawns = true
+bossSummonSpawnProtectionRadius = 0

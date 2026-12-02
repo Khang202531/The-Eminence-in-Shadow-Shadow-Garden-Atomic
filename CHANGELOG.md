@@ -1,19 +1,113 @@
-# Changelog — v1.0.8 & Previous Releases (Forge 1.20.1 & NeoForge 1.21.1)
+# Changelog — v1.1.1, v1.1.0, v1.0.8 & Previous Releases (Forge 1.20.1)
 
-## [1.0.8] - Demon Sword: Bloodfang, Lambda's Black Whip, Eta Eruption, Dimension Mana Fix & HUD Overhaul (Forge 1.20.1 & NeoForge 1.21.1)
+## [1.1.1] - Vanilla-Aligned Progression Rebalance & Extensive Server Configs (Forge 1.20.1)
+
+### English
+- **Vanilla-Aligned Combat & Progression Rebalance**:
+  - **Weapons (`6.0–12.0` Attack Damage & Rebalanced Skills)**: Aligned weapon damage cleanly above vanilla iron/diamond/netherite tiers without breaking survival combat — **Plain Sword / Crowbar (`6.0`) → Mithril Sword (`6.5`) → Zeta Dagger (`7.5`) → Eta (`8.0`) → Epsilon (`8.5`) → Gamma (`9.0`) → Alpha (`10.0`) → Delta (`10.5`) → Archetype Blade (`11.5`) → Jet-Black Sword (`12.0`)**. Skill projectiles, combos, and counters (Alpha, Beta Bow, Zeta Dagger, Atomic Sword, Black Slime Orb, and Kagemasu Relics) were rebalanced proportionally alongside cooldown scaling.
+  - **3-Tier Armor, Mana Shield & Parry Progression**: Separated defensive growth into three clear tiers: **Character Attire** (`11` Armor / `50%` Conductivity / `15%` max MP absorption) → **Member Slime Suit** (`15` Armor / `85%` Conductivity / `30%` max MP absorption) → **Slime Bodysuit** (`20` Armor, `2.0` Toughness, `0.1` Knockback Resistance / `99%` Conductivity / `55%` default max MP absorption, configurable via `slimeSuitMaxAbsorption`). Dynamic mana regen scales cleanly (`10 MP/s` base, `+50%` conductivity bonus, `15 MP/DMG` shield cost, proportional fall absorption, `+20 MP` Parry reward, `60%/50%/30%` Guard mitigation, `50%` Slime Barrier DR).
+  - **Early-Game Origin Progression**: `CharacterOrigin` passive bonuses now sit in a gentle survival range (`+50` to `+130` Max MP, `+1.0` to `+3.0 MP/s`), while starter weapons are disabled by default (`originGrantsStarterWeapons = false`) so claiming an Origin grants Character Attire (`originGrantsStarterAttire = true`) while players still progress toward weapons naturally (or can enable starter weapons via config).
+  - **Lord Shadow `400 HP` & Balanced Boss/Mob Ladder**: Anchored **Lord Shadow** (`shadow`) at **`400.0` Max HP** (`12.0` Armor / `12.0` ATK, phase armor `6–20` / ATK `7–20`, `80.0` single-hit cap) and recalibrated all 26 bosses and 17 Kagemasu archetypes (**Ragnarok `380`**, **Aurora `345`** strictly above **Fenrir `295`**, **Elisabeth `320`**, **Alpha `310`**, **John Smith `280`**, **Delta `260`**, **Zeta `220`**, **Epsilon `195`**, **Gamma `180`**, **Beta `160`**, **Eta `140`**), field mobs (**Bandit `20` / Bandit Archer `18` / Cult Acolyte `28` / Demon Possessed `60` / Shadow Garden Member `36–68`**), and Shadow Rank passive bonuses (`+3%` DMG, `+1.5%` mit up to `12%`, `+100 MP`, `+2 MP/s` per rank).
+  - **`I am Atomic.` Vanilla-Friendly Defaults**: Calibrated default blast power to **`200.0`** (`300.0` All-Range / `150.0` Archetype / `250.0` Catastrophe / `80.0` enemy / `300 MP` ally Recovery), **`48m`** default radius, and `1,200` tick (`60s`) cooldown, with full server customizability.
+- **23 New Server Configuration Options (`44` Total in `eminence_shadow-common.toml`) & 4 Server Presets**:
+  - **Skill, PvP & Atomic Rules**: `playerSkillDamageMultiplier`, `pvpSkillDamageMultiplier`, `skillManaCostMultiplier`, `skillCooldownMultiplier`, `allowAtomicPvp`, `atomicAllowedDimensions`, `atomicSpawnProtectionRadius`, plus tuned defaults (`crossModNonPlayerScale = 1.5`, `challengeModdedBosses = false`, `maxConcurrentAtomics = 1`, `bossPowerMultiplier` range widened to `0.25–10.0`).
+  - **Mana, Suit & Progression Rules**: `slimeSuitMaxAbsorption`, `manaRegenMultiplier`, `enableShadowDash`, `enableJustGuardParry`, `enableShadowRankBonuses`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `requireShadowMasteryForOrbAtomic`.
+  - **Boss, Companion & World Rules**: `bossHealthMultiplier`, `bossPassiveRegenEnabled`, `maxActiveBossesPerWorld`, `allowCompanionRecruitment`, `maxCompanionsPerPlayer`, `companionDamageMultiplier`, `allowPossessedChurchSpawns`, `bossSummonSpawnProtectionRadius`.
+  - **Multiplayer Sync (`SyncServerRulesPayload`)**: Expanded client synchronization to 6 fields (`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`).
+  - **Server Config Presets (`docs/server-presets/`)**: Updated `default`, `multiplayer-safe`, and `multiplayer-simple`, and added **`eminence_shadow-common.lore-overpowered.toml`** for servers wanting high-power anime/v1.1.0-style numbers.
+
+### 日本語
+- **バニラ準拠のゲーム進行・戦闘バランス全面見直し**:
+  - **武器性能（攻撃力 `6.0〜12.0` ＆ 技威力再調整）**: バニラの鉄〜ネザライト装備の進行を壊さず上位互換として気持ちよく機能する数値へ統一しました（**普通の剣 / バール `6.0` → ミスリル `6.5` → ゼータ `7.5` → イータ `8.0` → イプシロン `8.5` → ガンマ `9.0` → アルファ `10.0` → デルタ `10.5` → 開闢の漆黒剣 `11.5` → 漆黒の剣 `12.0`**）。アルファ剣・ベータ弓・ゼータ短剣・漆黒の剣・黒スライム球・カゲマス武器の全スキル威力・追撃・パリィ反撃・クールダウンも連動して再設計しています。
+  - **3段階防具・魔力変換シールド・パリィの段階成長**: 防具性能を3段階で明確に差別化しました（**キャラクター専用装束**: 防御 `11` / 伝導率 `50%` / MP吸収上限 `15%` → **一般隊員スライムスーツ**: 防御 `15` / 伝導率 `85%` / MP吸収上限 `30%` → **正規スライムスーツ**: 防御 `20`・タフネス `2.0`・ノックバック耐性 `0.1` / 伝導率 `99%` / MP吸収上限 `55%`（`slimeSuitMaxAbsorption` で変更可））。基本自然回復 `10/s`・伝導率回復ボーナス最大 `+50%`・シールド消費 `15 MP/DMG`・パリィ回復 `+20 MP`・スライムガード軽減 `60%/50%/30%`・スライム防壁 `50%` 軽減へ調整しています。
+  - **序盤起源選択のバニラ調和**: 16起源のパッシブ補正を控えめな数値（`+50〜+130 MP`、`+1.0〜+3.0 MP/s`）に抑え、既定では**専用装束のみ配布**（`originGrantsStarterAttire = true`, `originGrantsStarterWeapons = false`）とすることで、序盤の武器クラフト・探索価値を残しました（Config で武器配布有効化も可）。
+  - **シャドウ `400 HP` 基準＆全26体ボス・雑魚・Rank補正の再構築**: **頂点ボス「シャドウ」** を **`400.0 HP`**（基礎防御 `12`・攻撃 `12`、覚醒段階防御 `6〜20` / 攻撃 `7〜20`、単発上限 `80.0`）へ調整し、全26体ボス（**ラグナロク `380`**・**アウロラ `345`** ＞ **フェンリル `295`**・**エリザベート `320`**・**アルファ `310`**・**ジョン・スミス `280`**・**デルタ `260`**・**ゼータ `220`**・**イプシロン `195`**・**ガンマ `180`**・**ベータ `160`**・**イータ `140`**）、雑魚敵（**山賊 `20`・弓兵 `18`・教団員 `28`・悪魔憑き `60`・一般隊員 `36〜68`**）、仲間火力、およびシャドウRank補正（1Rankあたり `+3%` ダメージ / `+1.5%` 軽減（最大 `12%`）/ `+100 MP` / `+2 MP/s`）を一貫見直しました。
+  - **`I am Atomic.` 既定値適正化**: 既定威力を **`200.0`**（All-Range `300.0` / Archetype `150.0` / Catastrophe `250.0` / Recovery 敵 `80.0`・味方 `+300 MP`）、既定半径 **`48m`**、クールダウン `1200 ticks (60秒)` へ引き下げ、サバイバルでの扱いやすさとサーバー安全性を両立しました。
+- **サーバー用コンフィグ23項目追加（全44項目・`eminence_shadow-common.toml`）＆ 4種プリセット**:
+  - **戦闘・PvP・Atomic 制限**: `playerSkillDamageMultiplier`、`pvpSkillDamageMultiplier`、`skillManaCostMultiplier`、`skillCooldownMultiplier`、`allowAtomicPvp`、`atomicAllowedDimensions`、`atomicSpawnProtectionRadius` を新設し、既存既定値（`crossModNonPlayerScale = 1.5`、`challengeModdedBosses = false`、`maxConcurrentAtomics = 1`、`bossPowerMultiplier` 範囲 `0.25〜10.0`）も調整しました。
+  - **魔力・スーツ・進行ルール**: `slimeSuitMaxAbsorption`、`manaRegenMultiplier`、`enableShadowDash`、`enableJustGuardParry`、`enableShadowRankBonuses`、`originGrantsStarterWeapons`、`originGrantsStarterAttire`、`requireShadowMasteryForOrbAtomic` を追加しました。
+  - **ボス・仲間・ワールド制限**: `bossHealthMultiplier`、`bossPassiveRegenEnabled`、`maxActiveBossesPerWorld`、`allowCompanionRecruitment`、`maxCompanionsPerPlayer`、`companionDamageMultiplier`、`allowPossessedChurchSpawns`、`bossSummonSpawnProtectionRadius` を追加しました。
+  - **クライアントルール同期拡張 (`SyncServerRulesPayload`)**: `simpleWeaponSkillsOnly`・`disabledSkills` に加え、`originGrantsStarterWeapons`・`originGrantsStarterAttire`・`enableShadowDash`・`skillManaCostMultiplier` の計6項目をログイン／リロード時に自動同期します。
+  - **サーバープリセット刷新 (`docs/server-presets/`)**: `default` / `multiplayer-safe` / `multiplayer-simple` の全44項目対応に加え、旧版相当の圧倒的原作無双設定に戻せる **`eminence_shadow-common.lore-overpowered.toml`** を新設しました。
+
+## [1.1.0] - 16-Origin Selection, Jet-Black Slime Orb, Shadow 1,000 HP Apex Rebalance, Race Villages & Official Character Art Overhaul (Forge 1.20.1)
+
+### English
+- **Demon Possessed encounters**. Each vanilla village church has an 80% chance to spawn one Possessed, including churches in existing worlds. Increased the chance in abandoned race villages from 65% to 90% and the natural spawn weight in dark areas from 10 to 30.
+- **16-Character Playable Origin Selection System (`origin_selector`, `CharacterOrigin`, `CharacterOriginTraits`, `CharacterSelectionScreen`)**:
+  - Receive the **Origin Selection Grimoire (`origin_selector`)** on first join when `starterOriginSelector = true`. Right-click it whenever you want to choose a character.
+  - Interactive UI displaying **all 16 playable Origins** (**Shadow, Alpha, Beta, Gamma, Delta, Epsilon, Zeta, Eta, John Smith, Victoria, Claire, Beatrix, Yukime, Aurora, Elisabeth, Fenrir**) with live 64×64 skin head portraits, rotating 3D full-body character model previews, signature weapon icons, and trait breakdowns.
+  - **Initial Starter Kit & Survival Anti-Duplication**: Selecting an Origin for the first time grants its 4-piece **Character Attire** set (`character_attire_helmet`, `character_attire_chestplate`, `character_attire_leggings`, `character_attire_boots`, `85%` Mana Conductivity, origin-tinted icons, 3D attire rendering) plus signature weapon(s). Reusing the Grimoire later in Survival switches Origin and re-attunes carried attire without duplicating weapons, while upgrading to Tier-2 Slime Bodysuit seamlessly preserves your chosen Origin and active traits.
+  - **Multiplayer Sync & 1st-Person Hand Morph**: Added `OpenOriginSelectionPayload`, `SelectOriginPayload`, `SyncPlayerAppearancePayload`, `PlayerAppearanceCache`, and `ClientPlayerMorphHooks` so vanilla player bodies and first-person arms (`RenderArmEvent`) morph across multiplayer clients.
+  - **Origin Traits, Companion Reactions & Admin Controls**: Added per-origin passive combat/mana traits (`CharacterOriginTraits`), origin-aware dialogue from `KagemasuHeroEntity` and `RaceVillagerEntity`, `/mana origin reset` & `/mana origin set <origin>` commands, and custom advancement `origin_awakened` (*A Shadow's New Path*).
+- **Jet-Black Slime Orb (`black_slime_orb`) & Slime Equipment Expansion**:
+  - Added the spherical malleable black slime weapon (`BlackSlimeOrbItem`, `BlackSlimeShotEntity`, `BlackSlimeShotRenderer`) granting `+1,000` Max MP resonance, `+16.0 MP/s` regen, unlimited Shadow Dash (`Space × 2`), and 5 skills: **Finger Slime Bow** (tap `14.0` / charged `36.0` piercing shot), **Finger Rapid Shot** (5-bolt volley `10.0 × 5`), **Slime Tendril Lance** (14m pulling lance `34.0`), **Slime Shell** (Slime Barrier defense), and **`I am the All-Range Atomic.`** (`750 MP`, 125m radius `1,500` fixed DMG).
+  - Added **2-Tier Slime Suit Progression** (`member_slime_suit_*` 85% -> `slime_suit_*` 99%), **`mana_infused_slime`** (hold Right-Click on a plain Slime Ball for 3 seconds to charge it; the Jet-Black Slime Orb is crafted from 4 of them in a 2×2 grid), **`possessed_signal`**, **`slime_multitool`**, **`slime_dart`** (`SlimeDartEntity`), **`super_slime_block`** (`superSlimeBounceMultiplier = 2.2`, advancement `super_slime_bounce`), and **`skill_tuning_table`** (in-world `SimpleWeaponSkillsOnly` 3+1 skill mode tuning).
+  - Fixed `beta_bow` hand-transform orientation (`testBetaBowHandTransformOrientation`).
+- **Lord Shadow `1,000 HP` Apex Rebalance**:
+  - Anchored **Lord Shadow** (`shadow`) at **`1,000.0` Max HP** (`BOSS_MAX_HEALTH = 1000.0D`) as the strongest pinnacle entity across the entire mod.
+  - Systematically rebalanced all 26 bosses (e.g., Eta `300`, Gamma `420`, Beta `360`, Epsilon `460`, Zeta `520`, Delta `620`, Alpha `740`, John Smith `680`, Ragnarok `950`, Aurora `820`, Elisabeth `760`, Fenrir `700`), field mobs, player weapons, parry counters, Shadow Garden Rank bonuses, and `I am Atomic.` (`1,000` Normal / `1,500` All-Range / `1,250` Catastrophe / `750` Archetype).
+- **Worldgen Race Villages, Abandoned Ruins, Possessed Rescue, Field Enemies & `/shadowbuild`**:
+  - Added procedural **Beastkin Villages**, **Elf Villages**, and **Human Villages** (with **Abandoned Village** variants containing probability-spawned **Demon Possessed** `possessed` — a harmless, non-aggressive lump of flesh, `120 HP`).
+  - Added natural Overworld enemies: **`bandit`** (`28 HP`), **`bandit_archer`** (`24 HP`), and **`cult_acolyte`** (`40 HP`), plus racial villagers (`beastkin_villager`, `elf_villager`, `human_villager`) with 3D ears/tails (`RaceVillagerEarModel`).
+  - Hold `Right-Click` on a **Demon Possessed** for 5 seconds (no medicine needed; *I am Recovery Atomic.* also works) to harvest `mana_infused_slime` and purify her into an allied `shadow_garden_member` (including standard, `665`, `664`, and rare Numbers **Chi / Omega / Pi** with custom trades and `possessed_rescue` / `rare_member_rescued` advancements).
+  - Added 12 canonical `.nbt` building templates (`01_alexandria_sanctum` through `12_baron_kagenou_manor`) via `/shadowbuild place` with resident NPCs and `/shadowbuild undo`.
+- **Official Anime / Game / LN Faithful Character Art & Attire Overhaul**:
+  - Reconstructed canonical `64×64` skins, emissive `_glow.png` maps, and 3D attire atlases (`*_attire.png`) for **Aurora**, **Elisabeth**, **Fenrir**, **Ragnarok**, **Nelson**, and **Olivier** from official anime, mobile game (*Master of Garden*), light novel, and manga visuals:
+    - **Aurora**: Dark plum-violet asymmetrical hair with golden bundle cuffs veiling her left violet eye, diamond chest cutout, emerald pendant/waist clasp, sage-teal ruffled skirt cascade, double gold-pinstriped robe sleeves & matte dark pumps (also fixed `AuroraAttireModel` lower-skirt UV overlap).
+    - **Elisabeth**: Vibrant straight crimson-ruby hair with temple braid, dark side bows & twin chest locks, crimson eyes, porcelain shoulders with choker/sheer yoke, multi-tiered rose-magenta & burgundy gothic lolita dress, and dark burgundy tights/slippers.
+    - **Fenrir**: Serious youthful look with crimson eyes, long ash-silver-white hair with choppy cross-bangs & tied twin front side-locks, high white Cult collar over obsidian gold-filigreed uniform, white surcoat split, snow-white fur shoulder mantle & black-gold pauldrons.
+    - **Ragnarok**: Anime Season 2 *Black Rose Demon Beast* aesthetic — bone-ash horns & fanged skull jaw, obsidian chitin carapace, exposed crimson muscular striations, glowing indigo-violet chest/shoulder/wing eye-orbs, dorsal bone spines & blood-red claws.
+    - **Nelson**: Authentic shiny bald scalp with spiky ash-grey side/back hair & bushy moustache, wide white Archbishop vestments lined in deep teal & gold with puffy pleated white silk jabot (`bishop_mitre` UV kept transparent to expose his bald crown cleanly).
+    - **Olivier**: Pale butter-cream blonde bangs with bronze-gold & turquoise Sanctum forehead emblem, metallic cheek guards, azure eyes, black turtleneck, gold cuirass, dusty steel-blue pleated tunic skirt (black & gold border), white-inlaid gauntlets, bare thigh + garter + steel-blue knee greaves, and double gold-trimmed white cape.
+- **New Config Rules (`eminence_shadow-common.toml`) & Advancements**:
+  - Added synced & worldgen config options (`simpleWeaponSkillsOnly`, `possessedNaturalSpawn`, `superSlimeBounceMultiplier`, `disabledSkills`, `spawnBuildingNpcs`, `starterOriginSelector`, `commonEnemiesNaturalSpawn` — 21 total options) and expanded total advancements to **19 gameplay + 6 recipe-unlock** advancements.
+
+### 日本語
+- **悪魔憑きの出現条件を更新**。既存ワールドを含め、バニラ村の各教会で80%の確率で1体出現します。種族村の廃村では65%から90%に、暗所の自然湧きの重みは10から30に引き上げました。
+- **16キャラクター対応「転生選択の魔導書」起源選択＆専用装束システム (`origin_selector`, `CharacterOrigin`, `CharacterOriginTraits`, `CharacterSelectionScreen`)**:
+  - 初回参加時（`starterOriginSelector = true`）に**『転生選択の魔導書』(`origin_selector`)**を配布。好きなタイミングで右クリックすると選択画面が開きます。
+  - **全16キャラクター**（**シャドウ、七陰7名、ジョン・スミス、ウィクトーリア、クレア、ベアトリクス、ユキメ、アウロラ、エリザベート、フェンリル**）を `64×64` スキン顔アイコン・回転3D全身モデル・代表武器アイコン・特性一覧付きで選択可能。
+  - **初回配布＆サバイバル複製防止／Tier-2 継承**: 初回選択時のみ専用装束4部位（`character_attire_*`・魔力伝導率 `85%`・キャラ固有テーマ色アイコン・3D衣装モデル）と代表武器一式を配布。2回目以降のサバイバル再使用時は起源と所持装束の見た目・特性のみを安全に切り替え（武器複製を防止）、上位の正規 **スライムスーツ (`99%`)** へ強化した後も選択した起源の姿・固有特性を継承できます。
+  - **マルチプレイ外見同期＆一人称腕置換**: `OpenOriginSelectionPayload` / `SelectOriginPayload` / `SyncPlayerAppearancePayload` / `PlayerAppearanceCache` / `ClientPlayerMorphHooks` により、マルチサーバーでも他プレイヤーの外見・3D衣装および一人称の手 (`RenderArmEvent`) を正確に置換同期。
+  - **固有特性・NPC反応・コマンド・進捗**: 各起源の戦闘/魔力特性 (`CharacterOriginTraits`)、仲間や種族村人の専用反応セリフ、`/mana origin reset`・`/mana origin set <origin>` コマンド、進捗 `origin_awakened`（**陰の始まりを継ぐ者**）を追加。
+- **丸い黒スライム武器『漆黒のスライム球』(`black_slime_orb`) ＆ スライム便利ギア・ブロック群**:
+  - 球状の純粋黒スライム武器 `BlackSlimeOrbItem`（`BlackSlimeShotEntity`）を実装。所持中に最大MP `+1,000`・回復 `+16.0/s`・無制限の瞬駆（`Space × 2`）が可能で、**① 指スライム弓**（タップ `14.0` / チャージ `36.0` 貫通弾）、**② 指連射弾幕**（`10.0 × 5`）、**③ スライム触手槍**（射程14m引き寄せ `34.0`）、**④ スライムシェル防御**（被ダメ75%減＋飛び道具遮断）、**⑤ `I am the All-Range Atomic.`**（`750 MP`・半径125m固定 `1,500` ダメージ）の5スキルを切り替えて発動可能。
+  - 2段階スーツ強化（`member_slime_suit_*` `85%` → `slime_suit_*` `99%`）、**『魔力を込めたスライム』**（スライムボールを右クリック長押し3秒でチャージ。4個を2×2でクラフトして漆黒のスライム球に）、**『教団反応の共鳴札』**、**『スライムマルチツール』**、**『スライムダート』**、**『スーパースライムブロック』**（`2.2倍` 跳躍・落下ダメ無効・進捗 `super_slime_bounce`）、**『スキル調整台』**（ゲーム内 `SimpleWeaponSkillsOnly` 簡略モード切替）を追加し、ベータ弓の構え向き（`testBetaBowHandTransformOrientation`）も修正。
+- **最高峰「シャドウ `HP 1,000`」基準の全体バランス全面再設計**:
+  - **陰の実力者「シャドウ」** を最大体力 **`1,000.0`**（`BOSS_MAX_HEALTH = 1000.0D`）の最上位基準に据え、全26体ボス（イータ `300`・ガンマ `420`・ベータ `360`・イプシロン `460`・ゼータ `520`・デルタ `620`・アルファ `740`・ジョン・スミス `680`・ラグナロク `950`・アウロラ `820`・エリザベート `760`・フェンリル `700` 等）・通常敵・全武器スキル・パリィ・格付けRank補正・`I am Atomic.`（通常 `1,000` / All-Range `1,500`）の戦闘数値を一貫調整。
+- **種族村・廃村・悪魔憑き救出・雑魚敵＆ `/shadowbuild` 12種建築システム**:
+  - オーバーワールドに **獣人村・エルフ村・人間の村** および **廃村**（確率で無害な肉塊 **悪魔憑き** `possessed` が佇む）がランダム生成。各種族村人（`beastkin_villager` / `elf_villager` / `human_villager`）には3D獣耳・尻尾/エルフ耳モデル（`RaceVillagerEarModel`）を実装。
+  - 一般敵として **山賊 (`bandit`)**・**山賊弓兵 (`bandit_archer`)**・**ディアボロス教団員 (`cult_acolyte`)** が自然湧き。
+  - **悪魔憑き救出ループ**: 攻撃も暴走もしない肉塊の **悪魔憑き (`120 HP`)** を **右クリック長押し（5秒）**（薬は不要・*Recovery Atomic* でも可）で治療すると **`魔力を込めたスライム`** をドロップし、`shadow_garden_member`（一般・665・664・希少ナンバーズ **カイ / オメガ / パイ**）へと浄化仲間化（専用取引・進捗 `possessed_rescue` / `rare_member_rescued` 対応）。
+  - 全12種の原作建築 `.nbt`（`01_alexandria_sanctum`〜`12_baron_kagenou_manor`）を配置／戻せる `/shadowbuild place`・`/shadowbuild undo`（NPC自動配置対応）を収録。
+- **公式アニメ／ゲーム／原作準拠キャラクターテクスチャ＆3D衣装の全面再現**:
+  - 公式アニメーション・『カゲマス』・原作小説/漫画版ビジュアルに基づき、**アウロラ・エリザベート・フェンリル・ラグナロク・ネルソン・オリヴィエ** の `64×64` スキン、発光マップ (`_glow.png`)、および 3D 衣装アトラス (`*_attire.png`) を再構築：
+    - **アウロラ**: 左目（紫瞳）を前髪で半遮蔽した暗紫ロング＆金髪留めカフ、首エメラルドペンダント、金縁ひし形胸元カットアウト、エメラルド腰飾り、セージ系グリーンの多層フリル＆黒コート（`AuroraAttireModel` 背面スカートの UV 重複も修正）。
+    - **エリザベート**: 編み込み・黒リボン・胸元垂れ毛を備えた艶のある深紅ロング、紅瞳、肩出し黒チョーカー＆透けヨーク、ローズマゼンタ縁のボルドーゴシックドレス＆濃ワインタイツ。
+    - **フェンリル**: 青年期の鋭い紅瞳、不揃い前髪と胸元ツインお下げの銀白長髪、黒金コート下の白立ち襟＆白内裾、雪白の毛皮肩マント＆黒金肩当て。
+    - **ラグナロク**: アニメ2期『黒薔薇の悪魔』準拠の灰白色の角・牙付き頭骨顔・漆黒キチン装甲・露出紅筋繊維・胸/肩/翼の青紫発光目玉オーブ・背骨突起＆血紅鉤爪。
+    - **ネルソン**: 光沢のあるスキンヘッド・逆立つ灰白側頭部・太眉＆口髭に、白地＋深青緑裏地＆帯・金装飾・白プリーツジャボの大司教法衣（偽司教帽 UV を透過化しスキンヘッドを露出）。
+    - **オリヴィエ**: ペールブロンド切り揃え前髪＋聖域ターコイズ金額装飾＋金属頬当て＋青瞳に、黒ハイネック・金胸当て・ダスティスチールブルーのスカート（黒×二重金裾）・黒白籠手・ガーター＆青銀膝当てブーツ・二重金縁白マント。
+- **新規コンフィグ7項目 ＆ 進捗拡張**:
+  - `eminence_shadow-common.toml` に7種の新設定（計21項目、`simpleWeaponSkillsOnly`・`disabledSkills` のサーバー同期対応を含む）を追加し、進捗を **ゲームプレイ19種＋レシピ自動解放6種** へ拡張。
+
+---
+
+## [1.0.8] - Demon Sword: Bloodfang, Lambda's Black Whip, Eta Eruption, Dimension Mana Fix & HUD Overhaul (Forge 1.20.1)
 
 ### English
 - **Demon Sword: Bloodfang (`fenrir_katana`) Odachi Overhaul & Blade Orientation Fix**:
   - Investigated Utsusemi sword orientation (first-person and third-person) alongside canon **Demon Sword: Bloodfang**, and rebuilt `build_fenrir_katana()` as a towering fiery blood-red odachi (`2.305` model units, `4.35` blocks world 3rd-person length exceeding wielder height, `652` base faces / `252` glow faces, `display_overrides` support in `write_item_obj_json()`).
   - Corrected `+X` upper-edge curvature (*sori* `0.000 -> +0.242`) so the glowing crimson cutting edge and flame surges sit cleanly on the upper side and the obsidian spine on the `-X` lower side across both 1st-person (`[2.4, 3.8, 0.20]`) and 3rd-person views, with GUI scale `0.68`.
-  - Kept registry ID `fenrir_katana` (`29.5D` total damage) with expanded odachi reach (`extraReach` `0.95D -> 1.55D`, exposed via `getExtraReach()`), added critical hit 2-stack Bleed + flame spark particles, added a `2.15F` blood-flame odachi slash (`22.0F`) to Skill 1 (`Bloodfang Locust Shell`) alongside 5 homing `UtsusemiSwordEntity` blades, added flame aura to Skill 2 (`Atomic Locust Shell`), and added a directed `2.10F` wave (`34.0F`) alongside 5 homing blades for `KagemasuHeroEntity` (`FENRIR`).
+  - Kept registry ID `fenrir_katana` (`29.5D` total damage) with expanded odachi reach (`extraReach` `0.95D -> 1.55D`, exposed via `getExtraReach()`), added critical hit 2-stack Bleed + flame spark particles, added a `2.15F` blood-flame odachi slash (`22.0F`) to Skill 1 (`Bloodfang Utsusemi`) alongside 5 homing `UtsusemiSwordEntity` blades, added flame aura to Skill 2 (`Atomic Utsusemi`), and added a directed `2.10F` wave (`34.0F`) alongside 5 homing blades for `KagemasuHeroEntity` (`FENRIR`).
   - Updated EN/JA names, lore, passive text, and summon dialogue to canon `Demon Sword: Bloodfang`.
 - **GUI / HUD Z-Order Above Chat Screen (`ChatScreen`)**:
   - Updated `ManaHudOverlay` (`HUD_Z_OFFSET = 500.0F`) and `AtomicClientEffects` (`ATOMIC_OVERLAY_Z_OFFSET = 400.0F`) with `ScreenEvent.Render.Post` hooks so the mana HUD and Atomic overlays render above the chat GUI rather than being obscured behind `ChatScreen`.
 - **Bilingual EN/JA Canon Terminology & Translation Review**:
-  - Reviewed and unified `en_us.json` and `ja_jp.json` while maintaining 100% key parity: `Mitsugoshi Trading Co.` / `ミツゴシ商会`, `Bushin Festival` / `武神祭`, Mob-Fu techniques, `Diablos` / `Cult of Diablos`, `Mundane Mann`, `Lord Shadow`, `The Chronicles of Master Shadow`, `Velgalta`, `Thirteen Nightblades`, `Bloodfang Locust Shell`, `Atomic Locust Shell`, `I am Atomic.`, and related skill/dialogue/lore strings.
+  - Reviewed and unified `en_us.json` and `ja_jp.json` while maintaining 100% key parity: `Mitsugoshi Trading Co.` / `ミツゴシ商会`, `Bushin Festival` / `武神祭`, Mob-Fu techniques, `Diablos` / `Cult of Diablos`, `Mundane Mann`, `Lord Shadow`, `The Chronicles of Master Shadow`, `Velgalta`, `Thirteen Nightblades`, `Bloodfang Utsusemi`, `Atomic Utsusemi`, `I am Atomic.`, and related skill/dialogue/lore strings.
 - **Lambda's Black Whip (`lambda_whip`)**:
-  - Implemented `ModItems.LAMBDA_WHIP` (`KagemasuRelicSwordItem.RelicTheme.LAMBDA_WHIP`: `+20.5F` bonus damage, `-1.80F` attack speed, `extraReach = 2.25D`, `0.08D` speed bonus), glowing 3D model (`build_lambda_whip`, `EminenceItemRenderer`), crafting recipe (`lambda_whip.json`), sword tag (`swords.json`), advancement unlock (`netherite_relic_weapons.json`), Creative tab entry, and `KagemasuHeroEntity` (`LAMBDA`) weapon assignment.
+  - Implemented `ModItems.LAMBDA_WHIP` (`KagemasuRelicSwordItem.RelicTheme.LAMBDA_WHIP`: `+20.5F` bonus damage, `-1.80F` attack speed, `extraReach = 2.25D`, `0.08D` speed bonus), glowing 3D model (`build_lambda_whip`, `EminenceItemRenderer`), crafting recipe (`lambda_whip.json`), sword tag (`data/minecraft/tags/items/swords.json`), advancement unlock (`netherite_relic_weapons.json`), Creative tab entry, and `KagemasuHeroEntity` (`LAMBDA`) weapon assignment.
   - Added Bleed/Blindness/Weakness melee lashes, Skill 1 **Battle Command** (pulling slime spear + AoE damage/debuffs + ally heal/Strength rally), and Skill 2 **Raging Whip** (triple sweeping slashes + twin pulling spears + Daraku/Bleed/Blindness + ally heal/Strength/Speed/Absorption).
 - **Eta's Slime Ground-Eruption & Overhead Falling Swords (`EtaSlimeSwordEntity`)**:
   - Added `EtaSlimeSwordEntity` & `EtaSlimeSwordRenderer` (`GROUND_SWORD_COUNT = 5`, `AWAKENED_SWORD_COUNT = 7`, `POOL_SPREAD_TICKS = 12`, `LAUNCH_UPWARD_VELOCITY = 1.05D`, `OVERHEAD_DROP_HEIGHT = 7.0D`): spreads a slime pool beneath enemies, erupts upward slime swords to launch them into the air, and drops summoned swords from overhead.
@@ -21,11 +115,10 @@
 - **Aurora Increased Red Mana Orbs & Glow Halo**:
   - Increased red mana orb counts in `AuroraMagicAttackEntity` (`PLAYER_RED_ORB_COUNT = 5`, `BOSS_SPECIAL_ORB_COUNT = 5`, `BOSS_ULTIMATE_ORB_COUNT_PHASE1 = 6`, `BOSS_ULTIMATE_ORB_COUNT_AWAKENED = 8`) and added an outer glow halo in `AuroraMagicAttackRenderer`.
 - **3D Model Asset Hygiene**:
-  - Removed AI-generator metadata comments across `.obj` / `.mtl` files generated by `tools/generate_3d_objects.py` for clean collaborator handoff.
-- **Dimension-Change Mana Cap & Slime Suit Disguise Fix**:
-  - **Forge 1.20.1 (`PlayerManaCapabilitySlot`, `ModCapabilities`, `PlayerMana`, `SlimeArmorEvents`)**: Fixed `PlayerManaProvider` returning an invalidated `LazyOptional` after dimension transfers (Nether / End return) and respawn `reviveCaps()` by backing it with `PlayerManaCapabilitySlot` and guarding `AttachCapabilitiesEvent<Entity>` against duplicate attachment.
-  - **NeoForge 1.21.1 (`ModAttachments`, `ModCapabilities`, `PlayerMana`, `SlimeArmorEvents`)**: Fixed dimension transitions and respawn cloning (`ModAttachments.MANA` with `copyOnDeath()` and `ModCapabilities.onPlayerClone`) so Max MP no longer resets to `1,000` or locks `V`-key Civilian Disguise toggling.
-  - Preserved Slime Bodysuit piece count, held-weapon Max MP / regeneration resonance bonuses, and `V`-key Civilian Disguise state across NBT serialization (`serializeNBT`/`deserializeNBT`), network sync (`syncFrom`), server clones (`resetTransientStateAfterClone`), client clones (`ClientPlayerNetworkEvent.Clone`), and dimension transitions (`SlimeArmorEvents.refreshAndSyncMana`).
+  - Removed unused comments from the OBJ and MTL model files.
+- **Dimension-Change Mana Cap & Slime Suit Disguise Fix (`PlayerManaCapabilitySlot`, `ModCapabilities`, `PlayerMana`, `SlimeArmorEvents`)**:
+  - Fixed `PlayerManaProvider` returning an invalidated `LazyOptional` after dimension transfers (Nether / End return) and respawn `reviveCaps()` by backing it with `PlayerManaCapabilitySlot` and guarding `AttachCapabilitiesEvent<Entity>` against duplicate attachment.
+  - Preserved Slime Bodysuit piece count, held-weapon Max MP / regeneration resonance bonuses, and `V`-key Civilian Disguise state across NBT serialization (`deserializeNBT`), network sync (`syncFrom`), server clones (`resetTransientStateAfterClone`), client clones (`ClientPlayerNetworkEvent.Clone`), and dimension transitions (`SlimeArmorEvents.refreshAndSyncMana`).
 - **Ergonomic HUD & Screen FX Overhaul (`ManaHudOverlay`, `AtomicClientEffects`)**:
   - Enforced WCAG 2.1 AAA (>= 7:1) contrast ratios (`ensureMinContrastOnDark`), toned border colors, compact obsidian cards, responsive layout calculation (`computeLayout`) avoiding offhand hotbar and subtitle overlaps across GUI scales, side-by-side Tactical Action row with Alpha Dash recharge stripe, Eta Target HP bar with zero-overlap Target Marks pill, and concise EN/JA HUD labels.
   - Replaced harsh 6px solid Atomic Mist/Barrier screen borders with a 3-step soft edge vignette, eased pre-detonation blackout alpha (`0.98F -> 0.86F`), and capped release flash alpha (`0.72F`).
@@ -42,7 +135,7 @@
 - **GUI / HUD の最前面描画（チャット欄による被り防止）**:
   - `ManaHudOverlay`（`HUD_Z_OFFSET = 500.0F`）および `AtomicClientEffects`（`ATOMIC_OVERLAY_Z_OFFSET = 400.0F`）に `ChatScreen` 表示中の `ScreenEvent.Render.Post` 描画と Z オフセットを実装し、チャット画面の下に埋もれないよう最前面へ引き上げ。
 - **日英翻訳・原作固有名詞の全面見直し（キー 100% 一致維持）**:
-  - `en_us.json` / `ja_jp.json` のキー完全一致を保ったまま、原作各言語版の公式表記を精査・統一（`ミツゴシ商会`、`武神祭`、モブ式奥義、`Diablos` / `Cult of Diablos`、`Mundane Mann`、`Lord Shadow`、`The Chronicles of Master Shadow`、`Velgalta`、`Thirteen Nightblades`、`空蝉の血牙` / `Bloodfang Locust Shell`、`空蝉の亜斗美吊苦` / `Atomic Locust Shell`、`I am Atomic.` など）。
+  - `en_us.json` / `ja_jp.json` のキー完全一致を保ったまま、原作各言語版の公式表記を精査・統一（`ミツゴシ商会`、`武神祭`、モブ式奥義、`Diablos` / `Cult of Diablos`、`Mundane Mann`、`Lord Shadow`、`The Chronicles of Master Shadow`、`Velgalta`、`Thirteen Nightblades`、`Bloodfang Utsusemi`、`Atomic Utsusemi`、`I am Atomic.` など）。
 - **ラムダの黒鞭（`lambda_whip`）の実装**:
   - `ModItems.LAMBDA_WHIP`（`KagemasuRelicSwordItem.RelicTheme.LAMBDA_WHIP`: 攻撃補正 `+20.5F`、攻撃速度 `-1.80F`、`extraReach = 2.25D`、移動速度 `+0.08D`）、発光 3D モデル（`build_lambda_whip` / `EminenceItemRenderer`）、クラフトレシピ（`lambda_whip.json`）、剣タグ（`swords.json`）・レシピ解放進捗（`netherite_relic_weapons.json`）・クリエイティブタブ登録、`KagemasuHeroEntity`（`LAMBDA`）装備設定を追加。
   - 通常攻撃で出血（クリティカル時は暗闇・弱体化追加）、スキル 1「バトルコマンド」（引き寄せスライム鞭槍＋範囲出血/暗闇/弱体化＋味方回復・攻撃上昇）、スキル 2「レイジングウィップ」（3 連斬撃＋引き寄せ双槍＋出血/堕落/暗闇＋味方全体回復・攻撃/俊敏/衝撃吸収バフ）を実装。
@@ -52,11 +145,10 @@
 - **アウロラの魔力の塊（赤い魔力オーブ）増加と発光輪強化**:
   - `AuroraMagicAttackEntity` の赤い魔力オーブ生成数を増加（`PLAYER_RED_ORB_COUNT = 5`、`BOSS_SPECIAL_ORB_COUNT = 5`、`BOSS_ULTIMATE_ORB_COUNT_PHASE1 = 6`、`BOSS_ULTIMATE_ORB_COUNT_AWAKENED = 8`）し、`AuroraMagicAttackRenderer` に外周ハロー（光環）描画を追加。
 - **3D モデルメタデータの整理（モデラー共有対応）**:
-  - `tools/generate_3d_objects.py` から出力される `.obj` / `.mtl` 内の AI 生成メタコメントを削除・再生成。
+  - OBJ・MTLモデルファイルから不要なコメントを削除。
 - **別ディメンション移動時のマナ上限固定＆スライムスーツ偽装不具合の修正**:
-  - **Forge 1.20.1**: `PlayerManaCapabilitySlot` 導入と `AttachCapabilitiesEvent` 二重登録ガードにより、ネザー／エンド往復やリスポーン（`reviveCaps()`）後に `LazyOptional` が無効化される不具合を修正。
-  - **NeoForge 1.21.1**: `ModAttachments.MANA`（`copyOnDeath()`）と `ModCapabilities.onPlayerClone` の状態整合を整備。
-  - `serializeNBT` / `deserializeNBT` / `syncFrom` / `resetTransientStateAfterClone` / `ClientPlayerNetworkEvent.Clone` / `SlimeArmorEvents.refreshAndSyncMana` を整備し、スライムスーツ部位ボーナス・武器共鳴ボーナス・`V` キー日常服偽装状態をディメンション移動や死亡リスポーン後も正確に復元・即時同期。
+  - `PlayerManaCapabilitySlot` 導入と `AttachCapabilitiesEvent` 二重登録ガードにより、ネザー／エンド往復やリスポーン（`reviveCaps()`）後に `LazyOptional` が無効化され、最大 MP が `1,000` に固定されたり `V` キーでの日常服偽装切替が効かなくなる不具合を修正。
+  - `deserializeNBT` / `syncFrom` / `resetTransientStateAfterClone` / `ClientPlayerNetworkEvent.Clone` / `SlimeArmorEvents.refreshAndSyncMana` を整備し、スライムスーツ部位ボーナス・武器共鳴ボーナス・偽装状態をディメンション移動や死亡リスポーン後も正確に復元・即時同期。
 - **HUD / 画面エフェクトの視認性・操作性全面改善（WCAG AAA 高コントラスト＆非重畳レイアウト）**:
   - `ManaHudOverlay` で WCAG 2.1 AAA 基準（コントラスト比 7:1 以上：`ensureMinContrastOnDark`）の配色・境界線トーン制御・コンパクトカード化・GUI スケール／オフハンド／字幕との重なりを回避するレスポンシブ配置（`computeLayout`）・アルファ剣「連閃」チャージバー・イータ解析対象 HP バー・重なりなしの刻印ピルを実装し、EN/JA の HUD 表示文言も簡潔化。
   - `AtomicClientEffects` の霧化／スライム防壁の 6px 単色ベタ枠を 3 段階ソフトビネットへ刷新し、Atomic 解放直前の暗転アルファ（`0.98F -> 0.86F`）および閃光最大アルファ（`0.72F`）を緩和して目の疲労を軽減。
@@ -66,7 +158,7 @@
 
 ---
 
-## [1.0.7] - Zenith Atomic Overhaul, Utsusemi Homing Blades & Dragon, Aurora Blood Magic & Balance (Forge 1.20.1 & NeoForge 1.21.1)
+## [1.0.7] - Zenith Atomic Overhaul, Utsusemi Homing Blades & Dragon, Aurora Blood Magic & Balance (Forge 1.20.1)
 
 ### English
 - **Skyward "I am Atomic" (`CAST_MODE_ZENITH`) Overhaul**:

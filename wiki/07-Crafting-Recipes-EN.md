@@ -1,30 +1,42 @@
-# 07. Complete 52 Crafting Recipes Reference
+# 07. Complete 64 Crafting Recipes Reference
 
 🌐 **Language / 言語切替**: **[🇯🇵 日本語版はこちら](07-Crafting-Recipes.md)** ｜ **🇺🇸 English (Current)**
 
-[⬅ Prev: 06. All 26 Bosses & Companions](06-Bosses-and-Companions-EN.md) ｜ [🏠 English Wiki Home](Home-EN.md) ｜ [Next: 08. Advancements, Commands & Config ➔](08-Commands-Config-and-Advancements-EN.md)
+[⬅ Prev: 06. All 26 Bosses, World Mobs & Allies](06-Bosses-and-Companions-EN.md) ｜ [🏠 English Wiki Home](Home.md) ｜ [Next: 08. Advancements, Commands & Config ➔](08-Commands-Config-and-Advancements-EN.md)
 
 ---
 
-All 52 survival crafting recipes automatically unlock in the vanilla Recipe Book via data-driven recipe advancements (`advancements/recipes/*.json`) as soon as you pick up their core materials (`Slimeball`, `Iron Ingot`, `Amethyst Shard`, `Netherite Ingot`, or `Cocoa Beans`), and are fully viewable in **JEI (Just Enough Items)**.
+All 64 survival crafting recipes automatically unlock in the vanilla Recipe Book via 6 data-driven recipe advancements (`advancements/recipes/*.json`) as you obtain key materials (`Mana-Infused Slime`, `Slimeball`, `Iron Ingot`, `Amethyst Shard`, `Netherite Ingot`, or `Cocoa Beans`), and are fully viewable in **JEI (Just Enough Items)**.
 
 ---
 
-## 1. Slime Bodysuit Armor (4 Recipes)
+## 1. Slime Armor Sets (Tier-1 Operative Suit 4 + Tier-2 Slime Bodysuit Upgrade 4)
 
-| Output Item | 3×3 Crafting Grid Layout | Total Materials Required |
+| Tier / Output Item | 3×3 Crafting Grid Layout | Total Materials Required |
 | :--- | :--- | :--- |
-| **Slime Bodysuit Hood**<br/>`slime_suit_helmet` | Top: `[Slimeball][Black Dye][Slimeball]`<br/>Mid: `[Slimeball][  Empty  ][Slimeball]` | 4× Slimeball<br/>1× Black Dye |
-| **Slime Bodysuit Coat**<br/>`slime_suit_chestplate` | Top: `[Slimeball][  Empty  ][Slimeball]`<br/>Mid: `[Slimeball][Black Dye][Slimeball]`<br/>Bot: `[Slimeball][Slimeball][Slimeball]` | 7× Slimeball<br/>1× Black Dye |
-| **Slime Bodysuit Leggings**<br/>`slime_suit_leggings` | Top: `[Slimeball][Black Dye][Slimeball]`<br/>Mid: `[Slimeball][  Empty  ][Slimeball]`<br/>Bot: `[Slimeball][  Empty  ][Slimeball]` | 6× Slimeball<br/>1× Black Dye |
-| **Slime Bodysuit Boots**<br/>`slime_suit_boots` | Mid: `[Black Dye][  Empty  ][Black Dye]`<br/>Bot: `[Slimeball][  Empty  ][Slimeball]` | 2× Slimeball<br/>2× Black Dye |
+| **[Tier-1] Operative Hood**<br/>`member_slime_suit_helmet` | Top: `[Mana Slime][Mana Slime][Mana Slime]`<br/>Mid: `[Mana Slime][Black Dye][Mana Slime]` | 5× Mana-Infused Slime<br/>1× Black Dye |
+| **[Tier-1] Operative Suit**<br/>`member_slime_suit_chestplate` | Top: `[Mana Slime][ Empty ][Mana Slime]`<br/>Mid: `[Mana Slime][Black Dye][Mana Slime]`<br/>Bot: `[Mana Slime][Mana Slime][Mana Slime]` | 7× Mana-Infused Slime<br/>1× Black Dye |
+| **[Tier-1] Operative Tights**<br/>`member_slime_suit_leggings` | Top: `[Mana Slime][Mana Slime][Mana Slime]`<br/>Mid: `[Mana Slime][Black Dye][Mana Slime]`<br/>Bot: `[Mana Slime][ Empty ][Mana Slime]` | 7× Mana-Infused Slime<br/>1× Black Dye |
+| **[Tier-1] Operative Boots**<br/>`member_slime_suit_boots` | Top: `[Mana Slime][Black Dye][Mana Slime]`<br/>Mid: `[Mana Slime][ Empty ][Mana Slime]` | 4× Mana-Infused Slime<br/>1× Black Dye |
+| **[Tier-2] Slime Bodysuit Hood**<br/>`slime_suit_helmet` | Top: `[Mana Slime][Amethyst][Mana Slime]`<br/>Mid: `[Crying Obs.][Operative Hood][Crying Obs.]` | 1× Operative Hood, 2× Mana-Infused Slime, 1× Amethyst Shard, 2× Crying Obsidian |
+| **[Tier-2] Slime Bodysuit Coat**<br/>`slime_suit_chestplate` | Top: `[Amethyst][Crying Obs.][Amethyst]`<br/>Mid: `[Mana Slime][Operative Suit][Mana Slime]`<br/>Bot: `[Mana Slime][Crying Obs.][Mana Slime]` | 1× Operative Suit, 4× Mana-Infused Slime, 2× Amethyst Shard, 2× Crying Obsidian |
+| **[Tier-2] Slime Bodysuit Leggings**<br/>`slime_suit_leggings` | Top: `[Mana Slime][Amethyst][Mana Slime]`<br/>Mid: `[Crying Obs.][Operative Tights][Crying Obs.]`<br/>Bot: `[Mana Slime][ Empty ][Mana Slime]` | 1× Operative Tights, 4× Mana-Infused Slime, 1× Amethyst Shard, 2× Crying Obsidian |
+| **[Tier-2] Slime Bodysuit Boots**<br/>`slime_suit_boots` | Top: `[Amethyst][Operative Boots][Amethyst]`<br/>Mid: `[Mana Slime][Crying Obs.][Mana Slime]` | 1× Operative Boots, 2× Mana-Infused Slime, 2× Amethyst Shard, 1× Crying Obsidian |
 
 ---
 
-## 2. Weapons, Artifacts & Mitsugoshi Consumables (22 Recipes)
+## 2. Weapons, Artifacts, Guide Book, Rescue Gear & Mitsugoshi Items (30 Recipes)
 
 | Output Item & ID | 3×3 Crafting Grid (Top / Mid / Bot) or Shapeless Ingredients | Total Materials Required |
 | :--- | :--- | :--- |
+| **Jet-Black Slime Orb**<br/>`black_slime_orb` | `[Mana Slime][Mana Slime]`<br/>`[Mana Slime][Mana Slime]`<br/>*(2×2 crafting)* | 4× Mana-Infused Slime |
+| **Origin Selection Grimoire**<br/>`origin_selector` | `[ Empty ][Amethyst][ Empty ]`<br/>`[Mana Slime][ Book ][Mana Slime]`<br/>`[ Empty ][Gold Ingot][ Empty ]` | 2× Mana-Infused Slime, 1× Amethyst Shard, 1× Book, 1× Gold Ingot |
+| **Shadow Garden Chronicle**<br/>`shadow_chronicle` | **Shapeless Recipe** | 1× Book, 1× Coal |
+| **Cult Distress Seal**<br/>`possessed_signal` | `[ Empty ][Iron Ingot][ Empty ]`<br/>`[Amethyst][Slimeball][Amethyst]`<br/>`[ Empty ][Rotten Flesh][ Empty ]` | 1× Iron Ingot, 2× Amethyst Shard, 1× Slimeball, 1× Rotten Flesh |
+| **Super Slime Block ×4**<br/>`super_slime_block` | `[ Empty ][Mana Slime][ Empty ]`<br/>`[Mana Slime][Slime Block][Mana Slime]`<br/>`[ Empty ][Mana Slime][ Empty ]` | 4× Mana-Infused Slime, 1× Slime Block |
+| **Slime Resonance Tuning Table**<br/>`skill_tuning_table` | `[Mana Slime][Amethyst][Mana Slime]`<br/>`[Obsidian][Crafting Table][Obsidian]`<br/>`[Obsidian][Obsidian][Obsidian]` | 2× Mana-Infused Slime, 1× Amethyst Shard, 5× Obsidian, 1× Crafting Table |
+| **Slime Multitool**<br/>`slime_multitool` | `[Mana Slime][Mana Slime][Mana Slime]`<br/>`[ Empty ][Iron Ingot][Amethyst]`<br/>`[ Empty ][Iron Ingot][ Empty ]` | 3× Mana-Infused Slime, 2× Iron Ingot, 1× Amethyst Shard |
+| **Slime Dart ×16**<br/>`slime_dart` | Vertical: `[Amethyst]` / `[Mana Slime]` / `[Feather]` | 1× Amethyst Shard, 1× Mana-Infused Slime, 1× Feather |
 | **Archetype Shadow Blade**<br/>`archetype_slime_blade` | `[ Empty ][Nether Star][ Empty ]`<br/>`[Ender Pearl][Jet-Black Sword][Ender Pearl]`<br/>`[ Empty ][Slime Block][ Empty ]` | 1× Jet-Black Sword, 1× Nether Star, 2× Ender Pearl, 1× Slime Block |
 | **John Smith's Micro Steel Threads**<br/>`micro_threads` | `[ String ][Iron Ingot][ String ]`<br/>`[Slimeball][Amethyst Shard][Slimeball]`<br/>`[ String ][Iron Ingot][ String ]` | 4× String, 2× Iron Ingot, 2× Slimeball, 1× Amethyst Shard |
 | **Shadow's Encrypted Memo**<br/>`shadow_encrypted_memo` | `[ Empty ][Gold Ingot][ Empty ]`<br/>`[Amethyst Shard][ Paper ][Amethyst Shard]`<br/>`[ Empty ][Iron Ingot][ Empty ]` | 1× Gold Ingot, 2× Amethyst Shard, 1× Paper, 1× Iron Ingot |
@@ -98,4 +110,4 @@ All 18 extended-roster resonators share a common frame—**an `Ender Pearl` at T
 
 ---
 
-[⬅ Prev: 06. All 26 Bosses & Companions](06-Bosses-and-Companions-EN.md) ｜ [🏠 English Wiki Home](Home-EN.md) ｜ [🇯🇵 日本語版はこちら](07-Crafting-Recipes.md) ｜ [Next: 08. Advancements, Commands & Config ➔](08-Commands-Config-and-Advancements-EN.md)
+[⬅ Prev: 06. All 26 Bosses, World Mobs & Allies](06-Bosses-and-Companions-EN.md) ｜ [🏠 English Wiki Home](Home.md) ｜ [🇯🇵 日本語版はこちら](07-Crafting-Recipes.md) ｜ [Next: 08. Advancements, Commands & Config ➔](08-Commands-Config-and-Advancements-EN.md)

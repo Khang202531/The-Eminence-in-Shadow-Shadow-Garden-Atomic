@@ -2,7 +2,7 @@
 
 🌐 **Language / 言語切替**: **[🇯🇵 日本語版はこちら](02-Mana-and-Slime-Bodysuit.md)** ｜ **🇺🇸 English (Current)**
 
-[⬅ Prev: 01. Getting Started & Controls](01-Getting-Started-and-Controls-EN.md) ｜ [🏠 English Wiki Home](Home-EN.md) ｜ [Next: 03. Combat, Parry & Status Marks ➔](03-Combat-Parry-and-Status-Marks-EN.md)
+[⬅ Prev: 01. Getting Started & Controls](01-Getting-Started-and-Controls-EN.md) ｜ [🏠 English Wiki Home](Home.md) ｜ [Next: 03. Combat, Parry & Status Marks ➔](03-Combat-Parry-and-Status-Marks-EN.md)
 
 ---
 
@@ -12,60 +12,97 @@ Faithfully modeling the canon lore of *The Eminence in Shadow*—where ordinary 
 
 $$\text{Actual MP Cost} = \frac{\text{Base Skill MP Cost}}{\max(0.05,\ \text{Mana Conductivity } C)}$$
 
-- **Slime Bodysuit Conductivity $C_{\text{slime}}$ by Equipped Piece Count $N \in \{0, 1, 2, 3, 4\}$**:
-  $$C_{\text{slime}}(N) = 0.10 + (0.99 - 0.10) \times \frac{N}{4}$$
+- **3-Tier Armor Conductivity & Shield Absorption Caps**:
+  - **Character Attire (`character_attire_*`)**: **`+10.0%`** per piece (**`50%`** full 4-piece set, `+50 Max MP`/pc, `+0.5 MP/s`/pc, **`15%`** Mana Shield cap).
+  - **Tier-1 Operative Suit (`member_slime_suit_*`)**: **`+18.75%`** per piece (**`85%`** full 4-piece set, `+125 Max MP`/pc, `+1.5 MP/s`/pc, **`30%`** Mana Shield cap).
+  - **Tier-2 Slime Bodysuit (`slime_suit_*`)**: **`+22.25%`** per piece (**`99%`** full 4-piece set, `+250 Max MP`/pc, `+3.0 MP/s`/pc, default **`55%`** Mana Shield cap, configurable `0.0–1.0` via `slimeSuitMaxAbsorption`).
 - **Effective Conductivity $C_{\text{eff}}$ when Holding the *Mithril Sword***:
-  $$C_{\text{eff}} = \max(C_{\text{slime}}(N),\ 0.50)$$
+  $$C_{\text{eff}} = \max(C_{\text{armor}},\ 0.50)$$
 
-| Equipped Slime Suit Pieces | Mana Conductivity $C$ | Cost Multiplier (vs. Base) | Actual Cost of *"I am Atomic."* (Base 500 MP) | Actual Cost of Light Skills (Base 0.99 MP) |
+| Armor Tier / Pieces Equipped | Mana Conductivity $C$ | Cost Multiplier | Actual Cost of *"I am Atomic."* (Base 500 MP) | Actual Cost of Light Skills (Base 0.99 MP) |
 | :---: | :---: | :---: | :---: | :---: |
-| **0 Pieces (Unarmored / Normal Armor)** | **10%** (`0.1000`) | 10.00× (90% mana loss) | `5,000 MP` | `10 MP` |
-| **1 Piece** | **32%** (`0.3225`) | ~3.10× | `1,550 MP` | `3 MP` |
-| **0–1 Pieces + Mithril Sword** | **50%** (`0.5000`) | 2.00× | `1,000 MP` | `2 MP` |
-| **2 Pieces** | **55%** (`0.5450`) | ~1.83× | `917 MP` | `2 MP` |
-| **3 Pieces** | **77%** (`0.7675`) | ~1.30× | `651 MP` | `1 MP` |
-| **4 Pieces (Full Slime Bodysuit)** | **99%** (`0.9900`) | **1.01× (Only 1% loss)** | **`505 MP`** | **`1 MP`** |
+| **0 Pieces (Unarmored / Normal Armor)** | **10%** (`0.1000`) | 10.00× (90% loss) | `5,000 MP` | `10 MP` |
+| **1 Tier-2 Slime Suit Piece** | **32%** (`0.3225`) | ~3.10× | `1,550 MP` | `3 MP` |
+| **0–1 Pieces + Mithril Sword / 4 Character Attire** | **50%** (`0.5000`) | 2.00× | `1,000 MP` | `2 MP` |
+| **2 Tier-2 Slime Suit Pieces** | **55%** (`0.5450`) | ~1.83× | `917 MP` | `2 MP` |
+| **3 Tier-2 Slime Suit Pieces** | **77%** (`0.7675`) | ~1.30× | `651 MP` | `1 MP` |
+| **4 Tier-1 Pieces (Member Suit)** | **85%** (`0.8500`) | ~1.18× | `588 MP` | `1 MP` |
+| **4 Tier-2 Pieces (Full Slime Bodysuit)** | **99%** (`0.9900`) | **1.01× (Only 1% loss)** | **`505 MP`** | **`1 MP`** |
 
 ---
 
 ## 2. Dynamic Max MP & Mana Regeneration Scaling
 
-Your Maximum MP and natural regeneration rate (`MP/s`) scale dynamically in real time based on: **① Base Stats (`1,000 MP` / `20.0 MP/s`)**, **② Equipped Slime Bodysuit Pieces ($N_{\text{slime}}$)**, **③ Held Weapon Resonance**, and **④ Shadow Garden Ranking ($\text{Rank} \in [0, 8]$)**. Equipment resonance and your current MP fill percentage (`%`) persist cleanly across hotbar swaps, dimension transitions, and respawn.
+Your Maximum MP and natural regeneration rate (`MP/s`) scale dynamically in real time based on: **① Base Stats (`1,000 MP` / `10.0 MP/s`)**, **② Equipped Slime Bodysuit / Attire Pieces**, **③ Held Weapon Resonance**, **④ Shadow Garden Ranking ($\text{Rank} \in [0, 8]$)**, and **⑤ Active Character Origin Bonus**. Equipment resonance and your current MP fill percentage (`%`) persist cleanly across hotbar swaps, dimension transitions, and respawn.
 
-$$\text{Max MP} = 1,000 + 500 \times N_{\text{slime}} + \text{WeaponBonus} + 250 \times \text{Rank}$$
+$$\text{Max MP} = 1,000 + \text{ArmorBonus} + \text{WeaponBonus} + 100 \times \text{Rank} + \text{OriginBonus}$$
 
-$$\text{Base Regen (MP/s)} = 20.0 + 8.0 \times N_{\text{slime}} + \text{WeaponRegen} + 6.0 \times \text{Rank}$$
+$$\text{Base Regen (MP/s)} = 10.0 + \text{ArmorRegen} + \text{WeaponRegen} + 2.0 \times \text{Rank} + \text{OriginRegen}$$
 
 ### Weapon Resonance Bonuses ($\text{WeaponBonus}$ / $\text{WeaponRegen}$)
 - **Holding *Jet-Black Sword* (`atomic_sword`) in Main Hand or Offhand**:
-  - Max MP **`+2,000`** / Base Regeneration **`+28.0 MP/s`**
+  - Max MP **`+1,000`** / Base Regeneration **`+10.0 MP/s`**
+- **Holding *Jet-Black Slime Orb* (`black_slime_orb`) without *Jet-Black Sword***:
+  - Max MP **`+750`** / Base Regeneration **`+8.0 MP/s`**
 - **Holding Any Other Mod Skill Weapon (Seven Shadows weapons, *Archetype Shadow Blade*, Three Heroes weapons, etc.)**:
-  - Max MP **`+1,000`** / Base Regeneration **`+16.0 MP/s`**
+  - Max MP **`+500`** / Base Regeneration **`+5.0 MP/s`**
 
-### Conductivity Regeneration Amplification (Up to `+80%`)
-Higher Slime Bodysuit conductivity accelerates internal mana circulation, multiplying your base regeneration rate by up to **1.80× (+80%)**:
+### Conductivity Regeneration Amplification (Up to `+50%`)
+Higher Slime Bodysuit conductivity accelerates internal mana circulation, multiplying your base regeneration rate by up to **1.50× (+50%)**:
 
-$$\text{Effective Regen (MP/s)} = \text{Base Regen} \times \left(1.0 + 0.80 \times \frac{C - 0.10}{0.99 - 0.10}\right)$$
+$$\text{Effective Regen (MP/s)} = \text{Base Regen} \times \left(1.0 + 0.50 \times \frac{C - 0.10}{0.99 - 0.10}\right)$$
 
 ### State & Buff Regeneration Multipliers
 
 | State / Buff / Debuff | Regen Multiplier | Trigger Condition |
 | :--- | :---: | :--- |
-| **Full Slime Bodysuit Equipped (Passive)** | **$\times 1.80$** | Permanent resonance bonus at 99% Mana Conductivity |
-| **Meditation (Stationary Sneak) / Sleeping** | **$\times 2.50$** | Sneaking while standing completely still (velocity `< 0.001`) out of recent hit-stun, or sleeping in a bed |
+| **Full Slime Bodysuit Equipped (Passive)** | **$\times 1.50$** | Permanent resonance bonus at 99% Mana Conductivity |
+| **Meditation (Staged) / Sleeping** | **$\times 1.50 \rightarrow 2.00 \rightarrow 2.75$** | Stationary sneaking out of hit-stun (`×1.50` immediately → `×2.00` after 1s → `×2.75` Deep Meditation after 3s + `+8%/s` compression up to `50%`); sleeping uses `×2.00–2.75` immediately (`×1.15` extra for Shadow Origin) |
+| **Mana Compression (Tier 1 / Tier 2)** | **$\times 1.15$ / $\times 1.30$** | Active while Mana Compression is `40%+` (Tier 1) or `80%+` (Tier 2 Overdrive) |
 | **Chrono Burst** | **$\times 1.50$** | Active for 15 seconds (`300 ticks`) after casting *I am Archetype Atomic.* with the *Archetype Shadow Blade* |
 | **Steel Thread Mana Suppression** | **$\times 0.15$ (-85%)** | Inflicted for 6 seconds (`120 ticks`) by boss John Smith's Mana Disruption Wave |
-| **Companion Resonance Aura** | **`+2.5 MP/s` flat per ally** | Each recruited Shadow Garden companion within a 20m radius adds a flat `+2.5 MP/s` |
+| **Mana Burnout** | **$\times 0.50$ (-50%)** | Inflicted for 3 seconds (`60 ticks`) when Mana Shield shatters from MP depletion; instantly purged on Just-Guard Parry |
+| **Server Regen Multiplier (`manaRegenMultiplier`)** | **`0.1× – 5.0×`** | Global server multiplier in `eminence_shadow-common.toml` (default `1.0`) |
 
-### Quick Reference: MP Stats by Loadout & Rank
+### Quick Reference: MP Stats by Loadout & Rank (Base without Origin Bonus)
 
 | Player Loadout & Rank | Conductivity | Max MP | Active Natural Regen | Stationary Sneak Meditation Regen |
 | :--- | :---: | :---: | :---: | :---: |
-| Base State (No Suit, Unarmed, Rank 0) | `10%` | `1,000 MP` | `20.0 MP/s` | `50.0 MP/s` |
-| Full Slime Bodysuit Only (Unarmed, Rank 0) | `99%` | `3,000 MP` | `93.6 MP/s` | `234.0 MP/s` |
-| Full Suit + Seven Shadows Weapon (Rank 0) | `99%` | `4,000 MP` | `122.4 MP/s` | `306.0 MP/s` |
-| Full Suit + Jet-Black Sword (Rank 0) | `99%` | `5,000 MP` | `144.0 MP/s` | `360.0 MP/s` |
-| **Full Suit + Jet-Black Sword (Rank 8 Master)** | **`99%`** | **`7,000 MP`** | **`230.4 MP/s`** | **`576.0 MP/s`** |
+| Base State (No Suit, Unarmed, Rank 0) | `10%` | `1,000 MP` | `10.0 MP/s` | `20.0 MP/s` |
+| Full Slime Bodysuit Only (Unarmed, Rank 0) | `99%` | `2,000 MP` | `33.0 MP/s` | `66.0 MP/s` |
+| Full Suit + Seven Shadows Weapon (Rank 0) | `99%` | `2,500 MP` | `40.5 MP/s` | `81.0 MP/s` |
+| Full Suit + Jet-Black Sword (Rank 0) | `99%` | `3,000 MP` | `48.0 MP/s` | `96.0 MP/s` |
+| **Full Suit + Jet-Black Sword (Rank 8 Master)** | **`99%`** | **`3,800 MP`** | **`72.0 MP/s`** | **`144.0 MP/s`** |
+
+*(Plus `+50` to `+150` Max MP and `+1.0` to `+3.0 MP/s` base regen depending on your active Character Origin.)*
+
+---
+
+## 2.5 Mana Compression (Overdrive), Combat Circulation, Burnout & HUD Upgrades
+
+When `enableManaCompression = true` (default), mana behaves as a reactive combat-momentum resource rather than a passive battery.
+
+### Mana Compression (`0% – 100%`)
+Casting skills (`+6%–18%`), landing charged melee hits (`+8%` / crit `+14%`), absorbing combat hits (`+8%`), executing Just-Guard Parries (`+30%` / `+40%` on Burnout purge), infusing Slimeballs (`+6%`), or holding Deep Meditation for 3+ seconds (`+8%/s` up to `50%`) builds Mana Compression. After a `5.0s` (`100-tick`) grace window without gains, compression decays at `-10%/s`.
+
+| Compression Tier | Density Range | Skill Damage | Melee Damage | Skill MP Cost | Regen Multiplier | Shield Cost |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Tier 0 (Normal)** | `0% – 39%` | `1.00×` | `1.00×` | `1.00×` | `1.00×` | `15.0 MP / DMG` |
+| **Tier 1 (Compression I)** | `40% – 79%` | **`1.10×` (+10%)** | **`1.05×` (+5%)** | **`0.90×` (-10%)** | **`1.15×` (+15%)** | `15.0 MP / DMG` |
+| **Tier 2 (Overdrive II)** | `80% – 100%` | **`1.22×` (+22%)** | **`1.10×` (+10%)** | **`0.80×` (-20%)** | **`1.30×` (+30%)** | **`12.0 MP / DMG` (-20%)** |
+
+### Charged Melee Mana Siphon & Slimeball Infusion Cost
+- **Charged Melee Siphon**: Landing a melee strike (`>= 85%` attack charge, `10-tick` cooldown) while holding a mod weapon restores **`4.0 + 6.0 × C` MP** (`4.6 MP` at 10% → `9.94 MP` at 99% Slime Suit, **`1.35×` = up to `13.4 MP`** on critical strikes) and builds compression.
+- **Slimeball Infusion Cost**: Completing a 3-second Slimeball charge into *Mana-Infused Slime* consumes **`20 MP`** in Survival (granting `+6%` compression).
+
+### Mana Burnout & Parry Surge
+- **Passive Environment DoT Exemption**: Passive environmental damage (fire, cactus, berry bushes, magma, drowning, starvation, freezing) no longer drains Slime Bodysuit MP.
+- **Mana Burnout**: Exhausting your MP pool via Slime Suit damage absorption inflicts **Mana Burnout** for `3.0s` (`60 ticks`), halving natural regeneration (`0.50×`) and halving current compression.
+- **Parry Surge**: Successfully landing a **Just-Guard Parry** during Burnout immediately purges the debuff, restores **`+35 MP`** (`+20 MP` normally), and grants **`+40%` Compression**.
+
+### HUD Readability Upgrades
+- **Skill Cost Preview & Shortfall Alert**: Highlights the selected skill's MP cost segment directly inside the MP bar (or marks the shortfall & skill card in crimson when MP is insufficient).
+- **Compression Sub-Bar & Live Regen**: Adds a 2px Compression sub-bar with `40%` / `80%` tier notches, live `(+X/s)` regen readout while recovering, status chips for Compression / Meditation / Burnout, and fixed Tier-1 Operative Suit Slime conductivity display.
 
 ---
 
@@ -75,38 +112,36 @@ $$\text{Effective Regen (MP/s)} = \text{Base Regen} \times \left(1.0 + 0.80 \tim
 
 ### 3.1 Per-Piece Armor Parameters
 
-Every piece of the Slime Bodysuit is **fireproof (cannot burn in lava or fire)**, has high gold-tier enchantability (`25`), and features custom `v1.0.6` 16×16 inventory sprites.
+Every piece of the Slime Bodysuit is **fireproof (cannot burn in lava or fire)** and supports high enchantability.
 
-| Slot | Item ID | English Name / Japanese Name | Armor | Toughness | Knockback Resistance | Durability | Enchantability |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Head** | `slime_suit_helmet` | Slime Bodysuit Hood / スライムスーツのフード | `3` | `3.0` | `0.2` (20%) | `407` | `25` |
-| **Chest** | `slime_suit_chestplate` | Slime Bodysuit Coat / スライムスーツのコート | `8` | `3.0` | `0.2` (20%) | `592` | `25` |
-| **Legs** | `slime_suit_leggings` | Slime Bodysuit Leggings / スライムスーツのタイツ | `6` | `3.0` | `0.2` (20%) | `555` | `25` |
-| **Feet** | `slime_suit_boots` | Slime Bodysuit Boots / スライムスーツのブーツ | `3` | `3.0` | `0.2` (20%) | `481` | `25` |
-| **Total** | **Full 4-Piece Set** | *(Netherite-grade base armor with 80% KB resist)* | **`20`** | **`12.0`** | **`0.8` (80%)** | — | **`25`** |
+| Armor Tier | Item IDs | Armor Name | Defense (Total) | Toughness | KB Resist | Durability (H/C/L/B) | Enchantability | Cond. / Shield Cap |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Character Attire** | `character_attire_*` | Character Attire Set (16 Origins) | `2/4/3/2` (**`11`**) | `0.0` | `0.0` | `165/240/225/195` | `14` | **`50%`** / **`15%`** |
+| **Tier-1 Operative Suit** | `member_slime_suit_*` | Shadow Garden Operative Set | `2/6/5/2` (**`15`**) | `0.5` | `0.0` | `242/352/330/286` | `16` | **`85%`** / **`30%`** |
+| **Tier-2 Slime Bodysuit** | `slime_suit_*` | Slime Bodysuit Set | `3/8/6/3` (**`20`**) | `2.0` | `0.1`/pc | `374/544/510/442` | `20` | **`99%`** / **`55%`** *(default)* |
 
 ---
 
 ### 3.2 The 5 Special Mechanics of the Slime Bodysuit
 
-1. **Mana Conversion Shield Defense (`1.0 Damage = 10.0 MP`)**:
-   - When you take damage, the game first applies all standard damage reductions: **Armor (`20`), Armor Toughness (`12.0`), Resistance effects, Protection enchantments (e.g., Protection IV), Shadow Garden Rank mitigation (up to 32%), and Slime Barrier mitigation (75%)** (plus Slime Guard mitigation up to 85% while guarding).
-   - Wearing the full 4-piece suit converts **100%** of the remaining post-mitigation damage ($25\% \times N$ for 1–3 pieces) into MP drain at a rate of **`1.0 Damage (0.5 Hearts) = 10.0 MP`**, **completely nullifying HP loss and hit knockback** as long as you have MP!
-   - *Tip*: Enchanting your suit with **Protection IV** and increasing your Shadow Garden Rank drastically reduces the MP drained per hit.
-2. **Slime Gel Fall Cushioning (`10 MP` Flat Absorption)**:
-   - Wearing at least 1 piece of the Slime Bodysuit absorbs **100% of fall damage from any height** for a flat cost of **`10.0 MP`**.
+1. **Mana Conversion Shield Defense (`1.0 Damage = 15.0 MP`)**:
+   - When you take damage, the game first applies your **Origin defensive traits, Shadow Garden Rank mitigation (up to 12%), Slime Barrier mitigation (50%), and Slime Guard mitigation (up to 60%)**, then converts up to your suit's absorption cap into MP drain at a rate of **`1.0 Damage (0.5 Hearts) = 15.0 MP`**:
+   - **Default Caps (`slimeSuitMaxAbsorption = 0.55`)**: Full **Character Attire** absorbs up to **`15%`**, full **Operative Slime Suit** absorbs up to **`30%`**, and full **Tier-2 Slime Bodysuit** absorbs up to **`55%`**, with the remaining damage reaching HP cleanly to preserve vanilla survival pacing.
+   - *Server Option*: Setting `slimeSuitMaxAbsorption = 1.0` restores classic 100% post-armor/Protection MP absorption.
+2. **Slime Gel Fall Cushioning**:
+   - Wearing at least 1 piece cushions up to `min(75%, 25% + cap)` of fall damage at **`8.0 MP` per point of damage** (or 100% of fall damage for `max(10 MP, damage × 8 MP)` when `slimeSuitMaxAbsorption = 1.0`).
 3. **Bio-Mana Assist & Living Gel Self-Repair**:
-   - Wearing the full suit grants permanent **Speed I** and **flicker-free Night Vision** (maintained above 11 seconds duration).
-   - While your current MP is `50 MP` or higher, the suit consumes `1.0 MP` per second to automatically repair the durability of all equipped Slime Bodysuit pieces and any held slime-based weapons (*Jet-Black Sword*, Seven Shadows weapons, etc.).
+   - Wearing the full Tier-2 suit grants permanent **Speed I** and **flicker-free Night Vision** (Tier-1 grants Night Vision).
+   - While your current MP is `50 MP` or higher, the suit repairs equipped armor durability (`3.0 MP` per point every `40 ticks` on Tier-2 / `60 ticks` on Tier-1) and held slime weapons (*Jet-Black Sword*, Seven Shadows weapons, etc.) for `1.0 MP` per point.
 4. **`v1.0.6` 3D Sculpted & Emissive Shadow Longcoat Morph & Civilian Disguise (`V` Key)**:
    - Equipping all 4 pieces transforms your character into the **3D Sculpted Lord Shadow Model (`ShadowCoatModel`)** with a 256×256 texture atlas (`shadow_coat.png`) and a full-bright emissive glow layer (`shadow_coat_glow.png`).
    - **Clear Hood Face Opening & Glowing Crimson Eyes**: The sculpted hood features a transparent front arch cutout (`x=10..17, y=11..17`) and sloped golden brow trim so your character's face and Shadow's glowing crimson eyes remain clearly visible beneath the hood's shadow, crowned by a 45°-rotated 3D golden forehead diamond (`hood_crest_diamond`) and a 2-stage tapered hood tail (`hood_tail_tip` / `hood_tail_point`).
    - **3-Stage Giant Flared Wing Collar, Glowing Amethyst Brooch & 3-Joint Ribbons**: Features a 45°-rotated gold-bezel amethyst throat brooch (`throat_brooch_bezel` / `throat_brooch_gem`) that glows in the dark, 3-joint articulated hood ribbons with gold aglet tips (`hood_ribbon_top -> bot -> aglet`), and a 3-stage purple-lined wing collar swept wide to frame the face.
    - **3-Joint 9-Panel Billowing Skirt Physics & 2-Stage Slime Glider Wings**: Driven by zero-allocation travelling sine-wave physics that react to sprinting, strafing, falling, sneaking, sword swings, and Atomic chanting, all 9 lower-coat panels (including front sweeps `skirt_front_left/right`, each articulated across `_top -> _bot -> _tip` joints) and the 2-stage dorsal slime glider wings (`slime_wing -> slime_wing_outer`) billow smoothly in 3D. Also includes a 3D chevron slime chestplate, X-crossed golden waist belts, 2-stage flared bell cuffs, diamond-filigree thigh plates, and 3D V-winged knee boots.
-   - Pressing **`V` (Toggle Slime Suit Exterior / Disguise)** while wearing the full suit switches your visual appearance back to your normal player skin (**Civilian Disguise**) while keeping **99% Mana Conductivity and all shield protections 100% active** (and persists across dimension travel and respawn).
+   - Pressing **`V` (Toggle Slime Suit Exterior / Disguise)** while wearing the full suit switches your visual appearance (and first-person arms) back to your normal player skin (**Civilian Disguise**) across both singleplayer and multiplayer while keeping **99% Mana Conductivity and all shield protections 100% active** (persisting across dimension travel and respawn). Tier-2 Slime Bodysuits also seamlessly preserve your claimed non-Shadow Character Origin's 3D attire, skin morph, and unique traits.
 5. **Empty-Hand Sneak Right-Click "Jet-Black Sword" Materialization**:
-   - Once you defeat Lord Shadow (or obtain the *Jet-Black Sword*) to unlock mastery, wearing the full suit and pressing **`Shift + Right-Click` with an empty main hand** spends `10 MP` to materialize the *Jet-Black Sword* directly from your suit at any time. Use Skill 9 (*Absorb into Suit*) to absorb it back into the suit and recover `+150 MP`.
+   - Once you defeat Lord Shadow to unlock mastery, wearing the full suit and pressing **`Shift + Right-Click` with an empty main hand** spends `10 MP` to materialize the *Jet-Black Sword* directly from your suit at any time. Use Skill 9 (*Absorb into Suit*) to absorb it back into the suit and recover `+150 MP`.
 
 ---
 
-[⬅ Prev: 01. Getting Started & Controls](01-Getting-Started-and-Controls-EN.md) ｜ [🏠 English Wiki Home](Home-EN.md) ｜ [🇯🇵 日本語版はこちら](02-Mana-and-Slime-Bodysuit.md) ｜ [Next: 03. Combat, Parry & Status Marks ➔](03-Combat-Parry-and-Status-Marks-EN.md)
+[⬅ Prev: 01. Getting Started & Controls](01-Getting-Started-and-Controls-EN.md) ｜ [🏠 English Wiki Home](Home.md) ｜ [🇯🇵 日本語版はこちら](02-Mana-and-Slime-Bodysuit.md) ｜ [Next: 03. Combat, Parry & Status Marks ➔](03-Combat-Parry-and-Status-Marks-EN.md)

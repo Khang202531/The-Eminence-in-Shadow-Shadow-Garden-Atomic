@@ -1,0 +1,57 @@
+# Multiplayer-Safe Server Preset (v1.1.1: Spawn Protection / No Terrain Griefing / PvP & Boss Caps)
+# Copy to: <server>/config/eminence_shadow-common.toml
+
+blastRadius = 48
+expandSpeed = 1.0
+blastDamage = 200.0
+destroyBlocks = false
+blocksPerTick = 20000
+cooldownTicks = 1500
+casterImmune = true
+crossModNonPlayerScale = 1.25
+bossPowerMultiplier = 1.0
+bossSingleHitDamageCapRatio = 0.2
+challengeModdedBosses = false
+clientAuraDensity = 0.8
+fastCraterMode = true
+maxConcurrentAtomics = 1
+simpleWeaponSkillsOnly = false
+possessedNaturalSpawn = true
+superSlimeBounceMultiplier = 2.2
+# Example to disable specific skills on PvP/SMP servers:
+# disabledSkills = ["all_range", "atomic"]
+disabledSkills = []
+spawnBuildingNpcs = true
+starterOriginSelector = true
+starterGuideBook = true
+commonEnemiesNaturalSpawn = true
+
+# v1.1.1 Combat & PvP Controls
+playerSkillDamageMultiplier = 1.0
+pvpSkillDamageMultiplier = 0.35
+skillManaCostMultiplier = 1.15
+skillCooldownMultiplier = 1.25
+allowAtomicPvp = false
+atomicAllowedDimensions = []
+atomicSpawnProtectionRadius = 256
+
+# v1.1.1 Defense, Mana, Movement & Progression Controls
+slimeSuitMaxAbsorption = 0.55
+manaRegenMultiplier = 1.0
+enableShadowDash = true
+enableJustGuardParry = true
+enableShadowRankBonuses = true
+originGrantsStarterWeapons = false
+originGrantsStarterAttire = true
+requireShadowMasteryForOrbAtomic = true
+enableManaCompression = true
+
+# v1.1.1 Boss, Companion & World Limit Controls
+bossHealthMultiplier = 1.0
+bossPassiveRegenEnabled = true
+maxActiveBossesPerWorld = 2
+allowCompanionRecruitment = true
+maxCompanionsPerPlayer = 2
+companionDamageMultiplier = 0.65
+allowPossessedChurchSpawns = true
+bossSummonSpawnProtectionRadius = 128

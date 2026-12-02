@@ -1,20 +1,26 @@
-# 08. Advancements, `/mana` Commands, Config & Technical Architecture
+# 08. Advancements, Commands, Config & Technical Architecture
 
 🌐 **Language / 言語切替**: **[🇯🇵 日本語版はこちら](08-Commands-Config-and-Advancements.md)** ｜ **🇺🇸 English (Current)**
 
-[⬅ Prev: 07. All 52 Crafting Recipes](07-Crafting-Recipes-EN.md) ｜ [🏠 English Wiki Home](Home-EN.md)
+[⬅ Prev: 07. All 64 Crafting Recipes](07-Crafting-Recipes-EN.md) ｜ [🏠 English Wiki Home](Home.md)
 
 ---
 
-## 1. Advancements Reference (13 Gameplay + 5 Recipe Unlock Advancements)
+## 1. Advancements Reference (19 Gameplay + 6 Recipe Unlock Advancements)
 
-### 1.1 Main Gameplay Advancement Tree (13 Advancements)
+### 1.1 Main Gameplay Advancement Tree (19 Advancements)
 
 ```mermaid
 flowchart LR
-    Root["The Eminence in Shadow<br/>(root)"] --> Suit["99% Mana Conductivity<br/>(slime_suit)"]
+    Root["The Eminence in Shadow<br/>(root)"] --> OriginAwakened["A Shadow's New Path<br/>(origin_awakened)"]
+    Root --> Rescue["The First Member of Shadow Garden<br/>(possessed_rescue)"]
+    Rescue --> Rare["A Legendary Number Joins the Ranks<br/>(rare_member_rescued)"]
+    Rescue --> Sanctuary["Conqueror of the Sanctuary<br/>(sanctuary_conquered)"]
+    Rescue --> Bounce["Super Slime Launchpad<br/>(super_slime_bounce)"]
+    Rescue --> MemberSuit["Operative in Dark Slime<br/>(member_slime_suit)"]
+    MemberSuit --> Suit["99% Mana Conductivity<br/>(slime_suit)"]
     Suit --> Parry["Read Like an Open Book<br/>(posture_break)"]
-    Suit --> Eta["Deconstruction Denied<br/>(eta_defeat)"]
+    MemberSuit --> Eta["Deconstruction Denied<br/>(eta_defeat)"]
     Eta --> Gamma["Mitsugoshi Implosion<br/>(gamma_defeat)"]
     Gamma --> Beta["Counter-Snipe Mastery<br/>(beta_defeat)"]
     Beta --> Epsilon["Silencing the Moonlight<br/>(epsilon_defeat)"]
@@ -28,8 +34,14 @@ flowchart LR
 
 | Advancement ID | Title (EN / JA) | Unlock Condition | Frame Type |
 | :--- | :--- | :--- | :---: |
-| `root` | **The Eminence in Shadow** / *陰の実力者になりたくて！* | Equip at least 1 piece of the Slime Bodysuit | Task |
-| `slime_suit` | **99% Mana Conductivity** / *魔力伝導率 99%* | Equip all 4 pieces of the Slime Bodysuit simultaneously | Goal |
+| `root` | **The Eminence in Shadow** / *陰の実力者になりたくて！* | Equip slime-based attire to enter the world of Shadow Garden | Task |
+| `origin_awakened` | **A Shadow's New Path** / *陰の始まりを継ぐ者* | Select your starting Character Origin and claim your Character Attire (plus signature weapon when `originGrantsStarterWeapons=true`) | Goal |
+| `possessed_rescue` | **The First Member of Shadow Garden** / *シャドウガーデン最初の仲間* | Hold `Right-Click` on a Demon Possessed for 5 seconds (or use *Recovery Atomic*) to purify her | Goal |
+| `rare_member_rescued` | **A Legendary Number Joins the Ranks** / *希少ナンバーズの救出* | Recruit Omega, Chi, or Pi by purifying a Demon Possessed | Challenge |
+| `sanctuary_conquered` | **Conqueror of the Sanctuary** / *聖域の攻略者* | Defeat Archbishop Nelson or an Olivier Replica inside the Sanctuary Cathedral | Challenge |
+| `super_slime_bounce` | **Super Slime Launchpad** / *スーパースライム跳躍台* | Bound skyward off a `Super Slime Block` without taking fall damage | Task |
+| `member_slime_suit` | **Operative in Dark Slime** / *漆黒スライムの見習い隊員* | Equip the full 4-piece Operative Slime Suit (`85%` conductivity) | Task |
+| `slime_suit` | **99% Mana Conductivity** / *魔力伝導率 99%* | Equip all 4 pieces of the Tier-2 Slime Bodysuit simultaneously | Goal |
 | `posture_break` | **Read Like an Open Book** / *見切った……そこが隙だ* | Shatter a boss's posture using a Just-Guard Parry | Goal |
 | `eta_defeat` | **Deconstruction Denied** / *第七席の解析突破* | Defeat 7th Seat Eta | Task |
 | `gamma_defeat` | **Mitsugoshi Implosion** / *ミツゴシの暴走を鎮めて* | Defeat 3rd Seat Gamma | Task |
@@ -42,55 +54,105 @@ flowchart LR
 | `shadow_defeat` | **The Pinnacle of Shadow** / *陰の頂き――さらなる深淵へ* | Defeat Lord Shadow | Challenge |
 | `i_am_atomic` | **I am Atomic.** / *I am Atomic.* | Cast and detonate any *"I am Atomic."* ultimate art yourself | Challenge |
 
-### 1.2 Automatic Recipe Book Unlock Advancements (5 Advancements Covering All 52 Recipes)
+### 1.2 Automatic Recipe Book Unlock Advancements (6 Advancements Covering All 64 Recipes)
 Stored under `data/eminence_shadow/advancements/recipes/`, automatically unlocking recipes in the vanilla Recipe Book when you obtain their key materials:
-- `slime_core_recipes`: Obtaining a `Slimeball` unlocks the 4 Slime Bodysuit pieces + 8 canon boss resonators (12 recipes)
-- `starter_weapons`: Obtaining an `Iron Ingot` unlocks early-game weapons and tools (*Mithril Sword*, *Trusted Crowbar*, *Plain Sword*, etc. — 7 recipes)
-- `amethyst_and_kagemasu_resonators`: Obtaining an `Amethyst Shard` unlocks *Shadow's Encrypted Memo*, *Archetype Shadow Blade*, and all 18 Kagemasu/Cult resonators (19 recipes)
-- `netherite_relic_weapons`: Obtaining a `Netherite Ingot` unlocks the 12 Three Heroes, Witch, Blood Queen, Cult Executive weapons & *Lambda's Black Whip* (12 recipes)
+- `possessed_rescue_recipes`: Obtaining `Mana-Infused Slime` unlocks the 4 Operative Suit pieces, 4 Slime Bodysuit upgrades, *Jet-Black Slime Orb*, *Origin Selection Grimoire*, and Slime gear (14 recipes)
+- `slime_core_recipes`: Obtaining a `Slimeball` unlocks *Cult Distress Seal* and the 8 canon boss resonators (9 recipes)
+- `starter_weapons`: Obtaining an `Iron Ingot` unlocks early-game weapons, tools, and the *Shadow Garden Chronicle* (8 recipes)
+- `amethyst_and_kagemasu_resonators`: Obtaining an `Amethyst Shard` unlocks *Mithril Sword* and all 18 Kagemasu/Cult resonators (19 recipes)
+- `netherite_relic_weapons`: Obtaining a `Netherite Ingot` unlocks *Archetype Shadow Blade* and the 11 Three Heroes, Witch, Blood Queen, Cult & Lambda weapons (12 recipes)
 - `mitsugoshi_treats`: Obtaining `Cocoa Beans` unlocks *Mitsugoshi Special Chocolate* & *Mitsugoshi Roasted Blend Coffee* (2 recipes)
 
 ---
 
-## 2. `/mana` Command Reference
+## 2. `/mana` & `/shadowbuild` Command Reference
 
 | Command Syntax | Required OP Level | Function & Output |
 | :--- | :---: | :--- |
-| `/mana get` | Level `0` (All Players) | Displays your current MP / Max MP, current Mana Conductivity (`%`), and effective natural regeneration rate (`MP/s`). |
+| `/mana get` | Level `0` (All Players) | Displays your current MP / Max MP, Mana Conductivity (`%`), effective regen (`MP/s`), and Mana Compression (`%` & Tier). |
 | `/mana fill` | Level `2` (OP) | Instantly refills the executing player's current MP to 100% of Max MP. |
 | `/mana set <amount>` | Level `2` (OP) | Sets the executing player's current MP to the specified value (`0.0 – MaxMP`). |
 | `/mana max <amount>` | Level `2` (OP) | Sets the executing player's base Max MP (`>= 10.0`, before Slime Suit, weapon resonance, and Rank bonuses). |
 | `/mana regen <rate>` | Level `2` (OP) | Sets the executing player's base natural MP regeneration rate (`MP/s`, `>= 0.0`). |
+| `/mana compression <percent>` | Level `2` (OP) | Sets the executing player's Mana Compression density (`0.0 – 100.0%`). |
+| `/mana origin reset` / `/mana origin set <origin>` | Level `2` (OP) | Resets claimed Character Origin (granting a new Origin Grimoire) or switches active Origin & attire. |
+| `/shadowbuild list` | Level `0` (All Players) | Lists all 12 built-in architectural structures (Alexandria, Mitsugoshi Flagship, Midgar Academy, Colosseum, Crimson/White/Black Towers, Sanctuary Cathedral, Oriana Palace, Diabolos Underground, Canal Townhouse, Baron Kagenou Manor). |
+| `/shadowbuild info <building>` | Level `0` (All Players) | Displays dimensions, recommended placement, and feature summary for the specified structure. |
+| `/shadowbuild <building> [<pos> [<rot> [<anchor>]]]` | Level `2` (OP) | Places a structure (defaults to current facing & position when optional args omitted; `rot`: `auto/none/cw_90/180/ccw_90`, `anchor`: `front/center/corner`). |
+| `/shadowbuild undo` | Level `2` (OP) | Safely reverts the most recent `/shadowbuild` structure placement. |
 
 ---
 
-## 3. Configuration File (`config/eminence_shadow-common.toml`)
+## 3. Configuration File (`config/eminence_shadow-common.toml` — 46 Options Total)
+
+All **46 options** can be tuned in `config/eminence_shadow-common.toml`, and 4 ready-to-use server presets (`default`, `multiplayer-safe`, `multiplayer-simple`, `lore-overpowered`) are included under `docs/server-presets/`.
+In multiplayer, **`SyncServerRulesPayload` automatically syncs 7 client-facing rules (`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`)** on login and config reload.
+
+### 3.1 Core, Atomic, World & Boss Behavior (22 Options)
+
+| Config Key | Type | Default (`v1.1.1`) | Valid Range | Detailed Description |
+| :--- | :---: | :---: | :---: | :--- |
+| `blastRadius` | Int | **`48`** | `8 – 100` | Explosion and crater radius (in blocks) of standard `I am Atomic.`. *All-Range Atomic* scales to 125% (default `60`, up to `125`, hard cap `127`). |
+| `expandSpeed` | Double | `1.0` | `0.1 – 4.0` | Blocks the `I am Atomic.` singularity dome expands per tick (`1.0` = 1 radial shell per tick). |
+| `blastDamage` | Double | **`200.0`** | `0.0 – 1000000.0` | Baseline Atomic damage reference (`config / 200.0` scales Normal=`200`, All-Range=`300`, Catastrophe=`250`, and Archetype=`150`; set `1000.0` for lore-overpowered damage). Zenith deals zero damage at any setting. |
+| `destroyBlocks` | Boolean | `true` | `true / false` | Whether destructive `I am Atomic.` modes vaporize terrain blocks (`false` disables block destruction; also respects `mobGriefing = false`). |
+| `blocksPerTick` | Int | `40000` | `100 – 500000` | **Maximum blocks removed per tick** during crater generation. |
+| `cooldownTicks` | Int | **`1200`** | `0 – 72000` | Cooldown after casting `I am Atomic.` (default `1200 ticks = 60.0s`; `40-tick` floor enforced). |
+| `casterImmune` | Boolean | `true` | `true / false` | Whether the caster is immune to their own `I am Atomic.` blast. |
+| `crossModNonPlayerScale` | Double | **`1.5`** | `1.0 – 20.0` | Outgoing damage multiplier when bosses or Slime Drones attack **non-player entities**. |
+| `bossPowerMultiplier` | Double | `1.0` | `0.25 – 10.0` | Global multiplier applied to hostile bosses' attack damage and skill power. |
+| `bossSingleHitDamageCapRatio` | Double | `0.20` | `0.0 – 1.0` | Max fraction of a boss's Max HP per non-*Atomic* hit (`0.20 = 20%`, relaxed `1.4×` to `28%` during Posture Break; `0.0` disables). |
+| `challengeModdedBosses` | Boolean | **`false`** | `true / false` | Whether hostile bosses proactively challenge nearby modded bosses and high-HP hostiles (default `false` for exploration safety). |
+| `clientAuraDensity` | Double | `1.0` | `0.0 – 2.0` | Client-side ambient aura particle density multiplier (`0.0` disables). |
+| `fastCraterMode` | Boolean | `true` | `true / false` | Suppresses interior block neighbor notifications during crater excavation to keep server MSPT smooth. |
+| `maxConcurrentAtomics` | Int | **`1`** | `0 – 16` | Maximum simultaneous active Atomic blasts on the server (`0` = unlimited, default `1`). |
+| `simpleWeaponSkillsOnly` | Boolean | `false` | `true / false` | Trims large weapon skill lists to 3 normal skills + 1 ultimate (4 slots total) for simpler multiplayer/beginner controls (synced to clients). |
+| `possessedNaturalSpawn` | Boolean | `true` | `true / false` | Whether harmless Demon Possessed lumps of flesh spawn naturally in Overworld dark areas, abandoned race villages, and vanilla village churches. |
+| `superSlimeBounceMultiplier` | Double | `2.2` | `1.0 – 4.0` | Vertical launch multiplier applied by Super Slime Blocks. |
+| `disabledSkills` | List | `[]` | String List | Blacklist of disabled weapon skill IDs or translation keys (e.g., `"all_range"`, synced to clients). |
+| `spawnBuildingNpcs` | Boolean | `true` | `true / false` | Whether `/shadowbuild` structures automatically spawn their resident NPCs. |
+| `starterOriginSelector` | Boolean | `true` | `true / false` | Whether new players receive an *Origin Selection Grimoire* on first world join. |
+| `starterGuideBook` | Boolean | `true` | `true / false` | Whether new players automatically receive the *Shadow Garden Chronicle* guide book on first world join. |
+| `commonEnemiesNaturalSpawn` | Boolean | `true` | `true / false` | Whether Bandits, Bandit Archers, and Cult Acolytes spawn naturally in the Overworld. |
+
+### 3.2 Server Combat, PvP, Defense, Progression, Boss & Companion Limits (24 Options)
 
 | Config Key | Type | Default | Valid Range | Detailed Description |
 | :--- | :---: | :---: | :---: | :--- |
-| `blastRadius` | Int | `100` | `8 – 100` | Explosion and crater radius (in blocks) of standard `I am Atomic.`. *All-Range Atomic* scales to 125% of this value (up to `125`, hard-capped at `127`). |
-| `expandSpeed` | Double | `1.0` | `0.1 – 4.0` | Number of blocks the `I am Atomic.` singularity dome expands per tick (`1.0` = 1 radial shell per tick). |
-| `blastDamage` | Double | `5000.0` | `0.0 – 1000000.0` | Baseline Atomic damage scaling anchor (`config / 5000.0` scales Normal=`5,000`, All-Range=`7,500`, Catastrophe=`6,400`, and Archetype=`3,600`; default `5000.0` = `1.0×`). Zenith deals zero damage at any setting. |
-| `destroyBlocks` | Boolean | `true` | `true / false` | Whether destructive `I am Atomic.` modes vaporize terrain blocks (`false` makes all modes non-destructive; also respects gamerule `mobGriefing = false`). |
-| `blocksPerTick` | Int | `40000` | `100 – 500000` | **Maximum blocks removed per tick** during crater generation. Lower to `10000–20000` on low-spec servers to cap per-tick MSPT. |
-| `cooldownTicks` | Int | `600` | `0 – 72000` | Cooldown after casting `I am Atomic.` (`600 ticks = 30.0s`; enforces a `40-tick` safety floor to protect servers). |
-| `casterImmune` | Boolean | `true` | `true / false` | Whether the caster is immune to their own `I am Atomic.` blast (Recovery is always caster-safe, and active Resistance V chant protection takes priority). |
-| `fastCraterMode` | Boolean | `true` | `true / false` | Suppresses block item drops (`UPDATE_SUPPRESS_DROPS`) during crater vaporization and omitscascading neighbor updates (`UPDATE_NEIGHBORS`) to prevent lag spikes while preserving lighting integrity. |
-| `crossModNonPlayerScale` | Double | `3.0` | `1.0 – 20.0` | Outgoing damage multiplier when Lord Shadow, the Seven Shadows, or Slime Drones attack **non-player entities (Warden, Wither, bosses from other mods)**. |
-| `bossPowerMultiplier` | Double | `1.0` | `0.5 – 10.0` | Global multiplier applied to the Max HP and Attack Damage of hostile bosses. |
-| `bossSingleHitDamageCapRatio` | Double | `0.20` | `0.0 – 1.0` | Maximum fraction of a boss's Max HP that a single non-*Atomic* hit can deal (default `0.20 = 20%`, relaxed by `1.4×` to `28%` during Posture Break; set `0.0` to remove cap). |
-| `challengeModdedBosses` | Boolean | `true` | `true / false` | Whether hostile Shadow Garden bosses proactively seek out and fight high-HP modded bosses and monsters nearby. |
-| `clientAuraDensity` | Double | `1.0` | `0.0 – 2.0` | Client-side ambient mana aura particle density multiplier (`0.0` disables ambient aura particles). |
+| `playerSkillDamageMultiplier` | Double | `1.0` | `0.1 – 5.0` | Global multiplier for player weapon skill and mana projectile damage. |
+| `pvpSkillDamageMultiplier` | Double | `0.5` | `0.0 – 2.0` | Additional PvP multiplier when player skills/Atomics hit other players (`0.0` disables PvP skill damage). |
+| `skillManaCostMultiplier` | Double | `1.0` | `0.0 – 5.0` | Global multiplier applied to weapon skill MP costs (synced to client HUD displays). |
+| `skillCooldownMultiplier` | Double | `1.0` | `0.25 – 5.0` | Global multiplier applied to weapon skill cooldowns. |
+| `allowAtomicPvp` | Boolean | `true` | `true / false` | Whether player-cast Atomic blasts can damage other players. |
+| `atomicAllowedDimensions` | List | `[]` | Dimension ID List | Whitelist of dimension IDs where players may cast Atomic blasts (empty = all dimensions allowed). |
+| `atomicSpawnProtectionRadius` | Int | `0` | `0 – 10000` | Horizontal radius in blocks around Overworld world spawn where player Atomic blasts cannot destroy blocks (`0` = disabled). |
+| `slimeSuitMaxAbsorption` | Double | `0.55` | `0.0 – 1.0` | Maximum fraction of incoming damage absorbed into MP by a full Tier-2 Slime Bodysuit (Tier-1 and Character Attire scale proportionally). |
+| `manaRegenMultiplier` | Double | `1.0` | `0.1 – 5.0` | Global multiplier for player ambient mana regeneration. |
+| `enableShadowDash` | Boolean | `true` | `true / false` | Whether double-tap jump Shadow/Rapid aerial dashes are enabled (synced to clients). |
+| `enableJustGuardParry` | Boolean | `true` | `true / false` | Whether crouch Shift-Guard and Just-Guard Parry counters are enabled. |
+| `enableShadowRankBonuses` | Boolean | `true` | `true / false` | Whether defeating bosses grants permanent Shadow Rank passive stat bonuses. |
+| `originGrantsStarterWeapons` | Boolean | **`false`** | `true / false` | Whether first-time Origin selection also grants signature weapon(s) (default `false` to preserve vanilla progression, synced to clients). |
+| `originGrantsStarterAttire` | Boolean | `true` | `true / false` | Whether first-time Origin selection grants the 4-piece Character Attire (synced to clients). |
+| `requireShadowMasteryForOrbAtomic` | Boolean | `true` | `true / false` | Whether casting *All-Range Atomic* from the *Jet-Black Slime Orb* requires defeating Lord Shadow first. |
+| `enableManaCompression` | Boolean | `true` | `true / false` | Whether active Mana Compression (Overdrive), Charged Melee Siphon, Staged Meditation, and Mana Burnout are enabled (synced to clients). |
+| `bossHealthMultiplier` | Double | `1.0` | `0.25 – 10.0` | Multiplier applied to hostile boss Max HP on spawn. |
+| `bossPassiveRegenEnabled` | Boolean | `true` | `true / false` | Whether hostile Shadow and Seven Shadows bosses passively regenerate small amounts of HP during combat. |
+| `maxActiveBossesPerWorld` | Int | `0` | `0 – 64` | Maximum concurrent hostile bosses allowed per dimension when summoning via resonators (`0` = unlimited). |
+| `allowCompanionRecruitment` | Boolean | `true` | `true / false` | Whether players can recruit defeated bosses as allied companions. |
+| `maxCompanionsPerPlayer` | Int | `3` | `0 – 16` | Maximum active companions owned per player per dimension (`0` = unlimited). |
+| `companionDamageMultiplier` | Double | `0.75` | `0.1 – 5.0` | Damage multiplier applied to allied companion attacks and skills. |
+| `allowPossessedChurchSpawns` | Boolean | `true` | `true / false` | Whether Demon Possessed can spawn inside vanilla village churches. |
+| `bossSummonSpawnProtectionRadius` | Int | `0` | `0 – 10000` | Horizontal radius in blocks around Overworld world spawn where hostile bosses cannot be summoned via resonators (`0` = disabled). |
 
 ---
 
-## 4. `v1.0.6` Multiplayer Optimization & Technical Architecture
+## 4. Multiplayer Optimization & Technical Architecture
 
 1. **Asynchronous Slice Precomputation & Lock-Free Fast-Paths (`SphereDestroyer` & `DirectionalDestroyer`)**:
    - Precomputes and caches radial block offset slices on a background `CompletableFuture` thread as soon as chanting starts, skipping empty 16×16×16 `LevelChunkSection` regions to prevent TPS drops.
-   - `v1.0.6` introduces a `volatile` lock-free fast-path (`allDone` / `finished`) once crater excavation finishes, eliminating `synchronized` monitor lock contention on the server thread during the aftermath phase.
-2. **100%-Fidelity Trigonometric LUTs & Zero-Allocation 3D Physics (`v1.0.6`)**:
-   - `AtomicBlastRenderer`: Static precomputed Look-Up Tables for the `32×48` unit sphere mesh, `16×40` geodesic dome meridian ribs, `48`-segment rings, and `16` perimeter pylons eliminate ~10,000+ `Math.sin` / `Math.cos` calls per frame while preserving 100% identical visual output.
+   - `volatile` lock-free fast-paths (`allDone` / `finished`) once crater excavation completes eliminate `synchronized` monitor lock contention on the server thread during the aftermath phase.
+2. **100%-Fidelity Trigonometric LUTs & Zero-Allocation 3D Physics**:
+   - `AtomicBlastRenderer`: Static precomputed Look-Up Tables for the `32×48` unit sphere mesh, `16×40` geodesic dome meridian ribs, `48`-segment rings, and `16` perimeter pylons eliminate ~10,000+ `Math.sin` / `Math.cos` calls per frame while preserving identical visual output.
    - `ShadowCoatModel` (`PanelRippleScratch`) & `YukimeAttireModel` (`KitsuneTailScratch`): Reuses zero-allocation scratch structs for the 3-joint 9-panel coat skirt and 36-part (9 tails × 4 segments) Kitsune tail animations, eliminating per-frame heap allocations and GC pressure.
 3. **Multiplayer S2C Batch Packet Networking (`ParticleFxPayload` & `SyncEntityMarksPayload`)**:
    - Batches geometric particle rings, shockwaves, and laser lines into compact S2C payloads expanded on the client, and packs all 7 Combat Marks into a single `int` bitmask synchronized only on state change.
@@ -99,4 +161,4 @@ Stored under `data/eminence_shadow/advancements/recipes/`, automatically unlocki
 
 ---
 
-[⬅ Prev: 07. All 52 Crafting Recipes](07-Crafting-Recipes-EN.md) ｜ [🏠 English Wiki Home](Home-EN.md) ｜ [🇯🇵 日本語版はこちら](08-Commands-Config-and-Advancements.md)
+[⬅ Prev: 07. All 64 Crafting Recipes](07-Crafting-Recipes-EN.md) ｜ [🏠 English Wiki Home](Home.md) ｜ [🇯🇵 日本語版はこちら](08-Commands-Config-and-Advancements.md)

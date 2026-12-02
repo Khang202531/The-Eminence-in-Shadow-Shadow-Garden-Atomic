@@ -1,0 +1,56 @@
+# Default Vanilla-Balanced Preset for Eminence in Shadow (v1.1.1)
+# Preserves Minecraft's vanilla progression while retaining Eminence in Shadow mechanics.
+# Copy to: <server_or_instance>/config/eminence_shadow-common.toml
+
+blastRadius = 48
+expandSpeed = 1.0
+blastDamage = 200.0
+destroyBlocks = true
+blocksPerTick = 40000
+cooldownTicks = 1200
+casterImmune = true
+crossModNonPlayerScale = 1.5
+bossPowerMultiplier = 1.0
+bossSingleHitDamageCapRatio = 0.2
+challengeModdedBosses = false
+clientAuraDensity = 1.0
+fastCraterMode = true
+maxConcurrentAtomics = 1
+simpleWeaponSkillsOnly = false
+possessedNaturalSpawn = true
+superSlimeBounceMultiplier = 2.2
+disabledSkills = []
+spawnBuildingNpcs = true
+starterOriginSelector = true
+starterGuideBook = true
+commonEnemiesNaturalSpawn = true
+
+# v1.1.1 Combat & PvP Controls
+playerSkillDamageMultiplier = 1.0
+pvpSkillDamageMultiplier = 0.5
+skillManaCostMultiplier = 1.0
+skillCooldownMultiplier = 1.0
+allowAtomicPvp = true
+atomicAllowedDimensions = []
+atomicSpawnProtectionRadius = 0
+
+# v1.1.1 Defense, Mana, Movement & Progression Controls
+slimeSuitMaxAbsorption = 0.55
+manaRegenMultiplier = 1.0
+enableShadowDash = true
+enableJustGuardParry = true
+enableShadowRankBonuses = true
+originGrantsStarterWeapons = false
+originGrantsStarterAttire = true
+requireShadowMasteryForOrbAtomic = true
+enableManaCompression = true
+
+# v1.1.1 Boss, Companion & World Limit Controls
+bossHealthMultiplier = 1.0
+bossPassiveRegenEnabled = true
+maxActiveBossesPerWorld = 0
+allowCompanionRecruitment = true
+maxCompanionsPerPlayer = 3
+companionDamageMultiplier = 0.75
+allowPossessedChurchSpawns = true
+bossSummonSpawnProtectionRadius = 0

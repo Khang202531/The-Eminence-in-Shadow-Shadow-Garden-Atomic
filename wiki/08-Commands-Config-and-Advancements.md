@@ -2,19 +2,25 @@
 
 🌐 **言語切替 / Language**: **🇯🇵 日本語 (現在)** ｜ **[🇺🇸 Read in English](08-Commands-Config-and-Advancements-EN.md)**
 
-[⬅ 前章：07. 全52種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home.md)
+[⬅ 前章：07. 全64種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home-JA.md)
 
 ---
 
-## 1. 進捗（Advancements）一覧（ゲームプレイ13種 ＋ レシピ解放5種）
+## 1. 進捗（Advancements）一覧（ゲームプレイ19種 ＋ レシピ解放6種）
 
-### 1.1 メイン進捗ツリー（13種）
+### 1.1 メイン進捗ツリー（19種）
 
 ```mermaid
 flowchart LR
-    Root["陰の実力者になりたくて！<br/>(root)"] --> Suit["魔力伝導率 99%<br/>(slime_suit)"]
+    Root["陰の実力者になりたくて！<br/>(root)"] --> OriginAwakened["陰の始まりを継ぐ者<br/>(origin_awakened)"]
+    Root --> Rescue["シャドウガーデン最初の仲間<br/>(possessed_rescue)"]
+    Rescue --> Rare["希少ナンバーズの救出<br/>(rare_member_rescued)"]
+    Rescue --> Sanctuary["聖域の攻略者<br/>(sanctuary_conquered)"]
+    Rescue --> Bounce["スーパースライム跳躍台<br/>(super_slime_bounce)"]
+    Rescue --> MemberSuit["漆黒スライムの見習い隊員<br/>(member_slime_suit)"]
+    MemberSuit --> Suit["魔力伝導率 99%<br/>(slime_suit)"]
     Suit --> Parry["見切った……そこが隙だ<br/>(posture_break)"]
-    Suit --> Eta["第七席の解析突破<br/>(eta_defeat)"]
+    MemberSuit --> Eta["第七席の解析突破<br/>(eta_defeat)"]
     Eta --> Gamma["ミツゴシの暴走を鎮めて<br/>(gamma_defeat)"]
     Gamma --> Beta["精密魔導狙撃の打破<br/>(beta_defeat)"]
     Beta --> Epsilon["蒼月の旋律を断ち切る<br/>(epsilon_defeat)"]
@@ -28,8 +34,14 @@ flowchart LR
 
 | 進捗ID | タイトル（日 / 英） | 達成条件 | フレーム種別 |
 | :--- | :--- | :--- | :---: |
-| `root` | **陰の実力者になりたくて！** / *The Eminence in Shadow* | スライムスーツを1部位以上着用する | Task |
-| `slime_suit` | **魔力伝導率 99%** / *99% Mana Conductivity* | スライムスーツ4部位をフル装備する | Goal |
+| `root` | **陰の実力者になりたくて！** / *The Eminence in Shadow* | スライム系装束を装着して陰の世界へ足を踏み入れる | Task |
+| `origin_awakened` | **陰の始まりを継ぐ者** / *A Shadow's New Path* | 開始キャラクター起源を選択し、専用スライム装束を受け取る（`originGrantsStarterWeapons=true` 時は代表武器も取得） | Goal |
+| `possessed_rescue` | **シャドウガーデン最初の仲間** / *The First Member of Shadow Garden* | 悪魔憑きを右クリック長押し（5秒）または *Recovery Atomic* で治療して救出 | Goal |
+| `rare_member_rescued` | **希少ナンバーズの救出** / *A Legendary Number Joins the Ranks* | 悪魔憑き治療でオメガ・カイ・パイのいずれかを仲間に迎える | Challenge |
+| `sanctuary_conquered` | **聖域の攻略者** / *Conqueror of the Sanctuary* | 聖域大聖堂のネルソンまたはオリヴィエ複製体を撃破する | Challenge |
+| `super_slime_bounce` | **スーパースライム跳躍台** / *Super Slime Launchpad* | `スーパースライムブロック` で落下ダメージなしに大きく跳躍する | Task |
+| `member_slime_suit` | **漆黒スライムの見習い隊員** / *Operative in Dark Slime* | 一般隊員用スライムスーツ一式（伝導率85%）を装備する | Task |
+| `slime_suit` | **魔力伝導率 99%** / *99% Mana Conductivity* | 正規スライムスーツ4部位をフル装備する | Goal |
 | `posture_break` | **見切った……そこが隙だ** / *Read Like an Open Book* | ジャストガード・パリィでボスの体勢を崩す | Goal |
 | `eta_defeat` | **第七席の解析突破** / *Deconstruction Denied* | 第七席「イータ」を撃破する | Task |
 | `gamma_defeat` | **ミツゴシの暴走を鎮めて** / *Mitsugoshi Implosion* | 第三席「ガンマ」を撃破する | Task |
@@ -42,54 +54,104 @@ flowchart LR
 | `shadow_defeat` | **陰の頂き――さらなる深淵へ** / *The Pinnacle of Shadow* | 陰の実力者「シャドウ」を撃破する | Challenge |
 | `i_am_atomic` | **I am Atomic.** / *I am Atomic.* | 自らの手で究極奥義『I am Atomic.』系を発動・解放する | Challenge |
 
-### 1.2 レシピブック自動解放進捗（5種 / 全52レシピ網羅）
+### 1.2 レシピブック自動解放進捗（6種 / 全64レシピ網羅）
 `data/eminence_shadow/advancements/recipes/` に格納され、対応素材の入手時にバニラのレシピブックへ自動解放されます：
-- `slime_core_recipes`: スライムボール入手でスライムスーツ4部位＋正典8ボス共鳴核（計12種）を解放
-- `starter_weapons`: 鉄インゴット入手で序盤武器・道具（ミスリルの剣、バール、地味な剣等 7種）を解放
-- `amethyst_and_kagemasu_resonators`: アメジストの欠片入手で暗号メモ・開闢剣・カゲマス＆教団共鳴核18種等（計19種）を解放
-- `netherite_relic_weapons`: ネザライトインゴット入手で三英雄・教団幹部・ラムダの黒鞭等の上位武器（12種）を解放
+- `possessed_rescue_recipes`: `魔力を込めたスライム` 入手で一般隊員スーツ4部位・正規スーツ4部位・漆黒のスライム球・転生選択の魔導書・スライムギア（計14種）を解放
+- `slime_core_recipes`: スライムボール入手で教団反応の共鳴札・正典8ボス共鳴核（計9種）を解放
+- `starter_weapons`: 鉄インゴット入手で序盤武器・道具・シャドウガーデン攻略録（計8種）を解放
+- `amethyst_and_kagemasu_resonators`: アメジストの欠片入手でミスリルの剣＆カゲマス・教団共鳴核18種（計19種）を解放
+- `netherite_relic_weapons`: ネザライトインゴット入手で開闢の漆黒剣・三英雄・教団幹部・ラムダの黒鞭等の上位武器（12種）を解放
 - `mitsugoshi_treats`: カカオ豆入手でミツゴシ特製チョコレート＆ブレンド珈琲（2種）を解放
 
 ---
 
-## 2. `/mana` コマンド一覧
+## 2. `/mana` ＆ `/shadowbuild` コマンド一覧
 
 | コマンド構文 | 必要OP権限 | 機能・出力内容 |
 | :--- | :---: | :--- |
-| `/mana get` | レベル `0`（全員可） | 現在のMP / 最大MP、現在の魔力伝導率（`%`）、実効自然回復速度（`MP/s`）を表示します。 |
+| `/mana get` | レベル `0`（全員可） | 現在のMP / 最大MP、魔力伝導率（`%`）、実効自然回復速度（`MP/s`）、魔力圧縮率（`%`・Tier）を表示します。 |
 | `/mana fill` | レベル `2`（OP） | 実行プレイヤーの現在MPを最大値まで即座に100%全回復します。 |
 | `/mana set <amount>` | レベル `2`（OP） | 実行プレイヤーの現在MPを指定値（`0.0 〜 MaxMP`）に設定します。 |
 | `/mana max <amount>` | レベル `2`（OP） | 実行プレイヤーの基礎最大MPを指定値（`>= 10.0`）に変更します（その上にスーツ・武器・Rankボーナスが加算されます）。 |
 | `/mana regen <rate>` | レベル `2`（OP） | 実行プレイヤーの基礎MP自然回復速度（`MP/秒`、`>= 0.0`）を変更します。 |
+| `/mana compression <percent>` | レベル `2`（OP） | 実行プレイヤーの魔力圧縮率を指定値（`0.0 〜 100.0%`）に設定します。 |
+| `/mana origin reset` / `/mana origin set <origin>` | レベル `2`（OP） | 選択中キャラ起源のリセット（新規魔導書再配布）または指定起源への切替・装束更新を行います。 |
+| `/shadowbuild list` | レベル `0`（全員可） | 配置可能な全12種の原作建築テンプレート（アレクサンドリア・ミツゴシ・学園・武心祭・紅の塔・白の塔・黒の塔・聖域・オリアナ宮殿・教団地下・運河屋敷・カゲノー邸）を一覧表示します。 |
+| `/shadowbuild info <building>` | レベル `0`（全員可） | 指定建築物のサイズ・推奨設置位置・特徴の詳細情報を表示します。 |
+| `/shadowbuild <building> [<pos> [<rot> [<anchor>]]]` | レベル `2`（OP） | 指定建築物を配置します（座標省略時は現在の向き・足元へ自動配置。`rot`: `auto/none/cw_90/180/ccw_90`、`anchor`: `front/center/corner`）。 |
+| `/shadowbuild undo` | レベル `2`（OP） | 直前に設置した `/shadowbuild` 建築物を安全に元へ戻します。 |
 
 ---
 
-## 3. コンフィグ設定（`config/eminence_shadow-common.toml`）
+## 3. コンフィグ設定（`config/eminence_shadow-common.toml` 全46項目）
 
-| 設定キー | 型 | デフォルト値 | 許容範囲 | 詳細説明 |
+サーバーおよびシングルプレイの `config/eminence_shadow-common.toml` で以下の **全46項目** をチューニングできます。
+また、`docs/server-presets/` には用途別の4種プリセット（`default` / `multiplayer-safe` / `multiplayer-simple` / `lore-overpowered`）が同梱されています。なお、サーバー運用時は **`SyncServerRulesPayload` により主要7ルール（`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`）がログイン時と設定リロード時に全クライアントへ自動同期** されます。
+
+### 3.1 基本・Atomic・ワールド＆ボス挙動（22項目）
+
+| 設定キー | 型 | 既定値 (`v1.1.1`) | 許容範囲 | 詳細説明 |
 | :--- | :---: | :---: | :---: | :--- |
-| `blastRadius` | Int | `100` | `8 〜 100` | 通常『I am Atomic.』の爆発・消滅半径（ブロック数）。*All-Range Atomic* はこの値の125%（最大 `125`、ハードキャップ `127`）になります。 |
+| `blastRadius` | Int | **`48`** | `8 〜 100` | 通常『I am Atomic.』の爆発・消滅半径（ブロック数）。*All-Range Atomic* はこの値の125%（既定 `60`、最大 `125`、ハードキャップ `127`）。 |
 | `expandSpeed` | Double | `1.0` | `0.1 〜 4.0` | 『I am Atomic.』の球体ドームが1 tickあたりに膨張するブロック数（`1.0` = 1 tickに1層ずつ消去）。 |
-| `blastDamage` | Double | `5000.0` | `0.0 〜 1000000.0` | 基準アトミックダメージ倍率の基準値（`config / 5000.0` 倍が Normal=`5,000` / All-Range=`7,500` / Catastrophe=`6,400` / Archetype=`3,600` に掛かる。デフォルト `5000.0` で 1.0倍）。 天頂形態のダメージは設定値によらず0です。 |
-| `destroyBlocks` | Boolean | `true` | `true / false` | 『I am Atomic.』でブロックを消去するかどうか（`false` で全形態非破壊。ゲームルール `mobGriefing` が `false` の場合も破壊されません）。 |
-| `blocksPerTick` | Int | `40000` | `100 〜 500000` | クレーター生成時に **1 tickあたりに消去する最大ブロック数**。低スペックサーバーでMSPT負荷を抑えたい場合は `10000〜20000` へ調整可能。 |
-| `cooldownTicks` | Int | `600` | `0 〜 72000` | 『I am Atomic.』発動後のクールダウン時間（`600 ticks = 30.0秒`。サーバー保護のため実効下限 `40 ticks` が適用されます）。 |
-| `casterImmune` | Boolean | `true` | `true / false` | 術者自身が自分の放った『I am Atomic.』のダメージを受けないかどうか（Recoveryは常に術者無敵・詠唱中の耐性V保護中は無敵優先）。 |
-| `fastCraterMode` | Boolean | `true` | `true / false` | `true` 時はブロック消去時にドロップ生成を抑制（`UPDATE_SUPPRESS_DROPS`）。隣接更新（`UPDATE_NEIGHBORS`）は負荷暴走防止のため常時省略され、ライティング整合性は維持されます。 |
-| `crossModNonPlayerScale` | Double | `3.0` | `1.0 〜 20.0` | シャドウ、七陰、スライムドローンが **非プレイヤー（ウォーデン、ウィザー、他MODボス等）** を攻撃する際のダメージ倍率。 |
-| `bossPowerMultiplier` | Double | `1.0` | `0.5 〜 10.0` | 敵対時のシャドウ・七陰・各ボスの最大HPおよび攻撃力に掛かるグローバル倍率。 |
-| `bossSingleHitDamageCapRatio` | Double | `0.20` | `0.0 〜 1.0` | 『I am Atomic.』以外の単発攻撃が1ヒットでボスに与えられる最大HP割合キャップ（デフォルト `0.20 = 最大HPの20%`、体勢崩し時は1.4倍まで緩和、`0.0` で上限解除）。 |
-| `challengeModdedBosses` | Boolean | `true` | `true / false` | 敵対状態のシャドウや七陰が、周囲にいる高HPの他MODボスや敵対モンスターへ自ら戦いを挑むかどうか。 |
-| `clientAuraDensity` | Double | `1.0` | `0.0 〜 2.0` | クライアント側で描画されるシャドウ・七陰の常時オーラパーティクルの密度倍率（`0.0` で無効化）。 |
+| `blastDamage` | Double | **`200.0`** | `0.0 〜 1000000.0` | Atomicダメージ基準値（`config / 200.0` 倍が Normal=`200` / All-Range=`300` / Catastrophe=`250` / Archetype=`150` に掛かる。原作級の超火力にしたい場合は `1000.0` を指定）。天頂形態は常に0。 |
+| `destroyBlocks` | Boolean | `true` | `true / false` | 『I am Atomic.』でブロックを消去するかどうか（`false` またはゲームルール `mobGriefing = false` 時は破壊されません）。 |
+| `blocksPerTick` | Int | `40000` | `100 〜 500000` | クレーター生成時に **1 tickあたりに消去する最大ブロック数**。 |
+| `cooldownTicks` | Int | **`1200`** | `0 〜 72000` | 『I am Atomic.』発動後のクールダウン時間（既定 `1200 ticks = 60.0秒`、実効下限 `40 ticks`）。 |
+| `casterImmune` | Boolean | `true` | `true / false` | 術者自身が自分の放った『I am Atomic.』のダメージを受けないかどうか。 |
+| `crossModNonPlayerScale` | Double | **`1.5`** | `1.0 〜 20.0` | シャドウ、七陰、スライムドローンが **非プレイヤー（他MODボス等）** を攻撃する際のダメージ倍率。 |
+| `bossPowerMultiplier` | Double | `1.0` | `0.25 〜 10.0` | 敵対時のシャドウ・七陰・各ボスの攻撃力およびスキル威力に掛かるグローバル倍率。 |
+| `bossSingleHitDamageCapRatio` | Double | `0.20` | `0.0 〜 1.0` | 『I am Atomic.』以外の単発攻撃のボス最大HP割合上限（`0.20 = 20%`、体勢崩し時1.4倍、`0.0` で解除）。 |
+| `challengeModdedBosses` | Boolean | **`false`** | `true / false` | 敵対ボスが周囲の他MODボス・強敵へ自ら挑むかどうか（探索とマルチの安全性重視で既定 `false`）。 |
+| `clientAuraDensity` | Double | `1.0` | `0.0 〜 2.0` | クライアント側のボス常時オーラパーティクル密度倍率（`0.0` で無効）。 |
+| `fastCraterMode` | Boolean | `true` | `true / false` | `true` 時は内部ブロック隣接通知を抑制してMSPT負荷を抑えます。 |
+| `maxConcurrentAtomics` | Int | **`1`** | `0 〜 16` | 同時発動可能な『I am Atomic.』の上限数（`0` = 無制限、既定 `1`）。 |
+| `simpleWeaponSkillsOnly` | Boolean | `false` | `true / false` | `true` 時は多スキル武器を「通常3技＋奥義1技（計4枠）」へ簡略化（クライアント同期）。 |
+| `possessedNaturalSpawn` | Boolean | `true` | `true / false` | 悪魔憑き（無害な肉塊）が暗所・廃村・バニラ村教会で自然出現するかどうか。 |
+| `superSlimeBounceMultiplier` | Double | `2.2` | `1.0 〜 4.0` | スーパースライムブロックの上方バウンス速度倍率。 |
+| `disabledSkills` | List | `[]` | 文字列リスト | 無効化するスキルIDまたは翻訳キーのブラックリスト（例: `"all_range"`、クライアント同期）。 |
+| `spawnBuildingNpcs` | Boolean | `true` | `true / false` | `/shadowbuild` で建築物設置時に専用NPCを自動配置するかどうか。 |
+| `starterOriginSelector` | Boolean | `true` | `true / false` | 初回ワールド参加時に『転生選択の魔導書』を自動配布するかどうか。 |
+| `starterGuideBook` | Boolean | `true` | `true / false` | 初回ワールド参加時に『シャドウガーデン攻略録』を自動配布するかどうか。 |
+| `commonEnemiesNaturalSpawn` | Boolean | `true` | `true / false` | 山賊・山賊弓兵・教団員がオーバーワールドへ自然湧きするかどうか。 |
+
+### 3.2 サーバー戦闘・PvP・防衛・進行・ボス＆仲間上限管理（24項目）
+
+| 設定キー | 型 | 既定値 | 許容範囲 | 詳細説明 |
+| :--- | :---: | :---: | :---: | :--- |
+| `playerSkillDamageMultiplier` | Double | `1.0` | `0.1 〜 5.0` | プレイヤーのMOD武器スキル・魔力弾ダメージ全体倍率。 |
+| `pvpSkillDamageMultiplier` | Double | `0.5` | `0.0 〜 2.0` | 対プレイヤー（PvP）時のMODスキル／Atomic追加ダメージ倍率（`0.0` でPvPスキルダメージ無効）。 |
+| `skillManaCostMultiplier` | Double | `1.0` | `0.0 〜 5.0` | 武器スキルの消費MP倍率（クライアントHUDの消費表記にも自動同期）。 |
+| `skillCooldownMultiplier` | Double | `1.0` | `0.25 〜 5.0` | 武器スキルのクールダウン倍率。 |
+| `allowAtomicPvp` | Boolean | `true` | `true / false` | プレイヤーが放った Atomic 爆発で他プレイヤーにダメージを与えるかどうか。 |
+| `atomicAllowedDimensions` | List | `[]` | 次元IDリスト | Atomic 発動を許可するディメンションID一覧（空配列なら全ディメンション許可）。 |
+| `atomicSpawnProtectionRadius` | Int | `0` | `0 〜 10000` | Overworld スポーン地点周辺の Atomic 地形破壊禁止半径（ブロック単位、`0` で無効）。 |
+| `slimeSuitMaxAbsorption` | Double | `0.55` | `0.0 〜 1.0` | フル Tier-2 スライムスーツの被ダメMP変換上限（Tier-1/装束も同率でスケール）。 |
+| `manaRegenMultiplier` | Double | `1.0` | `0.1 〜 5.0` | プレイヤーの自然MP回復速度のグローバル倍率。 |
+| `enableShadowDash` | Boolean | `true` | `true / false` | 2段ジャンプ瞬駆／連閃ダッシュを許可するかどうか（クライアント同期）。 |
+| `enableJustGuardParry` | Boolean | `true` | `true / false` | Shiftスライムガード＆ジャストガード・パリィを許可するかどうか。 |
+| `enableShadowRankBonuses` | Boolean | `true` | `true / false` | ボス初撃破による Shadow Rank 恒久パッシブボーナスを適用するかどうか。 |
+| `originGrantsStarterWeapons` | Boolean | **`false`** | `true / false` | Origin 初回選択時に代表武器まで配布するか（既定 `false` でバニラ進行を尊重、クライアント同期）。 |
+| `originGrantsStarterAttire` | Boolean | `true` | `true / false` | Origin 初回選択時に専用装束4部位を配布するかどうか（クライアント同期）。 |
+| `requireShadowMasteryForOrbAtomic` | Boolean | `true` | `true / false` | 『漆黒のスライム球』の *All-Range Atomic* 発動にシャドウ初撃破（マスタリー）を必須とするか。 |
+| `enableManaCompression` | Boolean | `true` | `true / false` | 魔力圧縮（Tier 1/2 Overdrive）・溜め近接魔力吸収・段階瞑想・魔力焼損を有効にするかどうか（クライアント同期）。 |
+| `bossHealthMultiplier` | Double | `1.0` | `0.25 〜 10.0` | スポーン時の敵対ボス最大HP倍率。 |
+| `bossPassiveRegenEnabled` | Boolean | `true` | `true / false` | 敵対ボスが戦闘中にわずかな自然回復を行うかどうか。 |
+| `maxActiveBossesPerWorld` | Int | `0` | `0 〜 64` | 共鳴核による1ディメンション内の同時敵対ボス上限数（`0` = 無制限）。 |
+| `allowCompanionRecruitment` | Boolean | `true` | `true / false` | 撃破済みキャラの仲間化（盟約）を許可するかどうか。 |
+| `maxCompanionsPerPlayer` | Int | `3` | `0 〜 16` | プレイヤー1人あたりの1ディメンション内での仲間同時所有上限（`0` = 無制限）。 |
+| `companionDamageMultiplier` | Double | `0.75` | `0.1 〜 5.0` | 味方仲間の攻撃・スキルダメージ倍率。 |
+| `allowPossessedChurchSpawns` | Boolean | `true` | `true / false` | バニラ村の教会内に悪魔憑きを出現させるかどうか。 |
+| `bossSummonSpawnProtectionRadius` | Int | `0` | `0 〜 10000` | Overworld スポーン地点周辺での共鳴核によるボス召喚禁止半径（ブロック単位、`0` で無効）。 |
 
 ---
 
-## 4. `v1.0.6` マルチプレイ最適化＆技術アーキテクチャ
+## 4. マルチプレイ最適化＆技術アーキテクチャ
 
 1. **非同期スライス事前計算＆ロックフリー高速パス（`SphereDestroyer` & `DirectionalDestroyer`）**:
    - 詠唱開始時に `CompletableFuture` バックグラウンドスレッドで座標オフセット配列を事前計算・キャッシュし、消去実行時は空気セクション（`LevelChunkSection`）を即スキップしてTPS低下を防止します。
-   - `v1.0.6` ではクレーター完了後の `volatile` ロックフリー高速パス（`allDone` / `finished`）を導入し、余波フェーズ中のサーバースレッドにおける `synchronized` ロック競合をゼロにしました。
-2. **100%描画精度維持の三角関数LUT＆ゼロアロケーション3D物理演算（`v1.0.6`）**:
+   - クレーター完了後の `volatile` ロックフリー高速パス（`allDone` / `finished`）により、余波フェーズ中のサーバースレッドにおける `synchronized` ロック競合をゼロにしました。
+2. **100%描画精度維持の三角関数LUT＆ゼロアロケーション3D物理演算**:
    - `AtomicBlastRenderer`: `32×48` 単位球頂点テーブル、`16×40` 測地線ドーム子午線リブテーブル、`48` 分割リングテーブル、`16` パイロン座標を静的LUT化し、フレームあたり約10,000回以上の `Math.sin` / `Math.cos` 呼び出しを削減。
    - `ShadowCoatModel` (`PanelRippleScratch`) & `YukimeAttireModel` (`KitsuneTailScratch`): 3段×9パネルのコート裾および36パーツ（9尾×4関節）の九尾アニメーション計算を再利用スクラッチ構造体で処理し、フレームごとのヒープ割り当てとGCスパイクを完全排除。
 3. **マルチプレイS2Cバッチパケット通信（`ParticleFxPayload` & `SyncEntityMarksPayload`）**:
@@ -99,4 +161,4 @@ flowchart LR
 
 ---
 
-[⬅ 前章：07. 全52種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home.md) ｜ [🇺🇸 Read in English](08-Commands-Config-and-Advancements-EN.md)
+[⬅ 前章：07. 全64種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home-JA.md) ｜ [🇺🇸 Read in English](08-Commands-Config-and-Advancements-EN.md)

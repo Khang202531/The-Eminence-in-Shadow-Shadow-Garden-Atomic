@@ -1,0 +1,55 @@
+# Multiplayer-Simple Preset (v1.1.1: Beginner-Friendly 3+1 Skills + Safe Terrain + Server Caps)
+# Copy to: <server>/config/eminence_shadow-common.toml
+
+blastRadius = 40
+expandSpeed = 1.0
+blastDamage = 200.0
+destroyBlocks = false
+blocksPerTick = 15000
+cooldownTicks = 1200
+casterImmune = true
+crossModNonPlayerScale = 1.25
+bossPowerMultiplier = 0.85
+bossSingleHitDamageCapRatio = 0.25
+challengeModdedBosses = false
+clientAuraDensity = 0.75
+fastCraterMode = true
+maxConcurrentAtomics = 1
+simpleWeaponSkillsOnly = true
+possessedNaturalSpawn = true
+superSlimeBounceMultiplier = 2.2
+disabledSkills = ["all_range"]
+spawnBuildingNpcs = true
+starterOriginSelector = true
+starterGuideBook = true
+commonEnemiesNaturalSpawn = true
+
+# v1.1.1 Combat & PvP Controls
+playerSkillDamageMultiplier = 1.0
+pvpSkillDamageMultiplier = 0.35
+skillManaCostMultiplier = 1.0
+skillCooldownMultiplier = 1.0
+allowAtomicPvp = false
+atomicAllowedDimensions = []
+atomicSpawnProtectionRadius = 192
+
+# v1.1.1 Defense, Mana, Movement & Progression Controls
+slimeSuitMaxAbsorption = 0.55
+manaRegenMultiplier = 1.1
+enableShadowDash = true
+enableJustGuardParry = true
+enableShadowRankBonuses = true
+originGrantsStarterWeapons = false
+originGrantsStarterAttire = true
+requireShadowMasteryForOrbAtomic = true
+enableManaCompression = true
+
+# v1.1.1 Boss, Companion & World Limit Controls
+bossHealthMultiplier = 0.85
+bossPassiveRegenEnabled = false
+maxActiveBossesPerWorld = 2
+allowCompanionRecruitment = true
+maxCompanionsPerPlayer = 2
+companionDamageMultiplier = 0.75
+allowPossessedChurchSpawns = true
+bossSummonSpawnProtectionRadius = 96

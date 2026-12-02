@@ -1,53 +1,26 @@
 <div align="center">
 
-<img src="docs/images/icon.png" alt="The Eminence in Shadow: Shadow Garden & Atomic Logo" width="180" />
+<img src="docs/images/icon.png" alt="The Eminence in Shadow: Shadow Garden & Atomic" width="180" />
 
-# 🌑 The Eminence in Shadow: Shadow Garden & Atomic
-### Official Public Wiki & Master Specification Repository (`v1.0.8`)
-### 『陰の実力者になりたくて！』MOD 公式公開Wiki・総合仕様書リポジトリ (`v1.0.8`)
+# The Eminence in Shadow: Shadow Garden & Atomic
+### 『陰の実力者になりたくて！』アクション＆RPGオーバーホールMOD (`v1.1.1`)
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-62B47A?style=for-the-badge&logo=minecraft&logoColor=white)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
-[![Loader](https://img.shields.io/badge/Loader-Forge%2047.2%2B%20(47.4.28)%20%7C%20NeoForge%2021.1.252%2B-D95B43?style=for-the-badge)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
-[![Java](https://img.shields.io/badge/Java-17%20(1.20.1)%20%7C%2021%20(1.21.1)-ED8B00?style=for-the-badge&logo=openjdk)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
-[![Version](https://img.shields.io/badge/Version-1.0.8-8A2BE2?style=for-the-badge)](CHANGELOG.md)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A?style=for-the-badge&logo=minecraft)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
+[![Loader](https://img.shields.io/badge/Loader-Forge%2047.2%2B%20(47.4.28)-D95B43?style=for-the-badge)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
+[![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
+[![Version](https://img.shields.io/badge/Version-1.1.1-8A2BE2?style=for-the-badge)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-7B2CBF?style=for-the-badge)](LICENSE)
 
 > *"I lurk in the shadows and hunt the shadows..."*  
-> **「陰に潜み、陰を狩る者――」**
+> *「陰に潜み、陰を狩る者――」*
 
-[**🇯🇵 日本語 Wiki Home**](wiki/Home.md) ｜ [**🇺🇸 English Wiki Home**](wiki/Home-EN.md) ｜ [**📖 全仕様書 (1ファイル完全版)**](WIKI_SPECIFICATION.md) ｜ [**🗡️ 全30種 武器図鑑 (JA/EN)**](wiki/05-Weapons-and-Artifacts.md) ｜ [**👑 全26体 ボス＆仲間化 (JA/EN)**](wiki/06-Bosses-and-Companions.md) ｜ [**🛠️ 全52種 レシピ (JA/EN)**](wiki/07-Crafting-Recipes.md) ｜ [**📝 Changelog**](CHANGELOG.md)
+[**🇺🇸 English Wiki Home**](wiki/Home.md) ｜ [**🇯🇵 日本語 Wiki Home**](wiki/Home-JA.md) ｜ [**📖 全仕様書 (1ファイル完全版)**](WIKI_SPECIFICATION.md) ｜ [**🗡️ 武器・魔道具図鑑 (JA/EN)**](wiki/05-Weapons-and-Artifacts.md) ｜ [**👑 全26体 ボス＆村＆盟約 (JA/EN)**](wiki/06-Bosses-and-Companions.md) ｜ [**🛠️ 全64種 レシピ (JA/EN)**](wiki/07-Crafting-Recipes.md)
 
 </div>
 
 ---
 
-> [!IMPORTANT]
-> **About This Repository / このリポジトリについて**  
-> This public repository hosts the **Official Japanese & English Wiki (20 separated pages), Complete Gameplay Specification, Crafting Recipes, and Release Changelogs** for **The Eminence in Shadow: Shadow Garden & Atomic** (`v1.0.8`).  
-> 本リポジトリは、Minecraft MOD『**The Eminence in Shadow: Shadow Garden & Atomic**』（`v1.0.8`）の**公式公開Wiki（日本語版・英語版分離 全20ページ）・完全仕様書・レシピ図鑑・更新履歴リポジトリ**です。
-
----
-
-## 📚 Official Wiki Navigation / 公式Wiki 全章インデックス（日本語版 ＆ 英語版）
-
-以下のリンクから、**日本語版 Wiki** または **英語版 Wiki (English Wiki)** の各章へ直接アクセスできます。
-
-| 章 / Chapter | 🇯🇵 日本語 Wiki (Japanese Pages) | 🇺🇸 English Wiki (English Pages) | 収録内容ハイライト / Highlights |
-| :-: | :--- | :--- | :--- |
-| **🏠 Home** | **[日本語 Wiki Home](wiki/Home.md)** | **[English Wiki Home](wiki/Home-EN.md)** | 全体アーキテクチャ図・`v1.0.8` ハイライト・全章ナビゲーション<br>System architecture diagram, `v1.0.8` highlights, and chapter navigation |
-| **01** | **[01. 導入・操作方法・推奨攻略チャート](wiki/01-Getting-Started-and-Controls.md)** | **[01. Getting Started & Controls](wiki/01-Getting-Started-and-Controls-EN.md)** | 対応環境、全キーバインド仕様、第7席イータからシャドウへ至る8ステップ攻略チャート<br>Installation, keybindings (`Z`, `Shift`, `Space×2`, `V`), and 8-step boss progression |
-| **02** | **[02. 魔力（MP）・伝導率99%・スライムスーツ](wiki/02-Mana-and-Slime-Bodysuit.md)** | **[02. Mana, 99% Conductivity & Suit](wiki/02-Mana-and-Slime-Bodysuit-EN.md)** | 魔力伝導率（`10% → 50% → 99%`）計算式、最大MP `7,000`、魔力変換シールド（`1.0 DMG = 10.0 MP`）、**`v1.0.6` 3D造形＆発光シャドウコート（3関節9パネル裾）**＆日常服偽装（`V`・`v1.0.8` ディメンション移動維持）<br>99% Mana Conductivity math, Mana Shield absorption, `v1.0.6` 3D sculpted/glowing Shadow Coat, and `v1.0.8` dimension-persistent disguise & resonance |
-| **03** | **[03. アクション戦闘・パリィ・体勢崩し・7大刻印](wiki/03-Combat-Parry-and-Status-Marks.md)** | **[03. Combat, Parry & Status Marks](wiki/03-Combat-Parry-and-Status-Marks-EN.md)** | スライムガード、**ジャストガード・パリィ（`7 ticks / 0.35秒`受付＆6大恩恵）**、【体勢崩し（Posture Break）】倍率計算、高速移動（瞬駆/連閃）、7大戦闘刻印（**双牙・出血・鋼糸・業火・絶禍・堕落・魔力阻害**）<br>7-tick Just-Guard Parry, Posture Break multipliers (`1.45x`–`2.00x`), high-speed dashes, and 7 Combat Marks |
-| **04** | **[04. 究極奥義『I am Atomic.』全形態＆空間消滅エンジン](wiki/04-I-Am-Atomic.md)** | **[04. Ultimate Art: "I am Atomic."](wiki/04-I-Am-Atomic-EN.md)** | 詠唱タイムライン＆中西演出（爆発前静寂）、**発動姿勢による3形態（通常球体 / 第5話・指向性貫通ビーム / `v1.0.7` 第20話・天頂ドーム＆地面魔法陣）**、全5種Atomic比較表<br>3 canonical casting stances (`v1.0.7` Ep. 20 Zenith Dome & Ground Magic Circle), 5 Atomic variants, and pre-blast silence |
-| **05** | **[05. 全30種 3D武器・魔道具・消費アイテム完全図鑑](wiki/05-Weapons-and-Artifacts.md)** | **[05. All 30 3D Weapons & Artifacts](wiki/05-Weapons-and-Artifacts-EN.md)** | シャドウ/シド系9種、**七陰専用武器7種（各5〜6スキル収録、`v1.0.8` イータ第6技追加）**、三英雄・魔女・血の女王・妖狐・武神・教団幹部・ラムダ武器12種（`v1.0.8` 魔剣『血牙』大太刀刷新＆ラムダの黒鞭＆アウロラオーブ増量）、ミツゴシ商会アイテム2種の全スペック表<br>Complete stats & skill tables for all 28 custom 3D weapons/artifacts (`v1.0.8` Demon Sword: Bloodfang odachi, Lambda's Black Whip, Eta 6th skill & Aurora orb boost) and 2 Mitsugoshi consumables |
-| **06** | **[06. 全26体 ボス攻略データ＆シャドウガーデンの盟約](wiki/06-Bosses-and-Companions.md)** | **[06. All 26 Bosses & Companions](wiki/06-Bosses-and-Companions-EN.md)** | **4段階覚醒ボス「シャドウ」**（半径44m結界ドーム）、**七陰7名**（`v1.0.8` イータ地裂落剣AI）、**超精鋭「ジョン・スミス」**、**専用3D衣装＆発光モデル対応のカゲマス英雄＆教団幹部17体**のパラメータ・固有弱点（`v1.0.8` ラムダ黒鞭・フェンリル血牙刷新）、**仲間化（盟約 全22名）・AI戦術3モード・模擬戦**<br>All 26 multi-phase bosses with dedicated 3D models & glow maps (`v1.0.8` Eta Slime Eruption AI, Lambda Whip & Fenrir Bloodfang), Posture Break counters, and 22 recruitable companions |
-| **07** | **[07. 全52種 クラフトレシピ完全一覧](wiki/07-Crafting-Recipes.md)** | **[07. All 52 Crafting Recipes](wiki/07-Crafting-Recipes-EN.md)** | スライムスーツ4部位、武器・魔道具・ミツゴシ食品22種、正典8ボス共鳴核、カゲマス＆教団18ボス共鳴核の3×3作業台レシピ図<br>All 52 survival 3×3 crafting recipes with automatic Recipe Book unlock advancements |
-| **08** | **[08. 進捗13種・コマンド・コンフィグ＆最適化仕様](wiki/08-Commands-Config-and-Advancements.md)** | **[08. Advancements, Commands & Config](wiki/08-Commands-Config-and-Advancements-EN.md)** | 進捗ツリー全13種、`/mana` コマンド構文、`eminence_shadow-common.toml` 全13項目リファレンス、**`v1.0.6` 三角関数LUT＆ゼロアロケーション描画最適化**・`v1.0.8` WCAG AAA HUD＆軽量化<br>13 advancements, `/mana` commands, all 13 config options, LUT rendering, zero-lag async crater excavation & `v1.0.8` WCAG AAA HUD |
-| **📄 全統合版** | **[1ファイル完全統合版 仕様書 (`WIKI_SPECIFICATION.md`)](WIKI_SPECIFICATION.md)** | **[Master Spec (`WIKI_SPECIFICATION.md`)](WIKI_SPECIFICATION.md)** | 上記全8章のすべての数式・データ表・レシピ図を1つのMarkdownファイルに完全統合したマスター仕様書<br>Single-file master specification containing all 8 chapters in full detail |
-
----
-
-## 📸 Screenshots Gallery / スクリーンショット
+## 📸 スクリーンショット（Screenshots Gallery）
 
 | クリエイティブタブ＆全3D武器・共鳴核一覧 | 魔力伝導率99%・スライムスーツ3D変身＆HUD |
 | :---: | :---: |
@@ -61,13 +34,89 @@
 
 ---
 
-## ⚖️ License & Fan-Work Disclaimer / ライセンス・二次創作免責事項
+## 📚 公式Wiki ナビゲーション（Official Japanese & English Wiki Chapters）
+
+本リポジトリには、**日本語版（Japanese）** と **英語版（English）** に完全分離された **公式Wiki（全20ページ）** が収録されています。
+
+| 章 | 🇺🇸 English Wiki Page (English) | 🇯🇵 日本語 Wiki ページ (Japanese) | 内容ハイライト / Highlights |
+| :-: | :--- | :--- | :--- |
+| **🏠** | **[English Wiki Home](wiki/Home.md)** | **[日本語 Wiki Home](wiki/Home-JA.md)** | 全体アーキテクチャ図・最新更新内容・コンテンツ早見表 |
+| **01** | **[01. Getting Started & Controls](wiki/01-Getting-Started-and-Controls-EN.md)** | **[01. 導入・操作方法・推奨攻略チャート](wiki/01-Getting-Started-and-Controls.md)** | 開始起源選択（16キャラ）、全キーバインド一覧、イータからシャドウ(`400 HP`)へ至る攻略フロー |
+| **02** | **[02. Mana, 99% Conductivity & Suit](wiki/02-Mana-and-Slime-Bodysuit-EN.md)** | **[02. 魔力（MP）・伝導率99%・スライムスーツ](wiki/02-Mana-and-Slime-Bodysuit.md)** | 専用装束(50%)＆隊員(85%)＆正規(99%)伝導率、魔力変換シールド、**3D造形＆発光シャドウコート**＆日常服偽装（`V`） |
+| **03** | **[03. Combat, Parry & Status Marks](wiki/03-Combat-Parry-and-Status-Marks-EN.md)** | **[03. アクション戦闘・パリィ・体勢崩し・7大刻印](wiki/03-Combat-Parry-and-Status-Marks.md)** | ジャストガード・パリィ（`7 ticks`受付）、【体勢崩し】内部倍率、瞬駆/連閃、7大刻印 |
+| **04** | **[04. Ultimate Art: "I am Atomic."](wiki/04-I-Am-Atomic-EN.md)** | **[04. 究極奥義『I am Atomic.』全形態＆空間消滅エンジン](wiki/04-I-Am-Atomic.md)** | 発動姿勢による3形態（通常球体 / 第5話・指向性ビーム / **第20話・天頂ドーム**）、全5種Atomic比較表 |
+| **05** | **[05. Weapons, Artifacts & Gadgets](wiki/05-Weapons-and-Artifacts-EN.md)** | **[05. 武器・魔道具・アイテム図鑑](wiki/05-Weapons-and-Artifacts.md)** | シャドウ/シド系（**『漆黒のスライム球』**含む）、七陰専用7種、三英雄/教団/ラムダ12種、スライムギア＆ブロック・食品9種 |
+| **06** | **[06. All 26 Bosses, World Mobs & Allies](wiki/06-Bosses-and-Companions-EN.md)** | **[06. 全26体 ボス・世界Mob＆盟約](wiki/06-Bosses-and-Companions.md)** | **頂点ボス「シャドウ」(`400 HP`)**、七陰・ジョン・スミス・カゲマス17体、山賊/教団員/悪魔憑き/種族村、仲間化22名 |
+| **07** | **[07. All 64 Crafting Recipes](wiki/07-Crafting-Recipes-EN.md)** | **[07. 全64種 クラフトレシピ完全一覧](wiki/07-Crafting-Recipes.md)** | 一般隊員スーツ・正規スーツ強化・武器・魔道具・ギア・共鳴核26種の全64レシピ図 |
+| **08** | **[08. Advancements, Commands & Config](wiki/08-Commands-Config-and-Advancements-EN.md)** | **[08. 進捗・コマンド・コンフィグ＆最適化仕様](wiki/08-Commands-Config-and-Advancements.md)** | 進捗19種＋レシピ解放6種、`/mana`＆`/shadowbuild`、`eminence_shadow-common.toml` 全46項目＋サーバープリセット4種 |
+| **📄** | **[Master Spec (`WIKI_SPECIFICATION.md`)](WIKI_SPECIFICATION.md)** | **[1ファイル完全統合版 仕様書 (`WIKI_SPECIFICATION.md`)](WIKI_SPECIFICATION.md)** | 上記全8章を1つのMarkdownファイルに完全統合したマスター仕様書 |
+
+---
+
+## ✨ 主な特徴（Key Features）
+
+### 1. 3つの正典姿勢 × 全5種バリエーションを持つ究極奥義『I am Atomic.』
+- **通常球体（直立発動）**: 術者を中心に万象を消し飛ばす半径48m（`blastRadius` で設定可能）の青紫の球状クレーターを穿ちます（既定固定 `200` ダメージ）。
+- **指向性貫通ビーム（`Shift` スニーク＋発動 / アニメ第5話再現）**: 術者の背後36m以内と味方を一切傷つけず、前方扇状コーンのみを貫通消滅させます。
+- **天頂アトミック（上空 `Pitch <= -45°` を見上げて発動）**。原子核・電子軌道・電子回路が紫のドームを包み、地面にはドームと同じ大きさの魔法陣が広がります。解放直前にドームと魔法陣が収縮し、直後の紫白の光が雨・雷雨を晴らします。ダメージは0で地形は保たれます。
+- **All-Range Atomic (`300` DMG / 半径`48m`) ＆ Recovery Atomic (味方全体100%浄化・満腹度回復＋耐性II＆再生II＆移動速度I＋`+300 MP`＋村人ゾンビ・悪魔憑き浄化 / ボス敵に`35` DMG)**: さらに『開闢の漆黒剣』では **I am Archetype Atomic.**（`150` DMG・味方誤射なし・地形非破壊・クロノバースト＋自動パリィ3チャージ＋アルファ連動【アトミック・ユニゾン】）および **I am Catastrophe Atomic.**（`250` DMG）も行使可能です。
+
+- **`v1.1.1` バニラ準拠バランス＆46項目サーバーコンフィグ**: 全武器・3段階防具・ボス26体（頂点「シャドウ」`400 HP`）・一般敵・スキル威力をバニラ生存進行に調和させ、序盤の起源選択も専用装束のみ付与（`originGrantsStarterWeapons = false`）に調整しました。さらに全46項目のサーバー設定（PvP制限・ディメンション/スポーン保護・MP吸収上限・仲間上限・ボス体力倍率など）と4種類のプリセット（[SERVER_TESTING_GUIDE.md](docs/SERVER_TESTING_GUIDE.md) / `lore-overpowered` 含む）を備えています。
+- **空蝉と二振りの鎌**。『魔剣『血牙』』の空蝉の血牙では5本の剣が追尾し、『魔剣『血牙』』と『漆黒の剣』の空蝉の亜斗美吊苦では上向きの剣が1本ずつ9体の龍へ変わります。『魔女の大鎌』は赤い魔力球の噴射と暗紅紫の斬撃を放ち、『血の女王の鎌』は空中の血溜まりから追尾槍を放ちます。
+
+### 2. 3段階魔力伝導率（50% → 85% → 99%）・3D造形スライムスーツ変身＆『漆黒の剣』具現化
+- **3段階防具＆伝導率（4部位）**: **キャラクター専用装束（`50%`・吸収上限 `15%`）→ 一般隊員スーツ（`85%`・吸収上限 `30%`）→ 正規スライムスーツ（`99%`・既定吸収上限 `55%`）** と段階成長し、スキル消費MPを1/10に抑え、自然回復速度を最大 `+50%` 増幅します。
+- **被ダメージ魔力変換シールド**: 被ダメージの一部（正規フルスーツで最大 `55%`）を **`1.0 ダメージ = 15.0 MP`** で変換吸収し、防御面とバニラの緊張感を両立します。
+- **`v1.0.6` 3D造形＆発光シャドウ変身＆日常服偽装（`V` キー）**: フル装備で **3関節×9パネル裾、顔開口部奥で光る真紅の瞳、45°額ダイヤ＆紫宝ブローチ、3関節金具リボン、3段巨大ウイング襟、2段階スライム翼、フルブライト発光レイヤー** を備えた3Dシャドウ姿へ変身。`V` キーで伝導率99%を維持したまま通常スキンへ擬態可能。
+- **素手スニーク右クリック具現化**: 一度ボスの「シャドウ」を撃破すると、フルスーツ着用時に **素手で `Shift + 右クリック`** するだけでいつでも『漆黒の剣』を具現化でき、技9「スライム収納」で収納（`+150 MP` 回収）できます。
+
+### 3. ジャストガード・パリィ、体勢崩し（Posture Break）＆ 7大戦闘刻印
+- **ジャストガード・パリィ（武器所持またはスーツ着用で `Shift`）**: ガード開始から `7 ticks (0.35秒)` 以内に攻撃を受けるとパリィ成立！ **MP `+20` 回復**＋飛び道具1.75倍速跳ね返し＋武器固有カウンター追撃に加え、ボスの黒鉄スライム硬化や霧化・隠密を打ち破る **【体勢崩し（被ダメ1.45倍）】** を誘発します。
+- **7大戦闘刻印システム**: **『双牙の刻印』『出血』『鋼糸（3秒スタン迎撃）』『業火（最大HP割合炎上）』『絶禍（ガード粉砕＆直接体勢崩し）』『堕落（攻撃-20%・被ダメ+25%）』『魔力阻害（回復-70%）』** がリアルタイムに絡み合います。
+
+### 4. 全26体の専用3Dモデル＆多段階覚醒ボス・格付けランク（Rank 0〜8）・仲間化（盟約）システム
+- **正典8ボス攻略＆格付けランク**: **イータ → ガンマ → ベータ → イプシロン → ゼータ → デルタ → アルファ** を制覇し、最後に4段階覚醒＆半径44m結界ドームを持つ **頂点ボス「シャドウ」 (`400 HP`)** に挑みましょう。撃破ごとにRankが上がり、攻撃力（最大 `+24%`）・最大MP（`+800`）・自然回復（`+16/s`）・防御軽減（`+12%`）が成長します（`enableShadowRankBonuses` でオン／オフ可能）。
+- **カゲマス＆原作英雄・教団幹部（18体・全員専用3D衣装＆発光モデル対応）**: 超精鋭 **ジョン・スミス**、**ジミナ・セーネン**、**切り裂きジャック**、ナンバーズ（**ウィクトーリア・ラムダ・ニュー**）、三英雄（**256×256聖騎士オリヴィエ・フレイヤ・リリ**）、**36パーツ（9尾×4関節）金毛九尾ユキメ**、**アウロラ**、**256×256エリザベート**、**ベアトリクス**、**アンネローゼ**、**クレア**、そしてディアボロス教団（**第5席フェンリル・第四魔界の王ラグナロク・第11席ネルソン**）が固有3D衣装・発光テクスチャ・武器・ブレイクギミック付きで参戦！
+- **シャドウガーデンの盟約（仲間化）**: 教団幹部を除く全22名は、撃破後（またはHP 15%以下）にフルスライムスーツで右クリックすると仲間として契約可能！ 右クリックで **AIモード切替（護衛追従 / 積極索敵 / その場待機）＆魔力供給ヒール**、`Shift + 右クリック` でいつでも **模擬戦（手合わせ）** が楽しめます。
+
+---
+
+## 🎮 操作方法クイックリファレンス（Controls）
+
+| アクション | デフォルトキー | 説明 |
+| :--- | :---: | :--- |
+| **スキル / 射撃モード切替** | `Z`（逆順 `Shift + Z`） | 武器・魔道具の選択中スキルを切り替えます |
+| **スキル発動** | `右クリック` | 選択中のスキルをMPを消費して発動します |
+| **スライムガード ＆ パリィ** | `Shift` 長押し | 攻撃着弾の瞬間（7 ticks以内）に押すとジャストガード・パリィ反撃（`+20 MP` ＆ 体勢崩し） |
+| **高速移動（瞬駆 / 連閃）** | 地上・空中で `Space × 2` | 『漆黒の剣』またはフルスーツ素手で無制限瞬駆、『陰の剣（アルファ）』で3チャージ連閃 |
+| **『漆黒の剣』具現化 / 収納** | フルスーツ＋**素手で `Shift + 右クリック`** | シャドウ撃破後、`Shift + 右クリック` で具現化、技9「スライム収納」でスーツへ収納（`+150 MP`） |
+| **シャドウ外装 / 日常服偽装切替** | `V` キー | フルスーツ着用時の3Dシャドウ外装と通常スキン見た目を切替（99%伝導率は維持） |
+
+---
+
+## 🛠️ 導入・ビルド方法（Installation & Build）
+
+### 動作環境
+- **Forge 1.20.1 版**: Minecraft `1.20.1` / Forge `47.2.0+` (`47.4.28` 推奨) / **Java 17**
+- **前提MOD**: なし（単体で完全動作。レシピ確認用に `JEI` の併用を推奨）
+
+### ソースからのビルド手順
+```bash
+# リポジトリのクローン
+git clone https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic.git
+cd The-Eminence-in-Shadow-Shadow-Garden-Atomic
+
+# ユニットテスト＆クリーンリリースJAR検証付きビルド
+./gradlew test build
+```
+
+---
+
+## ⚖️ ライセンス・二次創作免責事項（Disclaimer & License）
 
 - **License**: **All Rights Reserved**（詳細は [LICENSE](LICENSE) を参照）
-  - **EN**: Distributed free of charge. No unauthorized redistribution or commercial sale. Inclusion in CurseForge / Modrinth modpacks and use in videos or livestreams are permitted with credit and a link back.
-  - **JA**: **All Rights Reserved**（無断転載・再配布・商用販売禁止／完全無料配布）。クレジット表記と配布元リンクの明記を条件に、CurseForge / Modrinth のMODパックへの収録および動画投稿・ライブ配信での利用を許可します。
+  - 本MODは完全無料で配布します。無断転載・再配布および商用販売を禁止します。クレジット表記と配布元リンクの明記を条件に、CurseForge / Modrinth のMODパックへの収録および動画投稿・ライブ配信での利用を許可します。
 - **二次創作に関する免責・権利表記**:
-  - **EN**: Unofficial, non-commercial fan-made work inspired by *The Eminence in Shadow* (Daisuke Aizawa / Touzai / KADOKAWA / Aiming Inc.). No official anime or game assets (audio, textures, or 3D models) are included. Some character textures are based on an existing Minecraft skin pack. The mod code is original, and all sound effects are synthesized using vanilla Minecraft sound events. The mod will be removed immediately upon request from rights holders.
   - 本MODは逢沢大介先生・東西先生・KADOKAWA・株式会社Aimingおよび『陰の実力者になりたくて！』製作委員会とは一切関係のない、ファンによる非公式・非営利の二次創作MODです。原作のキャラクター・名称・世界観に関する著作権・商標権その他の知的財産権はすべて原著作者および各権利者様に帰属します。
   - アニメやゲームの公式素材（音声・テクスチャ・3Dモデル等）は同梱していません。一部のキャラクターテクスチャには既存のMinecraft用スキンパックを使用しています。MODのコードは独自制作で、効果音はすべてバニラ音源の合成で実装しています。
   - 権利者様からの削除・修正要請があった場合は速やかに対応いたします。

@@ -1,70 +1,68 @@
-# 🌑 The Eminence in Shadow: Shadow Garden & Atomic — 公式Wiki (Japanese Wiki)
+# 🌑 The Eminence in Shadow: Shadow Garden & Atomic — Official English Wiki
 
 <div align="center">
 <img src="../docs/images/icon.png" alt="Shadow Garden Icon" width="140" />
 
-**『陰の実力者になりたくて！』Minecraft アクション＆RPG MOD (`v1.0.8` — Forge 1.20.1 / NeoForge 1.21.1) 公式攻略＆仕様Wikiへようこそ！**
+**Welcome to the Official English Strategy & Technical Specification Wiki for _The Eminence in Shadow: Shadow Garden & Atomic_ (`v1.1.1` — Forge 1.20.1)!**
 
-🌐 **Language / 言語切替**: **🇯🇵 日本語 Wiki (現在)** ｜ **[🇺🇸 English Wiki (Switch to English)](Home-EN.md)**
+🌐 **Language / 言語切替**: **🇺🇸 English Wiki (Current)** ｜ **[🇯🇵 日本語 Wiki (Switch to Japanese)](Home-JA.md)**
 </div>
 
-**[v1.1.0 Beta Wiki（日本語）](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic-Beta/blob/main/wiki/Home.md)**（Betaリポジトリの閲覧権限が必要です）
+---
+
+## What's new in 1.1.1
+
+- **Vanilla-Aligned Progression & Balance Rebalance**: Preserves canon hierarchy (Lord Shadow `400 HP` > Ragnarok `380 HP` > Aurora `345 HP` > Elisabeth `320 HP` > Alpha `310 HP`) and the 3-tier mana conductivity system (`10% → 50% → 85%/99%`), while scaling weapons (`6.0–12.0` ATK), skill damages, armor defense (`11/15/20`), Slime Suit MP absorption (Tier-2 `55%` default cap), and Origin starter claims (`attire` only by default; earn boss weapons through progression) to harmonize with vanilla Minecraft survival tension.
+- **In-Game Guide Book (`shadow_chronicle` — *Shadow Garden Chronicle*)**: Automatically granted on first world entry (configurable via `starterGuideBook`, and always craftable with **Book + Coal**). Presents minimal essentials across 5 Shadow Garden-styled tabs (Quick Start, live-keybind Controls, Mana & Arts, Key Gear, and Bosses/Allies + active server rules) for players who don't read Wikis.
+- **Expanded Server Config Suite (`46` Total Options in `eminence_shadow-common.toml`)**: Includes dedicated server controls for skill/PvP/companion multipliers, MP cost & cooldown multipliers, Atomic PvP / allowed dimensions / spawn-protection radius, Slime Suit max absorption, MP regen multiplier, Dash/Parry/Rank toggles, starter weapon/attire/chronicle delivery, Shadow Mastery orb gating, boss HP multipliers/passive regen/active caps, companion recruitment/per-player caps, and village church Possessed spawns — complete with 4 server presets.
+- **1.1.0 Core Additions Included**: 16-Character Origin Selection (`origin_selector`), `black_slime_orb`, `slime_multitool`, `slime_dart`, `super_slime_block`, `skill_tuning_table`, Race Villages & Abandoned Ruins, Possessed curing & Member→Shadow Suit progression, and `/shadowbuild` (12 structures).
+
+[Installation](01-Getting-Started-and-Controls-EN.md) | [Zenith Atomic](04-I-Am-Atomic-EN.md) | [Weapon stats](05-Weapons-and-Artifacts-EN.md) | [Boss guide](06-Bosses-and-Companions-EN.md)
 
 ---
 
-## 1.0.8の更新内容
+## 🧭 English Wiki Chapters Navigation
 
-- **魔剣『血牙』 (`fenrir_katana`) 大太刀リファイン**: 刀身と反りの向きを修正し、身の丈超えの燃える血紅色大太刀（リーチ `+1.55`）へ刷新しました。
-- **『ラムダの黒鞭』 (`lambda_whip`) ＆ イータ第6技「スライム剣・地裂落剣」実装**: ラムダの黒鞭（引き寄せ鞭槍＋出血・暗闇＆味方回復/強化）およびイータの新規技・ボスAI（地上スライム剣打ち上げ＋上空落剣）を追加し、アウロラの魔力オーブ生成数と発光輪を強化しました。
-- **ディメンション移動時のマナ・外装維持修正**: ネザー／エンド往復やリスポーン後に最大MPが `1,000` に固定されたり `V` キーでの日常服偽装が効かなくなる不具合を解消しました。
-- **HUD / 画面エフェクト全面刷新 ＆ 日英原作表記統一**: WCAG AAA 高コントラスト・GUIスケール/オフハンド/字幕と重ならない適応レイアウト・ソフトビネット化・チャット画面より手前への描画を実装し、日英翻訳を原作表記へ統一しました。
+> 🇯🇵 日本語のWikiページ一覧は **[日本語 Wiki ホーム (`Home-JA.md`)](Home-JA.md)** をご覧ください。
 
-[導入環境](01-Getting-Started-and-Controls.md) ｜ [天頂アトミック](04-I-Am-Atomic.md) ｜ [武器の性能](05-Weapons-and-Artifacts.md) ｜ [ボス攻略](06-Bosses-and-Companions.md)
-
----
-
-## 🧭 日本語 Wiki 全章インデックス（Japanese Chapters）
-
-> 🇺🇸 For the English Wiki chapters, please visit **[English Wiki Home (`Home-EN.md`)](Home-EN.md)**.
-
-| 章 | 日本語ページリンク (Japanese) | English Page Link | 収録内容 |
+| Chap. | English Page Link | Japanese Page Link | Contents Overview |
 | :-: | :--- | :--- | :--- |
-| **01** | **[導入・操作方法・推奨攻略チャート](01-Getting-Started-and-Controls.md)** | **[EN Chap. 01](01-Getting-Started-and-Controls-EN.md)** | インストール手順、全キーバインド詳細、**第七席イータから陰の実力者シャドウへ至る8ステップ攻略ガイド** |
-| **02** | **[魔力（MP）・魔力伝導率99%・スライムスーツ](02-Mana-and-Slime-Bodysuit.md)** | **[EN Chap. 02](02-Mana-and-Slime-Bodysuit-EN.md)** | 魔力伝導率（`10% → 50% → 99%`）と実消費MPの数式、最大MP `7,000` 共鳴スケーリング、魔力変換シールド（`1 DMG = 10 MP`）、**`v1.0.6` 3D造形シャドウコート（3関節9パネル裾＆発光レイヤー）**＆日常服偽装（`V`） |
-| **03** | **[アクション戦闘・パリィ・体勢崩し・7大刻印](03-Combat-Parry-and-Status-Marks.md)** | **[EN Chap. 03](03-Combat-Parry-and-Status-Marks-EN.md)** | スライムガード、ジャストガード・パリィ（`7 ticks`受付＆6大恩恵）、【体勢崩し（Posture Break）】倍率計算、高速移動（瞬駆/連閃）、7大刻印（**双牙・出血・鋼糸・業火・絶禍・堕落・魔力阻害**） |
-| **04** | **[究極奥義『I am Atomic.』全形態＆空間消滅エンジン](04-I-Am-Atomic.md)** | **[EN Chap. 04](04-I-Am-Atomic-EN.md)** | 詠唱タイムライン＆中西演出（爆発前無音）、**発動姿勢による3形態（通常球体 / 第5話・指向性貫通ビーム / 第20話・天頂ドームと魔法陣）**、全5種Atomic比較表 |
-| **05** | **[全30種 3D武器・魔道具・消費アイテム完全図鑑](05-Weapons-and-Artifacts.md)** | **[EN Chap. 05](05-Weapons-and-Artifacts-EN.md)** | シャドウ/シド系9種、**七陰専用武器7種（各5〜6スキル収録）**、三英雄・魔女・血の女王・妖狐・剣聖・教団幹部・ラムダ武器12種、ミツゴシ商会アイテム2種の全ステータス＆全スキル数値 |
-| **06** | **[全26体 ボス攻略データ＆シャドウガーデンの盟約](06-Bosses-and-Companions.md)** | **[EN Chap. 06](06-Bosses-and-Companions-EN.md)** | **4段階覚醒ボス「シャドウ」**（半径44m結界ドーム）、**七陰7名**、**超精鋭「ジョン・スミス」**、**専用3D衣装＆発光モデル対応のカゲマス英雄＆教団幹部17体**のパラメータ・弱点、**仲間化（盟約）・AI戦術・模擬戦・ユニゾン連携** |
-| **07** | **[全52種 クラフトレシピ完全一覧](07-Crafting-Recipes.md)** | **[EN Chap. 07](07-Crafting-Recipes-EN.md)** | スライムスーツ4部位、武器・魔道具・ミツゴシ食品22種、正典8ボス共鳴核、カゲマス＆教団18ボス共鳴核の3×3作業台レシピ一覧 |
-| **08** | **[進捗13種・コマンド・コンフィグ＆最適化仕様](08-Commands-Config-and-Advancements.md)** | **[EN Chap. 08](08-Commands-Config-and-Advancements-EN.md)** | 進捗ツリー全13種、`/mana` コマンド構文、`eminence_shadow-common.toml` 全13項目リファレンス、**`v1.0.6` LUT＆ゼロアロケーション描画最適化**・非同期クレーター生成 |
-| **📄** | **[1ファイル統合版マスター仕様書 (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** | — | 全8章のデータを単一ファイルで検索・閲覧できるマスタードキュメント |
+| **01** | **[Getting Started, Controls & Progression Guide](01-Getting-Started-and-Controls-EN.md)** | **[JA Chap. 01](01-Getting-Started-and-Controls.md)** | Installation requirements, complete keybindings reference, and the **8-Step Survival Progression Route from 7th Seat Eta to Lord Shadow** |
+| **02** | **[Mana (MP), 99% Conductivity & Slime Bodysuit](02-Mana-and-Slime-Bodysuit-EN.md)** | **[JA Chap. 02](02-Mana-and-Slime-Bodysuit.md)** | Mana Conductivity formulas (`10% → 50%/85% → 99%`), `3,800` Max MP resonance scaling, Mana Shield Defense (`1 DMG = 15 MP`, default `55%` Tier-2 cap), **3D Sculpted Shadow Coat (3-joint 9-panel skirt & emissive glow)** & Civilian Disguise (`V`) |
+| **03** | **[Action Combat, Just-Guard Parry & 7 Status Marks](03-Combat-Parry-and-Status-Marks-EN.md)** | **[JA Chap. 03](03-Combat-Parry-and-Status-Marks.md)** | Slime Guard, Just-Guard Parry (`7 ticks` window & 6 parry rewards), **Posture Break** damage multipliers, High-Speed Dash, and the **7 Combat Marks (Twin Fang, Bleed, Steel Thread, Hellfire, Calamity Break, Depravity, Magic Inhibition)** |
+| **04** | **[Ultimate Art: "I am Atomic." Engine & All Modes](04-I-Am-Atomic-EN.md)** | **[JA Chap. 04](04-I-Am-Atomic.md)** | Chant timeline & Nakanishi Pre-Blast Silence, **3 Posture-Controlled Modes (Standard Sphere / Ep.5 Directional Beam / Ep.20 Zenith Dome and Magic Circle)**, and all 5 Atomic variants |
+| **05** | **[Weapons, Artifacts & Gadgets Catalog](05-Weapons-and-Artifacts-EN.md)** | **[JA Chap. 05](05-Weapons-and-Artifacts.md)** | Complete stats, MP costs, cooldowns, and damage formulas for Shadow/Cid weapons (incl. Jet-Black Slime Orb), **7 Seven Shadows weapons**, 12 Hero/Witch/Cult/Lambda weapons, and Mitsugoshi/Slime gear |
+| **06** | **[All 26 Bosses, World Mobs & Covenant](06-Bosses-and-Companions-EN.md)** | **[JA Chap. 06](06-Bosses-and-Companions.md)** | **Apex Lord Shadow (`400 HP`)**, Seven Shadows, John Smith, **17 Kagemasu/Cult Bosses**, Bandits/Cultists/Possessed/Villages, and the **22-Character Companion System** |
+| **07** | **[Complete 64 Crafting Recipes Reference](07-Crafting-Recipes-EN.md)** | **[JA Chap. 07](07-Crafting-Recipes.md)** | Full crafting grids for Member & Slime Suits, weapons, Black Slime Orb, Chronicle, tools/gear, 8 canon boss resonators, and 18 Kagemasu/Cult boss resonators |
+| **08** | **[Advancements, Commands, Config & Architecture](08-Commands-Config-and-Advancements-EN.md)** | **[JA Chap. 08](08-Commands-Config-and-Advancements.md)** | All 19 gameplay advancements (+ 6 recipe unlocks), `/mana` & `/shadowbuild` commands, all 46 `eminence_shadow-common.toml` options & server presets, and LUT/Zero-Alloc optimizations |
+| **📄** | **[Single-File Master Specification (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** | — | Combined bilingual master technical specification in a single document |
 
 ---
 
-## 🗺️ システム全体アーキテクチャ（System Overview）
+## 🗺️ System Architecture Overview
 
 ```mermaid
 flowchart TD
-    subgraph PlayerCore["1. 魔力・スライムスーツ基盤 (Chap. 02)"]
-        Suit["スライムスーツ 4部位<br/>魔力伝導率 10% → 99%"]
-        Shield["魔力変換シールド<br/>1 DMG = 10 MP / 落下10 MP無効"]
-        Morph["v1.0.6 3D造形シャドウコート & 偽装 (V)<br/>3関節9パネル裾・発光レイヤー・剣具現化"]
+    subgraph PlayerCore["1. Mana & Slime Bodysuit Core (Chap. 02)"]
+        Suit["Slime Bodysuit (4 Pieces)<br/>Mana Conductivity 10% → 50% → 85% / 99%"]
+        Shield["Mana Conversion Shield<br/>1 DMG = 15 MP / Default 55% Tier-2 Cap"]
+        Morph["3D Sculpted Shadow Coat & Disguise (V)<br/>3-Joint 9-Panel Skirt, Glow Layer & Blade Materialization"]
     end
 
-    subgraph CombatCore["2. アクション戦闘・7大刻印 (Chap. 03)"]
-        Parry["ジャストガード・パリィ (Shift 7t)<br/>+25 MP & 飛び道具反射 & 固有反撃"]
-        Break["体勢崩し (Posture Break)<br/>硬化・霧化・隠密解除 & 被ダメ1.45〜2.0倍"]
-        Marks["7大刻印・状態異常<br/>双牙 / 出血 / 鋼糸 / 業火 / 絶禍 / 堕落 / 魔力阻害"]
+    subgraph CombatCore["2. Action Combat & 7 Status Marks (Chap. 03)"]
+        Parry["Just-Guard Parry (Shift 7t)<br/>+20 MP, Projectile Deflect & Weapon Counter"]
+        Break["Posture Break<br/>Cancels Mist/Stealth/Armor & 1.45x-2.0x Damage"]
+        Marks["7 Combat Marks & Status Engine<br/>Twin Fang / Bleed / Steel Thread / Hellfire / Calamity / Depravity / Inhibition"]
     end
 
-    subgraph ArsenalCore["3. 全30種 3D武器 & I am Atomic (Chap. 04 & 05)"]
-        Weapons["全30種 3D武器・魔道具・アイテム<br/>Zキーでマルチスキル切替"]
-        Atomic["究極奥義『I am Atomic.』<br/>3つの姿勢制御 (球体/第5話ビーム/第20話ドーム&天蓋ピラー) × 5種"]
+    subgraph ArsenalCore["3. 3D Weapons, Black Slime Orb & I am Atomic (Chap. 04 & 05)"]
+        Weapons["3D Weapons, Black Slime Orb & Slime Gear<br/>Cycle Multi-Skill Arts with Z / Shift+Z"]
+        Atomic["Ultimate Art: 'I am Atomic.'<br/>3 Posture Modes (Sphere / Ep.5 Beam / Ep.20 Pre-Dome & Zenith Pillar) × 5 Variants"]
     end
 
-    subgraph BossCore["4. 全26体ボス & シャドウガーデンの盟約 (Chap. 06)"]
-        Rank["正典8ボス制覇 & 格付けRank (0→8)<br/>攻撃+96% / MP+2,000 / 回復+48/s / 軽減+32%"]
-        Allies["全22名 仲間化（盟約）& 全26体専用3Dモデル<br/>追従護衛 / 積極索敵 / 待機 / 模擬戦 / 連携奥義"]
+    subgraph BossCore["4. All 26 Bosses (400 HP Apex) & Covenant (Chap. 06)"]
+        Rank["Canon 8 Bosses & Shadow Garden Rank (0→8)<br/>+24% Attack / +800 MP / +16 MP/s / +12% Mitigation"]
+        Allies["22 Companions & World Villages/Mobs<br/>Follow Guard / Aggressive Hunt / Hold Position / Sparring / Unison"]
     end
 
     Suit --> Shield
@@ -80,14 +78,15 @@ flowchart TD
 
 ---
 
-## 📊 コンテンツ収録数サマリー
+## 📊 Content Summary at a Glance
 
-| カテゴリ | 収録数 | 内訳・備考 |
+| Category | Count | Breakdown & Highlights |
 | :--- | :---: | :--- |
-| **専用3D武器・魔道具・消費アイテム** | **30種** | シャドウ/シド系9種 ＋ 七陰専用7種（各5〜6技） ＋ 三英雄・カゲマス・教団・ラムダ系12種 ＋ ミツゴシ食品2種 |
-| **スライムスーツ防具** | **4部位** | フード・コート・タイツ・ブーツ（フル装備で伝導率99%＆`v1.0.6` 3D造形・発光シャドウコート変身＋カスタムアイテムアイコン） |
-| **多段階覚醒ボスエンティティ** | **26体** | 4段階覚醒「シャドウ」 ＋ 七陰7名 ＋ ジョン・スミス ＋ **専用3D衣装＆発光モデル完備のカゲマス英雄・ナンバーズ14名＆教団幹部3体** |
-| **仲間化（盟約）可能キャラクター** | **22名** | 教団幹部3体（フェンリル・ラグナロク・ネルソン）とシャドウ本人を除く全22名が仲間化＆模擬戦対応 |
-| **ボス召喚用・共鳴核＆スポーンエッグ** | **各26種** | サバイバル用3D共鳴核26種（撃破後は味方直接召喚器としても機能）＋ クリエイティブ用スポーンエッグ26種 |
-| **サバイバル・クラフトレシピ** | **52種** | レシピブック自動解放＆JEI完全対応 |
-| **カスタム進捗（Advancements）** | **13種** | スライムスーツ着用から七陰全席制覇、シャドウ撃破、`I am Atomic.` 発動まで |
+| **Custom 3D Weapons, Artifacts & Gear** | **39** | 10 Shadow/Cid items (incl. Jet-Black Slime Orb) + 7 Seven Shadows weapons + 12 Hero/Witch/Cult/Lambda weapons + 10 Grimoire/Chronicle/Signal/Slime tools, blocks & treats |
+| **Armor Sets (3 Tiers)** | **12 pcs** | 16-Character Attire (4 pcs, `50%` cond / `15%` cap), Operative Slime Suit (4 pcs, `85%` cond / `30%` cap), Full Slime Bodysuit (4 pcs, `99%` cond / `55%` default cap & 3D Shadow Coat morph) |
+| **Multi-Phase Boss Entities** | **26** | Apex Lord Shadow (`400 HP`) + 7 Seven Shadows + John Smith + 17 Kagemasu Heroes/Numbers & Cult Executives |
+| **Field Mobs, Possessed & Villagers** | **8 + Villages** | Bandits, Bandit Archers, Cult Acolytes, Possessed, Shadow Garden Members & Beastkin/Elf/Human Villages |
+| **Recruitable Companions (Covenant)** | **22** | Every boss except the 3 Cult Executives (Fenrir, Ragnarok, Nelson) and Lord Shadow himself can be recruited as an AI companion |
+| **Boss Summoning Resonators & Spawn Eggs** | **26 + Eggs** | 26 craftable 3D Resonators + 34 creative Spawn Eggs (26 Bosses + 8 Field Mobs/NPCs) |
+| **Survival Crafting Recipes** | **64** | Automatically unlocked in the vanilla Recipe Book (6 unlock advancements) and viewable in JEI |
+| **Custom Advancements** | **19** | Full progression tree from Origin awakening, Member/Slime Suits & curing Possessed to conquering the Seven Shadows, Lord Shadow & `I am Atomic.` |
