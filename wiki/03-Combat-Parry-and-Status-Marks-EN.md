@@ -10,11 +10,11 @@
 
 | Mechanic | Value & Specification |
 | :--- | :--- |
-| **Activation Input** | Hold **`Shift` (Sneak)** while holding any mod skill weapon or wearing at least 1 Slime Bodysuit piece (toggleable via server config `enableJustGuardParry`) |
-| **Standard Slime Guard Mitigation** | Holding Weapon: **`60%` damage reduction** / Unarmed in Suit: **`50%` damage reduction** (Costs `4.0 MP` per hit; `30%` reduction if out of MP) |
-| **Just-Guard Parry Window** | First **`7 ticks (0.35 seconds)`** after pressing Sneak (HUD displays `⚡ Just-Guard Ready (Parry)`) |
+| **Activation Input** | Hold **`X` Key** (or Sneak `Shift` only if client config `guardUseShiftFallback = true`) while holding any mod skill weapon or wearing at least 1 Slime Bodysuit piece (`enableJustGuardParry`) |
+| **Standard Slime Guard Mitigation** | Holding Weapon: **`60%` damage reduction** / Unarmed in Suit: **`50%` damage reduction** (`4.0 MP` per hit; `30%` if out of MP) |
+| **Just-Guard Parry Window** | First **`7 ticks (0.35 seconds)`** after starting guard (HUD displays `⚡ Just-Guard Ready (Parry)`) |
 | **Parry Re-Stance Cooldown** | `14 ticks (0.70 seconds)` — **Automatically resets to `0` immediately upon a successful parry**, enabling chained parries against multi-hit combos! |
-| **Auto-Parry Charges** | Casting *I am Archetype Atomic.* with the *Archetype Shadow Blade* (3 charges) or *Progenitor Paladin: Hellfire Release* with Olivier's *Holy Sword* (2 charges) grants **Auto-Parry charges that automatically trigger a Just-Guard Parry upon taking damage even without pressing Shift**. |
+| **Auto-Parry Charges** | Casting *I am Archetype Atomic.* with the *Archetype Shadow Blade* (3 charges) or *Progenitor Paladin: Hellfire Release* with Olivier's *Holy Sword* (2 charges) grants **Auto-Parry charges that automatically trigger a Just-Guard Parry upon taking damage even without pressing Guard**. |
 
 ### The 6 Rewards of a Successful Just-Guard Parry
 1. **100% Damage Immunity & Invulnerability Frames**: Completely nullifies the triggering attack and grants `12 ticks` of invulnerability (`24 ticks` of invulnerability when parrying an enemy's *I am Atomic* wave).
@@ -27,6 +27,9 @@
 ---
 
 ## 2. [Posture Break] Internal Mechanics
+
+![Posture Break vs Eta](../docs/images/screenshot_8_parry_posture_break.png)
+*Boss transitioning to the yellow `[POSTURE BROKEN!]` boss bar state after a Just-Guard Parry*
 
 Landing a **Just-Guard Parry** against a boss or striking them while empowered by the **[Calamity Break (Zekka)]** buff inflicts **[Posture Break]** (turning their boss bar yellow and displaying the `[POSTURE BROKEN!]` tag):
 
@@ -41,8 +44,8 @@ Landing a **Just-Guard Parry** against a boss or striking them while empowered b
 
 ## 3. High-Speed Movement (Shadow Dash / Rapid Dash)
 
-- **Trigger Input**: Double-tap jump (`Space × 2` within `8 ticks`) on the ground or in mid-air (toggleable via `enableShadowDash`).
-- **Holding *Jet-Black Sword*, *Jet-Black Slime Orb*, or Unarmed in Full Slime Bodysuit**: Unleashes **unlimited Shadow Dash** (except while holding Beta's bow).
+- **Trigger Input**: Double-tap jump (`Space × 2` within `8 ticks`) on the ground or in mid-air (`enableShadowDash`; excludes Elytra gliding, water, or creative flight).
+- **Holding *Jet-Black Sword*, *Jet-Black Slime Orb*, or Unarmed in Full Slime Bodysuit**: Triggers **up to 2 consecutive mid-air Shadow Dashes** (`8.0 MP` conductivity-scaled; resets immediately on ground, water, or climbables; disabled while holding Beta's bow).
 - **Holding Alpha's *Blade of Shadow* (or wearing matching Character Attire)**: Unleashes **3-charge Rapid Dash**.
 - **Fall Damage Protection**: Grants `36 ticks (1.8 seconds)` of complete fall damage immunity after dashing.
 
@@ -58,7 +61,7 @@ Marks and custom status effects applied to your current target are synchronized 
 | **Bleed**<br/>*(出血)* | Up to `5` Stacks<br/>(`120–180 ticks`) | Aurora, Elisabeth, Jack the Ripper, Fenrir & Lambda weapons and skills | ① Deals $\min(6.0,\ 0.8 \times \text{Stacks})$ true DoT (`eminence_shadow:combat_mark`, bypasses boss fire/magic immunity, non-lethal leaving 1 HP) every `25 ticks`.<br/>② Multiplies the bonus magic damage (and select skills) of Bleed-resonance weapons (*Witch's Scythe*, *Crimson Queen's Scythe*, *Bloodstained Cards*, *Demon Sword: Bloodfang*, *Lambda's Black Whip*) by **$(1.0 + 0.16 \times \text{Stacks})$× (up to 1.80× at 5 stacks)**! |
 | **Steel Thread**<br/>*(鋼糸)* | Up to `3` Stacks | Right-clicking *Shadow's Encrypted Memo*, Boss John Smith | Defensive counter stacks applied to self. Upon taking a non-projectile hit, consumes 1 stack to **completely nullify the attack** and deal **`8.0` damage (35% armor-piercing) + `60 ticks (3.0s)` of Slowness VI & Weakness III + `24 ticks (1.2s)` of Blindness** to the attacker. |
 | **Hellfire (Gouka)**<br/>*(業火)* | `100–140 ticks`<br/>(5.0–7.0s) | Olivier's *Holy Sword* critical hits & skills, Bosses Olivier & Ragnarok | Every `20 ticks (1.0s)`, inflicts **`2.5%` of the target's Max HP** (clamped between `1.5` and `10.0`) as `eminence_shadow:combat_mark` damage (effective against all fire/magic-immune bosses; non-lethal). |
-| **Calamity Break (Zekka)**<br/>*(絶禍)* | `60–180 ticks`<br/>(3.0–9.0s) | *Archetype Shadow Blade*, Freya's *Wedge of Ego*, Olivier's *Holy Sword* | Self-empowerment breaker buff:<br/>① Passively multiplies all damage dealt by **`1.18×`** (**`1.45×` against shield-blocking targets + forcibly disables vanilla shields**).<br/>② Every hit **directly triggers Boss [Posture Break] (45–90 ticks) without needing a parry** (the only way to shatter Ragnarok's Break Armor head-on). |
+| **Calamity Break (Zekka)**<br/>*(絶禍)* | `60–180 ticks`<br/>(3.0–9.0s) | *Archetype Shadow Blade*, Freya's *Wedge of Ego*, Olivier's *Holy Sword* | Self-empowerment breaker buff multiplying damage dealt by **`1.18×`** (**`1.45×` against shield-blocking players + forcibly disables vanilla shields**; automatic per-hit infinite posture stun was removed so Just-Guard Parry and heavy ults keep clear tactical value). |
 | **Depravity (Daraku)**<br/>*(堕落)* | `80–140 ticks`<br/>(4.0–7.0s) | Yukime's *Spirit Fox Iron Fan* crits & ultimate, Bosses Eta & Ragnarok | Inflicts Weakness I, **reduces the target's outgoing damage by `-20% (0.80×)`**, and **increases all damage the target takes by `+25% (1.25×)`**. |
 | **Magic Inhibition**<br/>*(魔力阻害)* | `60–160 ticks`<br/>(3.0–8.0s) | *Calamity Witch's Scythe*, *Crimson Queen's Scythe*, *Sanctuary Magic Staff* | **Reduces all HP healing received by the target (natural regen, lifesteal, healing skills, potions) by `-70% (0.30×)`**. |
 

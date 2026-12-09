@@ -6,9 +6,21 @@
 
 ---
 
-## 1. Chant & Presentation Timeline Specification
+## 1. Chant, Charge & Presentation Timeline Specification
 
-When casting any *"I am Atomic."* variant, the caster levitates into the air and becomes **completely invulnerable until detonation** (Resistance V + full damage cancellation controlled via `mana.isActiveAtomicRunning()`). MP and cooldowns are finalized upon release (if the caster's MP was drained below the cost during chanting, `PlayerMana.drainUpTo()` safely drains remaining MP).
+### Chargeable Activation (`v1.1.2`)
+All five *"I am Atomic."* ultimates (*I am Atomic.*, *All-Range Atomic*, *Recovery Atomic*, *Archetype Atomic*, and *Catastrophe Atomic*) now use **Hold Right-Click Charge Casting** (`AtomicChargeHelper`):
+- **Charge Thresholds**:
+  - **Standard / All-Range / Archetype / Catastrophe**: **`20 ticks` (1.0s)** minimum to ignite → **`60 ticks` (3.0s)** full power.
+  - **Recovery Atomic**: **`15 ticks` (0.75s)** minimum to ignite → **`40 ticks` (2.0s)** full power.
+- **Scaling with Charge Progress (`0.0 → 1.0`)**:
+  - **Damage / Recovery Power**: `0.55×` at minimum charge → `1.00×` at full charge.
+  - **Blast Radius**: `0.50×` at minimum charge → `1.00×` at full charge.
+  - **MP Cost**: `0.65×` at minimum charge → `1.00×` at full charge.
+- **Safe Early Cancel & Visual Feedback**: Releasing Right-Click before the minimum tick threshold cancels cleanly with **`0 MP` consumed and no cooldown**! While charging, mana singularity density is locked without passive decay, camera FOV tightens toward convergence, and a **Crosshair Atomic Charge Bar** displays `CHARGING ATOMIC... → ATOMIC READY! → I AM ATOMIC — MAX POWER`.
+
+### Chant Invulnerability, Upfront Cost & Stance Lock
+When you initiate Atomic charging, the **required MP cost is spent upfront and your posture cast mode (`LockedAtomicMode`) is locked in**. Once released above the minimum threshold, the caster levitates into the air and becomes **completely invulnerable until detonation** (Resistance V + full damage cancellation controlled via `mana.isActiveAtomicRunning()`), ensuring your chosen stance (such as crouching for Directional Beam even when aiming upward) executes consistently.
 
 ```mermaid
 sequenceDiagram
@@ -27,15 +39,23 @@ sequenceDiagram
 
 ---
 
+### Visual Preview (Chant Domain & Annihilation Crater)
+
+| Chanting & Domain Convergence | Hemispherical Annihilation Crater |
+| :---: | :---: |
+| ![All Range Atomic Chant](../docs/images/screenshot_3_atomic_chant.png) | ![Atomic Annihilation Crater](../docs/images/screenshot_4_atomic_crater.png) |
+
+---
+
 ## 2. Three Posture-Controlled Canon Modes (Standard `I am Atomic.`)
 
-When casting standard **`I am Atomic.`** with the *Jet-Black Sword*, your **posture at the moment of activation (Sneaking / Camera Pitch)** automatically branches the blast into one of three anime-accurate spatial control modes:
+When casting standard **`I am Atomic.`** with the *Jet-Black Sword*, your **posture at the start of casting (Sneaking takes priority over upward camera pitch)** automatically locks the blast into one of three anime-accurate spatial control modes:
 
 | Cast Mode | Input Condition | Anime Reference | Spatial Destruction & Damage Mechanics |
 | :--- | :--- | :--- | :--- |
-| **① Standard Sphere Mode**<br/>*(通常球体形態)* | `Right-Click` while **standing upright** (not sneaking, not looking straight up) | Royal Capital Showdown (Standard Form) | Expands a violet-blue singularity sphere up to a `48-block` radius (`Config.blastRadius`), vaporizing all terrain and enemies in 360° around the caster. |
-| **② Directional Beam Mode**<br/>*(指向性貫通ビーム形態)* | `Right-Click` while **holding `Shift` (Sneak)** | **Anime Episode 5** (vs. Zenon in front of Iris & Alexia) | Carves a directional cone beam `48 blocks` long (`Config.blastRadius`) strictly along the caster's line of sight. **All terrain, structures, and entities within 36m behind the caster—and all allied entities—are 100% unharmed.** |
-| **③ Zenith Sublimation Pillar**<br/>*(天蓋昇華ピラー形態)* | `Right-Click` while **looking skyward (`Pitch <= -45°`)** | **Anime Episode 20** (Colossal pre-blast dome over the Capital & skyward cloud-parting pillar) | The dome and ground circle collapse together, followed by violet-white light. Zenith clears rain and thunderstorms, deals zero damage, and leaves terrain intact. Shadow uses it in rain and thunderstorms. |
+| **① Directional Beam Mode**<br/>*(Sneak Priority)* | `Right-Click` while **holding `Shift` (Sneak)** *(takes priority even if looking upward)* | **Anime Episode 5** (vs. Zenon in front of Iris & Alexia) | Carves a directional cone beam `48 blocks` long (`Config.blastRadius`) strictly along the caster's line of sight. **All terrain, structures, and entities within 36m behind the caster—and all allied entities—are 100% unharmed.** |
+| **② Zenith Sublimation Pillar** | `Right-Click` while **not sneaking and looking skyward (`Pitch <= -45°`)** | **Anime Episode 20** (Colossal pre-blast dome over the Capital & skyward cloud-parting pillar) | The dome and ground circle collapse together, followed by violet-white light. Zenith clears rain and thunderstorms, deals zero damage, and leaves terrain intact. Shadow uses it in rain and thunderstorms. |
+| **③ Standard Sphere Mode** | `Right-Click` while **standing upright** (not sneaking, not looking straight up) | Royal Capital Showdown (Standard Form) | Expands a violet-blue singularity sphere up to a `48-block` radius (`Config.blastRadius`), vaporizing all terrain and enemies in 360° around the caster while strictly respecting `mobGriefing = false`, spawn protection, dimension blacklists, Nether portals, and `BlockEvent.BreakEvent`. |
 
 ### Zenith Atomic in 1.0.7
 
@@ -53,8 +73,8 @@ All offensive Atomic damage values scale dynamically with `Config.blastDamage` (
 | **`I am Atomic.`** | *Jet-Black Sword* | `500 MP`<br/>*(`505 MP`)* | `100 ticks` (5.0s)<br/>*(Silence 8t)* | `1,200 ticks`<br/>(60.0s) | `48m`<br/>*(Config)* | **Sphere and beam** deal **`200`** base damage. **Zenith** deals zero damage and clears the weather. | **Yes**<br/>*(None in Zenith Mode)* |
 | **`I am the All-Range Atomic.`** | *Jet-Black Sword* / *Jet-Black Slime Orb* | `750 MP`<br/>*(`758 MP`)* | `130 ticks` (6.5s)<br/>*(Silence 14t)* | `1,200 ticks`<br/>(60.0s) | **`60m`**<br/>*(125% of base, max 127m)* | **Fixed `300` True Damage** (Maximum-scale omnidirectional annihilation; Orb casting requires Shadow Path mastery by default via `requireShadowMasteryForOrbAtomic`) | **Yes** |
 | **`I am Recovery Atomic.`** | *Jet-Black Sword* | `350 MP`<br/>*(`354 MP`)* | `70 ticks` (3.5s)<br/>*(Freeze 4t)* | `240 ticks`<br/>(12.0s) | `40m` | **[Allies]** 100% Full HP heal + purges all debuffs + full hunger/saturation + **`+300 MP` supply** + Regeneration II (8s), Resistance II (6s) & Speed I (6s).<br/>**[Zombie Villagers / Possessed]** Instantly cures Zombie Villagers into normal Villagers while preserving profession, trades, XP, and gossips (granting trading discount, *Zombie Doctor* advancement, fire/debuff cleansing, full heal & Regen II), and instantly purifies Demon Possessed.<br/>**[Enemies]** Deals **`80`** to regular mobs (**`35`** to bosses when player-cast) × distance falloff (`0.55–1.0×`) + knockback. | **No**<br/>*(100% Non-Destructive)* |
-| **`I am Archetype Atomic.`** | *Archetype Shadow Blade* | `260 MP`<br/>*(`263 MP`)* | `70 ticks` (3.5s)<br/>*(Freeze 4t)* | `140 ticks`<br/>(7.0s) | `24–48m` | **Fixed `150` True Damage** + strips enemy Absorption & inflicts Weakness II (8s). **Zero friendly-fire damage**.<br/>**[Caster Rewards]** Heals 25% HP + **Chrono Burst (15s: 1.5× MP regen, +50% cooldown recovery, Haste II)** + **3 Auto-Parry Charges (15s)** + **Slime Barrier (7s: Resistance I & 50% mitigation)** + triggers **[Atomic Unison]** (`10.0 × 5`, 35% pierce) with nearby allied Alpha! | **No**<br/>*(100% Non-Destructive)* |
-| **`I am Catastrophe Atomic.`** | *Archetype Shadow Blade* | `420 MP`<br/>*(`424 MP`)* | `70 ticks` (3.5s)<br/>*(Freeze 4t)* | `160 ticks`<br/>(8.0s) | `24–48m` | **Fixed `250` True Damage** + strips Absorption + simultaneously inflicts **[Depravity] (8s)**, **[Hellfire] (5s)**, and **Boss [Posture Break] (5s)**. High-speed 3.5s crimson-violet demonic Atomic that obliterates terrain. | **Yes** |
+| **`I am Archetype Atomic.`** | *Archetype Shadow Blade* | `260 MP`<br/>*(`263 MP`)* | `70 ticks` (3.5s)<br/>*(Freeze 4t)* | `600 ticks`<br/>(30.0s) | `24–48m` | **Fixed `150` True Damage** + strips enemy Absorption & inflicts Weakness II (8s). **Zero friendly-fire damage**.<br/>**[Caster Rewards]** Heals 25% HP + **Chrono Burst (15s: 1.5× MP regen, +50% cooldown recovery, Haste II)** + **3 Auto-Parry Charges (15s)** + **Slime Barrier (7s: Resistance I & 50% mitigation)** + triggers **[Atomic Unison]** (`10.0 × 5`, 35% pierce) with nearby allied Alpha! | **No**<br/>*(100% Non-Destructive)* |
+| **`I am Catastrophe Atomic.`** | *Archetype Shadow Blade* | `420 MP`<br/>*(`424 MP`)* | `70 ticks` (3.5s)<br/>*(Freeze 4t)* | `720 ticks`<br/>(36.0s) | `24–48m` | **Fixed `250` True Damage** + strips Absorption + simultaneously inflicts **[Depravity] (8s)**, **[Hellfire] (5s)**, and **Boss [Posture Break] (5s)**. High-speed 3.5s crimson-violet demonic Atomic that obliterates terrain. | **Yes** |
 
 ---
 

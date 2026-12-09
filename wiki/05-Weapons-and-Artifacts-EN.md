@@ -12,41 +12,44 @@
 > - **MP Cost** lists the base skill cost (multiply by `1.01×` when wearing the full 99% Slime Bodysuit, except skills whose base constant already includes `0.99`).
 > - Cooldowns scale with server config `skillCooldownMultiplier` (default `1.0`) and **Chrono Burst** (`+50%` cooldown recovery speed).
 
+![Shadow Garden Arsenal](../docs/images/screenshot_1_arsenal.png)
+*Custom 3D weapons and artifacts showcase (Cid's Crowbar, Black Rose / Shinuchi, and Seven Shadows' signature gear)*
+
 ---
 
 ## 1. Shadow / Cid Kagenou Weapons & Artifacts (10 Items)
 
 ### ① Jet-Black Sword (`eminence_shadow:atomic_sword`)
-- **Acquisition**: Dropped by Lord Shadow / Materialized via Empty-Hand `Shift + Right-Click` in a full Slime Bodysuit after defeating Lord Shadow
+- **Acquisition**: Dropped by Lord Shadow / Materialized via Both-Hands-Empty `Shift + Right-Click` in mid-air while wearing a full Slime Bodysuit after defeating Lord Shadow
 - **Base Stats**: Attack Damage **`12.0`** ｜ Attack Speed **`2.00`** ｜ Reach **`+1.00`** ｜ Move Speed **`+5%`** ｜ Bonus Magic Hit **`+4.0` Magic DMG**
-- **Passive Perks**: **`+1,000` Max MP & `+10.0 MP/s` Regen Resonance** / **Unlimited Shadow Dash** (`Space × 2` on ground or air) / Living Gel Self-Repair in full suit
+- **Passive Perks**: **`+1,000` Max MP & `+10.0 MP/s` Regen Resonance** / **Shadow Dash** (`Space × 2`, up to 2 air dashes) / Living Gel Self-Repair in full suit
 
 | Skill # | Skill Name (EN / JA) | Base MP | Cooldown | Detailed Effect & Power |
 | :---: | :--- | :---: | :---: | :--- |
 | **1** | **Phantom Blade**<br/>*(ファントムブレード)* | `1 MP` *(0.99)* | `0.5s` (8t) | Fires a high-speed jet-black crescent mana wave (**`15.0` damage**, pierces up to 5 targets). |
 | **2** | **Overload Barrage**<br/>*(オーバーロード連斬)* | `16 MP` *(15.84)* | `1.2s` (16t) | Unleashes a wide fan of 7 simultaneous jet-black mana blades (**`9.0 × 7` = up to `63.0` damage**). |
 | **3** | **Shadow Lurker Blitz**<br/>*(陰に潜む閃撃)* | `45 MP` *(44.55)* | `1.7s` (14t) | Grants **Mist Form invulnerability (0.9s / 18t)**, teleports behind an enemy within 18m, and delivers a point-blank **`22.0`** magic strike + 3-blade fan (**`16.0 × 3`**). |
-| **4** | **Slime Barrier**<br/>*(スライム防壁展開)* | `90 MP` *(89.1)* | `5.0s` (10t) | Deploys a Slime Barrier and Resistance I for **`7.0s (140 ticks)`**, **reducing all incoming damage by 50%**. |
-| **5** | **Atomic Locust Shell**<br/>*(空蝉の亜斗美吊苦)* | `65 MP` *(64.35)* | `2.6s` (14t) | Nine upward blades become nine dragons in sequence from tick 15 to tick 39. Each tracks a target and bites twice. The cast splits **`45.0`** base damage among the nine dragons and uses 45% armor penetration. |
+| **4** | **Slime Barrier**<br/>*(スライム防壁展開)* | `90 MP` *(89.1)* | `11.0s` (`220t`) | Deploys a Slime Barrier and Resistance I for **`7.0s (140 ticks)`**, **reducing all incoming damage by 50%**. |
+| **5** | **Atomic Cicada Shell**<br/>*(空蝉の亜斗美吊苦)* | `65 MP` *(64.35)* | `2.6s` (14t) | Nine upward blades become nine dragons in sequence from tick 15 to tick 39. Each tracks a target and bites twice. The cast splits **`45.0`** base damage among the nine dragons and uses 45% armor penetration. |
 | **6** | **I am Recovery Atomic.** | `350 MP` | `12.0s` (20t) | 40m sanctuary wave. Fully restores 100% HP & hunger, purges all debuffs, supplies **`+300 MP`** to allies, grants Regen II/Resist II/Speed I, cures Zombie Villagers & Possessed, and deals **`80`** (`35` to bosses) × distance falloff damage to enemies. Non-destructive. |
-| **7** | **I am Atomic.** | `500 MP` | `60.0s` (10t) | A five-second chant with sphere, beam (sneak) and Zenith (look up) modes. Sphere and beam deal **`200`** base damage (default radius `48m`). Zenith deals zero damage and clears the weather. |
+| **7** | **I am Atomic.** | `500 MP` | `60.0s` (10t) | Five-second chant with upfront MP payment and posture lock (Sneak-priority Directional Beam, skyward Zenith, or upright Sphere). Sphere and beam deal **`200`** base damage (`48m`); Zenith clears weather for zero damage. |
 | **8** | **I am the All-Range Atomic.** | `750 MP` | `60.0s` (10t) | 6.5s chant omnidirectional annihilation art. Vaporizes a 60m radius (125% scale, max 127m) and deals **fixed `300` true damage** to all hostiles. |
-| **9** | **Absorb into Suit**<br/>*(スライム収納)* | `0 MP` | Instant | *(Full Slime Bodysuit only)* Absorbs the *Jet-Black Sword* back into your suit and **immediately restores `+150.0 MP`**. |
+| **9** | **Absorb into Suit**<br/>*(スライム収納)* | `0 MP` *(+10 MP refund)* | `1.0s` (`20t`) | *(Full Slime Bodysuit only)* Absorbs the *Jet-Black Sword* back into your suit and **refunds its `10.0 MP` summoning cost** (`20-tick` cooldown). |
 
 ### ② Jet-Black Slime Orb (`eminence_shadow:black_slime_orb`)
 - **Acquisition**: Craft (`4× Mana-Infused Slime (2×2 grid)`) / Shadow Origin (`originGrantsStarterWeapons=true`)
-- **Core Role**: A spherical pure black slime ranged weapon. Grants **`+750 Max MP` & `+8.0 MP/s`** regen resonance plus **unlimited Shadow Dash (`Space × 2`)**.
+- **Core Role**: A spherical pure black slime ranged weapon. Grants **`+750 Max MP` & `+8.0 MP/s`** regen resonance plus **Shadow Dash (`Space × 2`, up to 2 consecutive air dashes)**.
 
 | Skill # | Skill Name (EN / JA) | Base MP | Cooldown | Detailed Effect & Power |
 | :---: | :--- | :---: | :---: | :--- |
 | **1** | **Finger Slime Bow**<br/>*(指スライム弓)* | `12 MP` (Full `18 MP`) | `0.4s–0.8s` | Forms a miniature slime bow on your finger and fires a piercing slime shot (**`7.0`** tap / **`16.0`** full 14t charge). |
 | **2** | **Finger Rapid Shot**<br/>*(指連射弾幕)* | `24 MP` | `1.0s` | Rapid-fires a 5-pellet burst of slime shots (**`5.0 × 5`**). |
 | **3** | **Slime Tendril Lance**<br/>*(スライム触手槍)* | `35 MP` | `1.1s` | Thrusts a 12m black slime tendril lance dealing **`15.0`** damage + Slowness II (2.5s). |
-| **4** | **Slime Shell**<br/>*(スライムシェル防御)* | `65 MP` | `4.0s` | Wraps the caster in a 6.0s Slime Barrier (50% mitigation) + Resistance I + Speed I + `8t` Mist invulnerability. |
+| **4** | **Slime Shell**<br/>*(スライムシェル防御)* | `65 MP` | `9.0s` (`180t`) | Wraps the caster in a `5.0s (100t)` Slime Barrier (50% mitigation) + Resistance I + Speed I + `8t` Mist invulnerability. |
 | **5** | **I am the All-Range Atomic.** | `750 MP` | `60.0s` | Unleashes **`I am the All-Range Atomic.`** (default 60m radius, **fixed `300` damage**) directly from the black slime orb (gated by `requireShadowMasteryForOrbAtomic`, default `true`). |
 
 ### ③ Archetype Shadow Blade (`eminence_shadow:archetype_slime_blade`)
-- **Acquisition**: Crafting (`Nether Star` + `2× Ender Pearl` + `Jet-Black Sword` + `Slime Block`)
+- **Acquisition**: Crafting (`Nether Star` + `2× Ender Pearl` + `Jet-Black Sword` + `Super Slime Block`)
 - **Base Stats**: Attack Damage **`11.5`** ｜ Attack Speed **`2.05`** ｜ Reach **`+1.00`** ｜ Move Speed **`+6%`** ｜ Bonus Magic Hit **`+3.5` (Crit `+5.5`)**
 - **Passive Perk**: `+500 Max MP & +5.0 MP/s` resonance. Casting Skill 3 or Skill 5 within 16m of an allied 1st Seat Alpha triggers **[Atomic Unison]**, causing Alpha to follow up with a 5-hit golden slash combo (`10.0 × 5`, 35% armor-piercing)!
 
@@ -54,8 +57,8 @@
 | :---: | :--- | :---: | :---: | :--- |
 | **1** | **Phantom Strike** | `18 MP` | `1.4s` (10t) | Grants **[Calamity Break (Zekka)] (4s)**, dashes forward, **strips all enemy Absorption & Resistance buffs, disables shields**, and deals **`15.0`** magic damage in a 6m radius. |
 | **2** | **Pre-Atomic** | `24 MP` | `2.1s` (12t) | Fires 6 radial 45% armor-piercing violet lightning slashes (**`13.0 × 6`**) + **`10.0`** AoE damage (8.5m), Slowness VI (3s), and Weakness II (5s). |
-| **3** | **I am Archetype Atomic.** | `260 MP` | `7.0s` (16t) | 3.5s fast chant, **zero block destruction, zero friendly fire**. Deals **fixed `150` true damage**, strips Absorption, and grants the caster **25% HP heal + Chrono Burst (15s) + 3 Auto-Parry Charges (15s) + Slime Barrier (7s: Resistance I & 50% mitigation)**. |
-| **4** | **I am Catastrophe Atomic.** | `420 MP` | `8.0s` (18t) | 3.5s fast chant, **destroys terrain**. Deals **fixed `250` true damage** (up to 48m) + strips Absorption and inflicts **[Depravity] (8s), [Hellfire] (5s), and Boss [Posture Break] (5s)**. |
+| **3** | **I am Archetype Atomic.** | `260 MP` | `30.0s` (`600t`) | 3.5s fast chant, **zero block destruction, zero friendly fire**. Deals **fixed `150` true damage**, strips Absorption, and grants the caster **25% HP heal + Chrono Burst (15s) + 3 Auto-Parry Charges (15s) + Slime Barrier (7s: Resistance I & 50% mitigation)**. |
+| **4** | **I am Catastrophe Atomic.** | `420 MP` | `36.0s` (`720t`) | 3.5s fast chant, **destroys terrain**. Deals **fixed `250` true damage** (up to 48m) + strips Absorption and inflicts **[Depravity] (8s), [Hellfire] (5s), and Boss [Posture Break] (5s)**. |
 | **5** | **Apocalypse Drive** | `48 MP` | `2.7s` (14t) | Grants **[Calamity Break (Zekka)] (7s) + Strength I (7s)** and fires twin 45% armor-piercing cross slashes (**`20.0 × 2`**). |
 
 ### ④ John Smith's Micro Steel Threads (`micro_threads`)
@@ -68,8 +71,8 @@
 - Passively upgrades *Micro Steel Threads* while in hotbar/offhand. Right-click (`18 MP` / CT `7.0s`) to gain **Slime Barrier (4.5s) + 2 [Steel Thread] counter stacks (`8.0` counter DMG) + Speed I (5s)**.
 
 ### ⑥ Plain Sword (`plain_sword`)
-- **Base Stats**: Attack **`6.0`** ｜ Speed **`2.10`** ｜ Reach **`+0.40`** ｜ Move **`+4%`** ｜ Bonus Hit **`+1.5` (Jump Crit `+5.0`!)**
-- **Skill 1 (Nameless Flash / `10 MP` / CT `0.7s`)**: 38% armor-piercing **`10.0`** slash ／ **Skill 2 (...An Afterimage / `26 MP` / CT `1.7s`)**: 0.7s Mist invulnerability + back-teleport **`12.0 × 3`** (45% armor-piercing).
+- **Base Stats**: **Iron Tier** ｜ Attack **`6.0`** ｜ Speed **`2.00`** ｜ Reach **`+0.35`** ｜ Move **`+3%`** ｜ Bonus Hit **`+1.5` (Jump Crit `+5.0`)**
+- **Skill 1 (Nameless Flash / `10 MP` / CT `0.8s`)**: Armor-piercing wave (`7.0` base DMG) ／ **Skill 2 (...An Afterimage / `26 MP` / CT `1.8s`)**: 0.7s Mist invulnerability + back-teleport strike (`8.5` base DMG).
 
 ### ⑦ Jack the Ripper's Bloodstained Cards (`jack_cards`)
 - **Skill 1 (Crimson Card Flurry / `8 MP` / CT `0.6s`)**: Throws 5 cards (**`6.0 × 5`**, 20% armor-piercing) + `[Bleed] +1`.
@@ -81,7 +84,7 @@
 
 ### ⑨ Shadow's Trusted Crowbar (`crowbar`) & ⑩ 48 Mob-Fu Secret Arts (`mob_secret_arts`)
 - **Trusted Crowbar**: Attack **`6.0`** ｜ Speed **`1.70`** ｜ Heavy knockback + 100% shield disable on hit.
-- **48 Mob-Fu Secret Arts**: Skill 1 *10-Minute Near-Death Heart Stop* (`12 MP` / CT `5.0s`: 5s feign death, invisibility, Resistance IV & clears all mob aggro within 26m) ／ Skill 2 *Corkscrew Blood-Spray Evasion* (`8 MP` / CT `1.8s`: 0.7s Mist invulnerability + backward flip).
+- **48 Mob-Fu Secret Arts**: Skill 1 *10-Minute Near-Death Heart Stop* (`12 MP` / CT `12.0s (240t)`: `2.5s (50t)` feign death, invisibility, Resistance I, aggro drop & `20t` skill lock) ／ Skill 2 *Corkscrew Blood-Spray Evasion* (`8 MP` / CT `1.8s`: 0.7s Mist invulnerability + backward flip).
 
 ---
 
@@ -172,31 +175,33 @@
 
 | Weapon Name & ID | Attack | Speed | Reach / Move | Bonus Hit (Crit) | Skill 1 (MP / CT / Effect) | Skill 2 (MP / CT / Effect) |
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| **Hero's Sword (Olivier)**<br/>`holy_sword_olivier` | `9.5` | `1.95` | `+0.85` / `+5%` | `+2.5`<br/>(`+4.5` + Hellfire) | **Holy Blade Overdrive** (`16`/`1.0s`)<br/>`[Calamity]`(4s) + 3 waves (`12.0×3`) + `10.0` & `[Hellfire]`(5s) | **Progenitor Paladin: Hellfire Release** (`36`/`2.0s`)<br/>Barrier(4s) + **2 Auto-Parry(9s)** + `[Calamity]`(4s) + 8m `15.0` & `[Hellfire]`(6s) |
+| **Hero's Sword (Olivier)**<br/>`holy_sword_olivier` | `9.5` | `1.95` | `+0.85` / `+5%` | `+2.5`<br/>(`+4.5` + Hellfire) | **Holy Blade Overdrive** (`16`/`1.0s`)<br/>`[Calamity]`(4s) + 3 waves (`12.0×3`) + `10.0` & `[Hellfire]`(5s) | **Progenitor Paladin: Hellfire Release** (`36`/`7.0s (140t)`)<br/>Barrier(4s) + **2 Auto-Parry(9s)** + `[Calamity]`(4s) + 8m `15.0` & `[Hellfire]`(6s) |
 | **Wedge of Ego (Freya)**<br/>`freya_wedge_blade` | `10.0` | `1.80` | `+0.95` / `+4%` | `+2.8`<br/>(`+4.8` + Calamity) | **Break Assault** (`16`/`1.0s`)<br/>Dash wedge slash (`12.0`) + shield break, `10.0` & Weakness II | **Calamity Break Release** (`40`/`2.1s`)<br/>**`[Calamity Break]`(5s)** + 6 radial waves (`12.0×6`) + 7m `14.0` & shield break |
 | **Ancient Holy Staff (Lili)**<br/>`lili_holy_staff` | `8.0` | `1.95` | `+0.85` / `+5%` | `+2.0`<br/>(`+3.5` + Heal 0.75) | **Saint's Prayer** (`18`/`1.2s`)<br/>14m allies: **10% Max HP heal (min 3.0) + cleanses up to 8 debuffs + Absorption I (6s)** | **Salvation Holy Light** (`32`/`1.8s`)<br/>4 holy beams (`11.0×4`) + grants 14m allies **Strength I & Speed I (6s)** |
 | **Calamity Witch's Scythe (Aurora)**<br/>`calamity_witch_scythe` | `10.5` | `2.05` | `+1.00` / `+6%` | `+3.5×Bleed` (crit `+5.5×Bleed` and Magic Inhibition) | **Crimson Lance Assault** (16 MP / 1.0s)<br/>A crimson orb fires five curving homing jets. Each has **`12.0`** base damage and 44% armor penetration. | **Fragment of Calamity: Dark Scythe** (40 MP / 2.1s)<br/>Three shadow slashes at **`15.0`** base damage and two blood cross-slashes at **`15.75`**. A 6.5-block pulse adds **`15.0`** base damage, +2 Bleed and Magic Inhibition. |
 | **Crimson Queen's Scythe (Elisabeth)**<br/>`crimson_queen_blade` | `10.0` | `1.95` | `+0.85` / `+5%` | `+2.5×Bleed` (crit `+4.5×Bleed` and 0.75 HP heal) | **Blood Downpour** (16 MP / 1.0s)<br/>Five airborne blood pools launch homing lances. Each has **`12.0`** base damage and 45% armor penetration. Applies +2 Bleed and heals the caster for 1.5 HP when targets are found. | **Blood Twin Shadows** (38 MP / 2.0s)<br/>Six airborne blood pools (**`10.5`** lance) and three blood slashes (**`11.0×2 + 12.1`**), 48% armor penetration. Grants 0.9s mist form, +3 Bleed, Magic Inhibition, and 2.5 HP heal. |
-| **Spirit Fox Iron Fan (Yukime)**<br/>`yukime_iron_fan` | `8.5` | `2.10` | `+0.75` / `+6%` | `+2.2`<br/>(`+4.0` + Depravity) | **Snow Fox Fan Dance** (`14`/`0.9s`)<br/>3 golden winds (`11.0×3`) + Speed II (5s) | **Golden Nine-Tails: Dance of Depravity** (`36`/`2.0s`)<br/>9-fan barrage (`9.0×9`) + 7m `10.0` & **`[Depravity]` (7s)** |
+| **Spirit Fox Iron Fan (Yukime)**<br/>`yukime_iron_fan` | **`7.5`** *(Diamond)* | `1.95` | `+0.75` / `+6%` | `+2.2`<br/>(`+4.0` + Depravity) | **Snow Fox Fan Dance** (`14`/`0.9s`)<br/>3 golden winds (`11.0×3`) + Speed II (5s) | **Golden Nine-Tails: Dance of Depravity** (`36`/`2.0s`)<br/>9-fan barrage (`9.0×9`) + 7m `10.0` & **`[Depravity]` (7s)** |
 | **War Goddess's Greatsword (Beatrix)**<br/>`beatrix_greatsword` | `10.0` | `1.85` | `+1.00` / `+5%` | `+2.8` (`+4.5`) | **Weeping Heavens** (`16`/`1.0s`)<br/>3 slashes (`12.0×3`) + Weakness II (6s) | **Godspeed Flash** (`38`/`2.0s`)<br/>14m back-teleport + 50% armor-piercing 3-slash combo (`13.0×3`) + knockback |
 | **Annerose's Sword**<br/>`annerose_sword` | `8.5` | `2.15` | `+0.85` / `+6%` | `+2.2` (`+4.0`) | **Seven Blades: Thunder Thrust** (`14`/`0.9s`)<br/>Speed II (5s) + 45% armor-piercing twin thrust (`11.0×2`) | **Azure Sky Soar** (`34`/`1.8s`)<br/>Sky leap + **dispels up to 5 enemy buffs** (`10.0`) + 52% armor-piercing slash (`14.0`) |
-| **Demon Sword: Bloodfang (Fenrir)**<br/>`fenrir_katana` | `9.5` | `2.05` | `+1.55` / `+6%` | `+2.4×Bleed` (crit `+4.2×Bleed` + Flame) | **Bloodfang Locust Shell** (16 MP / 1.0s)<br/>Unleashes a fiery crimson odachi sweep (`5.0`) alongside 5 homing blades (`5.5` each, 36% armor penetration). | **Atomic Locust Shell** (40 MP / 2.2s)<br/>Nine upward blades become nine homing dragons in sequence with a flame aura. Each dragon bites twice, splitting **`42.0`** base damage (42% armor penetration). |
+| **Demon Sword: Bloodfang (Fenrir)**<br/>`fenrir_katana` | `9.5` | `2.05` | `+1.55` / `+6%` | `+2.4×Bleed` (crit `+4.2×Bleed` + Flame) | **Utsusemi Bloodfang** (16 MP / 1.0s)<br/>Unleashes a fiery crimson odachi sweep (`5.0`) alongside 5 homing blades (`5.5` each, 36% armor penetration). | **Bloodfang Crimson Cataclysm** (40 MP / 2.2s)<br/>Unleashes the true crimson flame of Bloodfang as a sweeping 5-wave odachi storm (42% armor penetration). |
 | **Sanctuary Magic Staff (Nelson)**<br/>`sanctuary_staff` | `8.0` | `1.85` | `+0.90` / `+4%` | `+2.2`<br/>(`+3.8` + Inhibit) | **Sanctuary Mana Drain** (`16`/`1.1s`)<br/>8m `8.0` + `[Inhibition]` & **absorbs `15 + (5 × hits)` [up to `35`] MP** | **Remnants of the Hero** (`38`/`2.0s`)<br/>6 radial orbs (`11.0×6`) + 7m `12.0` & `[Inhibition]` (6s) |
 | **Numbers Standard Slime Sword**<br/>`numbers_slime_sword` | `8.5` | `2.05` | `+0.85` / `+5%` | `+2.4` (`+4.0`) | **Jet-Black Triple Slash** (`14`/`0.9s`)<br/>3 jet-black waves (`11.0×3`) | **Sword of Judgment** (`34`/`1.8s`)<br/>Strength I (5s) + 5 judgment waves (`13.0×5` = `65.0`) |
 | **Lambda's Black Whip**<br/>`lambda_whip` | `9.0` | `2.15` | `+1.85` / `+5%` | `+2.5×Bleed` (crit `+4.5×Bleed` + Blind/Weak) | **Battle Command** (`14`/`1.0s`)<br/>Pulling whip spear (`11.0`, 38% pierce) + 4.6m `9.0`, +2 Bleed, Blind/Weak + 12m ally 2 HP heal & Strength I | **Raging Whip** (`36`/`2.0s`)<br/>3 slashes (`12.0×3`) + twin pulling spears (`10.0×2`) + 7.5m `11.0`, +3 Bleed, Depravity, Blind + 14m ally 10% heal (min 3.0), Strength I, Speed I & Absorption I |
 
 ---
 
-## 4. Mitsugoshi Rations, Rescue Gear, Guide Book, Material & Slime Gadgets (10 Items)
+## 4. Mitsugoshi Rations, Rescue Gear, Guide Book, Legion Seals & Slime Gadgets (12 Items)
 
-Includes `alwaysEdible` Mitsugoshi foods plus Origin selection, the in-game Chronicle guide book, Possessed rescue tools, core slime material, and utility/bounce gear:
+Includes `alwaysEdible` Mitsugoshi foods plus Origin selection, the enhanced Chronicle hub, Shadow Roster & Sparring management artifacts, Possessed rescue tools, core slime material, and utility/bounce gear:
 
 | Item Name & ID | Category | Effects & Usage |
 | :--- | :---: | :--- |
 | **Mitsugoshi Special Chocolate** (`mitsugoshi_chocolate`) | Consumable | **`+60.0 MP`** instant recovery (Hunger `5` / `0.8`) + Speed I (10s) & Regen I (5s) |
 | **Mitsugoshi Roasted Blend Coffee** (`mitsugoshi_coffee`) | Consumable | **`+90.0 MP`** instant recovery (Hunger `4` / `0.6`) + Haste I (15s) & Night Vision (20s) |
-| **Origin Selection Grimoire** (`origin_selector`) | Origin UI | Granted on first join by default and also craftable. Right-click to open the selection screen. Initial pick awards 4-piece Character Attire (and signature weapon(s) only when `originGrantsStarterWeapons = true`, default `false`); subsequent Survival uses switch Origin & re-attune attire (inherited by Tier-2). |
-| **Shadow Garden Chronicle** (`shadow_chronicle`) | Guide Book | Granted on first world join (configurable via `starterGuideBook`, and craftable anytime via **Book + Coal**). Right-click to open a 5-tab Shadow Garden-styled guide covering Quick Start, live-keybind Controls, Mana & Arts, Key Gear, and Bosses/Allies + active server rules. |
+| **Origin Selection Grimoire** (`origin_selector`) | Origin UI | Granted on first join by default and also craftable. Right-click to open the selection screen. Initial pick awards 4-piece Character Attire (and signature weapon(s) only when `originGrantsStarterWeapons = true`, default `false`); subsequent Survival uses switch Origin & re-attune attire safely without duplicating gear. |
+| **Shadow Garden Chronicle** (`shadow_chronicle`) | Hub & Guide | Granted on first world join (`starterGuideBook`, craftable via **Book + Coal**). Includes 6 tabs: Quick Start, Controls, Mana & Arts, Key Gear, Bosses/Rules, and **`06 Settings`** (Origin switcher without item duplication, Control Mode toggle, 5-position HUD preview) plus a persistent **Official Wiki** link button. |
+| **Shadow Summon Seal** (`shadow_summon_seal`) | Squad Tool | `Right-Click` an owned Seven Shadows companion or Numbers operative to store them in your shadow roster; `Use` opens the **Shadow Storage Roster GUI** (`N` key shortcut); `Shift + Use` deploys or recalls your entire squad! |
+| **Shadow Sparring Baton** (`sparring_baton`) | Sparring Tool | `Right-Click` an owned companion to open **Training Sparring Setup** (3m / 5m / Unlimited, Phase 1 / Awakened, Non-Lethal safety); left-click, right-click a sparring partner, or use in air to halt any active sparring match immediately. |
 | **Cult Distress Seal** (`possessed_signal`) | Encounter Seal | `Right-Click` to summon a nearby Demon Possessed (a harmless, non-aggressive lump of flesh); hold `Right-Click` on her for 5 seconds to cure her. |
 | **Mana-Infused Slime** (`mana_infused_slime`) | Core Material | High-purity slime made by holding `Right-Click` on a plain Slime Ball for 3 seconds (also a reward for curing Demon Possessed). Crafts into the Jet-Black Slime Orb (2×2), Slime Bodysuits & gadgets. |
 | **Slime Multitool** (`slime_multitool`) | Utility Tool | Combines Pickaxe, Axe, Shovel & Hoe; auto-morphs on block use/mining or cycle manually with `Shift + Right-Click` in the air. |

@@ -2,7 +2,7 @@
 
 🌐 **Language / 言語切替**: **[🇯🇵 日本語版はこちら](08-Commands-Config-and-Advancements.md)** ｜ **🇺🇸 English (Current)**
 
-[⬅ Prev: 07. All 64 Crafting Recipes](07-Crafting-Recipes-EN.md) ｜ [🏠 English Wiki Home](Home.md)
+[⬅ Prev: 07. All 66 Crafting Recipes](07-Crafting-Recipes-EN.md) ｜ [🏠 English Wiki Home](Home.md)
 
 ---
 
@@ -54,10 +54,10 @@ flowchart LR
 | `shadow_defeat` | **The Pinnacle of Shadow** / *陰の頂き――さらなる深淵へ* | Defeat Lord Shadow | Challenge |
 | `i_am_atomic` | **I am Atomic.** / *I am Atomic.* | Cast and detonate any *"I am Atomic."* ultimate art yourself | Challenge |
 
-### 1.2 Automatic Recipe Book Unlock Advancements (6 Advancements Covering All 64 Recipes)
+### 1.2 Automatic Recipe Book Unlock Advancements (6 Advancements Covering All 66 Recipes)
 Stored under `data/eminence_shadow/advancements/recipes/`, automatically unlocking recipes in the vanilla Recipe Book when you obtain their key materials:
 - `possessed_rescue_recipes`: Obtaining `Mana-Infused Slime` unlocks the 4 Operative Suit pieces, 4 Slime Bodysuit upgrades, *Jet-Black Slime Orb*, *Origin Selection Grimoire*, and Slime gear (14 recipes)
-- `slime_core_recipes`: Obtaining a `Slimeball` unlocks *Cult Distress Seal* and the 8 canon boss resonators (9 recipes)
+- `slime_core_recipes`: Obtaining a `Slimeball` unlocks *Cult Distress Seal*, *Shadow Summon Seal*, *Shadow Sparring Baton*, and the 8 canon boss resonators (11 recipes)
 - `starter_weapons`: Obtaining an `Iron Ingot` unlocks early-game weapons, tools, and the *Shadow Garden Chronicle* (8 recipes)
 - `amethyst_and_kagemasu_resonators`: Obtaining an `Amethyst Shard` unlocks *Mithril Sword* and all 18 Kagemasu/Cult resonators (19 recipes)
 - `netherite_relic_weapons`: Obtaining a `Netherite Ingot` unlocks *Archetype Shadow Blade* and the 11 Three Heroes, Witch, Blood Queen, Cult & Lambda weapons (12 recipes)
@@ -83,14 +83,33 @@ Stored under `data/eminence_shadow/advancements/recipes/`, automatically unlocki
 
 ---
 
-## 3. Configuration File (`config/eminence_shadow-common.toml` — 46 Options Total)
+## 3. Configuration Files (`50` Common Options + `3` Client Options)
 
-All **46 options** can be tuned in `config/eminence_shadow-common.toml`, and 4 ready-to-use server presets (`default`, `multiplayer-safe`, `multiplayer-simple`, `lore-overpowered`) are included under `docs/server-presets/`.
+All **50 common options** in `config/eminence_shadow-common.toml` and **3 client options** in `config/eminence_shadow-client.toml` can be customized freely. If you are building a modpack or integrating KubeJS / FTB Quests / datapacks, check the **[Master Specification (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** *(Single-file full data lookup reference — Ctrl+F & AI-ready)*.
 In multiplayer, **`SyncServerRulesPayload` automatically syncs 7 client-facing rules (`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`)** on login and config reload.
+
+### 3.0 Bundled Server Presets Comparison & Anti-Grief Essentials
+
+Four ready-to-use server presets are bundled under [`docs/server-presets/`](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/tree/main/docs/server-presets)—copy your preferred `.toml` directly to `<server>/config/eminence_shadow-common.toml` (see [SERVER_TESTING_GUIDE.md](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/blob/main/docs/SERVER_TESTING_GUIDE.md) for a multiplayer checklist).
+
+| Preset (`docs/server-presets/`) | Best Suited For | Atomic Power / Radius | Block Destruction / Spawn Guard | Suit Cap / Starter Weapons | Skill & PvP Policy | Boss / Companion / Shadow Caps |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **`default`** | Singleplayer & vanilla-paced small co-op | `200.0` / `48m` | `true` / Spawn guard `0m` | `55%` / Weapons `false` | All skills / Atomic PvP `true` (`0.5×`) | Unlimited bosses / `3` allies / `12` stored, `5` active |
+| **`multiplayer-safe`** | **Public SMP & build-safe servers** (anti-grief) | `200.0` / `48m` | **`false`** / Atomic `256m`, Boss `128m` | `55%` / Weapons `false` | All skills / **Atomic PvP `false`** (`0.35×`) | `2` active bosses / `2` allies / `8` stored, `3` active |
+| **`multiplayer-simple`** | **Mixed-skill co-op & beginner servers** | `200.0` / `40m` | **`false`** / Atomic `192m`, Boss `96m` | `55%` / Weapons `false` | **3+1 Simple (`true`) & All-Range disabled** / Atomic PvP `false` | Boss `0.85×` / `2` bosses / `2` allies / `12` stored, `5` active |
+| **`lore-overpowered`** | **Private anime-power fantasy** (classic `v1.1.0` scale) | **`1000.0` / `96m`** | `true` / Spawn guard `0m` | **`100%`** / **Weapons `true`** | All skills & free Orb Atomic / Atomic PvP `true` | Boss `2.5×` HP & `2.0×` ATK / Unlimited allies / `20` stored, `8` active |
+
+> [!IMPORTANT]
+> **5 Essential Anti-Grief & World-Safety Controls**:
+> 1. **Terrain Protection**: Set `destroyBlocks = false` to disable *I am Atomic.* craters globally, or set `atomicSpawnProtectionRadius = 256` to guard Overworld world spawn.
+> 2. **Dimension Whitelist**: Restrict player Atomics strictly to specific dimensions (e.g., `["minecraft:the_end"]`) via `atomicAllowedDimensions`.
+> 3. **Boss Summon & Server Load Limits**: Guard spawn from boss summons with `bossSummonSpawnProtectionRadius`, and cap active threats via `maxActiveBossesPerWorld` and `maxConcurrentAtomics = 1`.
+> 4. **PvP Safeguards**: Disable Atomic blast PvP with `allowAtomicPvp = false` and tune PvP skill damage via `pvpSkillDamageMultiplier` (default `0.5`).
+> 5. **Blacklist Individual Skills**: Add skill IDs or translation keys (e.g., `["all_range"]`) to `disabledSkills` — automatically synced and hidden on clients.
 
 ### 3.1 Core, Atomic, World & Boss Behavior (22 Options)
 
-| Config Key | Type | Default (`v1.1.1`) | Valid Range | Detailed Description |
+| Config Key | Type | Default (`v1.1.5`) | Valid Range | Detailed Description |
 | :--- | :---: | :---: | :---: | :--- |
 | `blastRadius` | Int | **`48`** | `8 – 100` | Explosion and crater radius (in blocks) of standard `I am Atomic.`. *All-Range Atomic* scales to 125% (default `60`, up to `125`, hard cap `127`). |
 | `expandSpeed` | Double | `1.0` | `0.1 – 4.0` | Blocks the `I am Atomic.` singularity dome expands per tick (`1.0` = 1 radial shell per tick). |
@@ -129,7 +148,7 @@ In multiplayer, **`SyncServerRulesPayload` automatically syncs 7 client-facing r
 | `slimeSuitMaxAbsorption` | Double | `0.55` | `0.0 – 1.0` | Maximum fraction of incoming damage absorbed into MP by a full Tier-2 Slime Bodysuit (Tier-1 and Character Attire scale proportionally). |
 | `manaRegenMultiplier` | Double | `1.0` | `0.1 – 5.0` | Global multiplier for player ambient mana regeneration. |
 | `enableShadowDash` | Boolean | `true` | `true / false` | Whether double-tap jump Shadow/Rapid aerial dashes are enabled (synced to clients). |
-| `enableJustGuardParry` | Boolean | `true` | `true / false` | Whether crouch Shift-Guard and Just-Guard Parry counters are enabled. |
+| `enableJustGuardParry` | Boolean | `true` | `true / false` | Whether dedicated `X` Key Slime Guard and Just-Guard Parry counters are enabled. |
 | `enableShadowRankBonuses` | Boolean | `true` | `true / false` | Whether defeating bosses grants permanent Shadow Rank passive stat bonuses. |
 | `originGrantsStarterWeapons` | Boolean | **`false`** | `true / false` | Whether first-time Origin selection also grants signature weapon(s) (default `false` to preserve vanilla progression, synced to clients). |
 | `originGrantsStarterAttire` | Boolean | `true` | `true / false` | Whether first-time Origin selection grants the 4-piece Character Attire (synced to clients). |
@@ -143,6 +162,23 @@ In multiplayer, **`SyncServerRulesPayload` automatically syncs 7 client-facing r
 | `companionDamageMultiplier` | Double | `0.75` | `0.1 – 5.0` | Damage multiplier applied to allied companion attacks and skills. |
 | `allowPossessedChurchSpawns` | Boolean | `true` | `true / false` | Whether Demon Possessed can spawn inside vanilla village churches. |
 | `bossSummonSpawnProtectionRadius` | Int | `0` | `0 – 10000` | Horizontal radius in blocks around Overworld world spawn where hostile bosses cannot be summoned via resonators (`0` = disabled). |
+
+### 3.3 Shadow Storage & Sparring Limits (`v1.1.2`, 4 Common Options -> 50 Total)
+
+| Config Key | Type | Default | Valid Range | Detailed Description |
+| :--- | :---: | :---: | :---: | :--- |
+| `maxShadowStoredNpcs` | Int | `12` | `1 – 32` | Maximum number of Numbers operatives and owned companions a player can store inside their Shadow Roster. |
+| `maxSimultaneousSummonedNpcs` | Int | `5` | `1 – 16` | Maximum number of shadow-stored NPCs deployed at once in battle. |
+| `shadowSummonReviveCooldownTicks` | Int | `2400` | `0 – 24000` | Recovery cooldown in ticks before a fallen shadow-stored operative can be redeployed (`2400 ticks = 2 min`). |
+| `sparringDefaultNonLethal` | Boolean | `true` | `true / false` | Default state for the Sparring Setup GUI's non-lethal safety protection toggle. |
+
+### 3.4 Client UI & Controls Config (`eminence_shadow-client.toml`)
+
+| Config Key | Type | Default | Valid Values | Detailed Description |
+| :--- | :---: | :---: | :--- | :--- |
+| `controlMode` | Enum | `CLASSIC` | `CLASSIC`, `COMBAT_HOTBAR` | `CLASSIC` uses `Z` + Right-Click; `COMBAT_HOTBAR` lets the `R` key toggle directly into hotbar `1–9` skill casting. |
+| `hudPlacement` | Enum | `BOTTOM_LEFT` | `BOTTOM_LEFT`, `TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_RIGHT`, `HOTBAR_ABOVE` | Screen anchor corner/position for the Mana HUD overlay (also configurable live in Chronicle `06 Settings`). |
+| `guardUseShiftFallback` | Boolean | `false` | `true / false` | When `true`, sneaking (`Shift`) also triggers Slime Guard / Just-Guard Parry alongside the dedicated Guard key (`X` by default). |
 
 ---
 
@@ -158,7 +194,9 @@ In multiplayer, **`SyncServerRulesPayload` automatically syncs 7 client-facing r
    - Batches geometric particle rings, shockwaves, and laser lines into compact S2C payloads expanded on the client, and packs all 7 Combat Marks into a single `int` bitmask synchronized only on state change.
 4. **Procedural Audio Synthesis & Copyright-Clean Engineering**:
    - Contains zero ripped audio assets—all sound effects are procedurally synthesized in real time by layering pitch- and phase-controlled vanilla sound events.
+5. **Responsive `EminenceUiTheme` UI/HUD, Shader Compatibility & Modular Helpers (`v1.1.5`)**:
+   - Clamps all 5 screens and both HUDs down to narrow GUI Scale 4 viewports without overlap, routes `AtomicRenderTypes.GLOW` cleanly for Iris/Oculus shaders, shares `resonator_core.obj` via `mtl_override`, and isolates client classes completely away from armor items.
 
 ---
 
-[⬅ Prev: 07. All 64 Crafting Recipes](07-Crafting-Recipes-EN.md) ｜ [🏠 English Wiki Home](Home.md) ｜ [🇯🇵 日本語版はこちら](08-Commands-Config-and-Advancements.md)
+[⬅ Prev: 07. All 66 Crafting Recipes](07-Crafting-Recipes-EN.md) ｜ [🏠 English Wiki Home](Home.md) ｜ [🇯🇵 日本語版はこちら](08-Commands-Config-and-Advancements.md)

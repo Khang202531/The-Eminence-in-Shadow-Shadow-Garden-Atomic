@@ -2,7 +2,7 @@
 
 🌐 **言語切替 / Language**: **🇯🇵 日本語 (現在)** ｜ **[🇺🇸 Read in English](08-Commands-Config-and-Advancements-EN.md)**
 
-[⬅ 前章：07. 全64種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home-JA.md)
+[⬅ 前章：07. 全66種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home-JA.md)
 
 ---
 
@@ -54,10 +54,10 @@ flowchart LR
 | `shadow_defeat` | **陰の頂き――さらなる深淵へ** / *The Pinnacle of Shadow* | 陰の実力者「シャドウ」を撃破する | Challenge |
 | `i_am_atomic` | **I am Atomic.** / *I am Atomic.* | 自らの手で究極奥義『I am Atomic.』系を発動・解放する | Challenge |
 
-### 1.2 レシピブック自動解放進捗（6種 / 全64レシピ網羅）
+### 1.2 レシピブック自動解放進捗（6種 / 全66レシピ網羅）
 `data/eminence_shadow/advancements/recipes/` に格納され、対応素材の入手時にバニラのレシピブックへ自動解放されます：
 - `possessed_rescue_recipes`: `魔力を込めたスライム` 入手で一般隊員スーツ4部位・正規スーツ4部位・漆黒のスライム球・転生選択の魔導書・スライムギア（計14種）を解放
-- `slime_core_recipes`: スライムボール入手で教団反応の共鳴札・正典8ボス共鳴核（計9種）を解放
+- `slime_core_recipes`: スライムボール入手で教団反応の共鳴札・影召喚の印章・手合わせ訓練バトン・正典8ボス共鳴核（計11種）を解放
 - `starter_weapons`: 鉄インゴット入手で序盤武器・道具・シャドウガーデン攻略録（計8種）を解放
 - `amethyst_and_kagemasu_resonators`: アメジストの欠片入手でミスリルの剣＆カゲマス・教団共鳴核18種（計19種）を解放
 - `netherite_relic_weapons`: ネザライトインゴット入手で開闢の漆黒剣・三英雄・教団幹部・ラムダの黒鞭等の上位武器（12種）を解放
@@ -83,14 +83,33 @@ flowchart LR
 
 ---
 
-## 3. コンフィグ設定（`config/eminence_shadow-common.toml` 全46項目）
+## 3. コンフィグ設定（`common` 全50項目 ＋ `client` 3項目）
 
-サーバーおよびシングルプレイの `config/eminence_shadow-common.toml` で以下の **全46項目** をチューニングできます。
-また、`docs/server-presets/` には用途別の4種プリセット（`default` / `multiplayer-safe` / `multiplayer-simple` / `lore-overpowered`）が同梱されています。なお、サーバー運用時は **`SyncServerRulesPayload` により主要7ルール（`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`）がログイン時と設定リロード時に全クライアントへ自動同期** されます。
+サーバーおよびシングルプレイの `config/eminence_shadow-common.toml`（**全50項目**）と `config/eminence_shadow-client.toml`（**3項目**）をチューニングできます。MODパック制作・KubeJS / FTB Quests / データパック連携で全ID・全計算式を一括検索したい場合は、**[統合版マスター仕様書 (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** *（※Ctrl+F・AI読み込み対応の単一ファイルリファレンス）* も併せてご活用ください。
+なお、サーバー運用時は **`SyncServerRulesPayload` により主要7ルール（`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`）がログイン時と設定リロード時に全クライアントへ自動同期** されます。
+
+### 3.0 サーバープリセット比較表 ＆ 荒らし防止（Anti-Grief）の要点
+
+リポジトリ内の [`docs/server-presets/`](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/tree/main/docs/server-presets) には用途別の4プリセットが同梱されており、`config/eminence_shadow-common.toml` へ上書きコピーするだけで即座に運用できます（手順チェックリストは [SERVER_TESTING_GUIDE.md](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/blob/main/docs/SERVER_TESTING_GUIDE.md) 参照）。
+
+| プリセット名 (`docs/server-presets/`) | 向いている環境・サーバー規模 | Atomic 威力 / 半径 | 地形破壊 / 初期スポーン保護 | スーツ吸収 / 初期武器配布 | 技制限 / PvP制限 | ボス・仲間・影格納上限 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **`default`** | シングル・少人数協力（バニラ進行準拠の標準） | `200.0` / `48m` | 破壊 `ON` / 保護 `0m` | `55%` / 武器 `OFF` | 全技解放 / Atomic PvP `ON` (`0.5×`) | 同時ボス無制限 / 仲間 `3` / 格納 `12`・展開 `5` |
+| **`multiplayer-safe`** | **公開SMP・建築保護重視サーバー**（荒らし防止） | `200.0` / `48m` | **破壊 `OFF`** / Atomic保護 `256m`・召喚保護 `128m` | `55%` / 武器 `OFF` | 全技解放 / **Atomic PvP `OFF`** (`0.35×`) | 同時ボス `2` / 仲間 `2` / 格納 `8`・展開 `3` |
+| **`multiplayer-simple`** | **初心者混合・ライト層向け協力サーバー** | `200.0` / `40m` | **破壊 `OFF`** / Atomic保護 `192m`・召喚保護 `96m` | `55%` / 武器 `OFF` | **3+1簡易化 (`true`)・All-Range禁止** / Atomic PvP `OFF` | ボスHP・火力 `0.85×` / 同時ボス `2` / 仲間 `2` / 格納 `12`・展開 `5` |
+| **`lore-overpowered`** | **身内無双・原作準拠ハイパワー環境**（旧v1.1.0級） | **`1000.0` / `96m`** | 破壊 `ON` / 保護 `0m` | **`100%`** / **武器配布 `ON`** | 全技解放・球All-Range無条件 / Atomic PvP `ON` | ボスHP `2.5×`・火力 `2.0×` / 仲間無制限 / 格納 `20`・展開 `8` |
+
+> [!IMPORTANT]
+> **荒らし防止・マルチ安全設定の5大ポイント**:
+> 1. **地形破壊の制御**: `destroyBlocks = false` で *I am Atomic.* の地形消滅を全面無効化、または `atomicSpawnProtectionRadius = 256` でオーバーワールド初期スポーン周辺のみ保護できます。
+> 2. **ディメンション制限**: `atomicAllowedDimensions`（例: `["minecraft:the_end"]`）で専用資源ワールドやジ・エンド以外での使用を制限できます。
+> 3. **ボス召喚・負荷制限**: `bossSummonSpawnProtectionRadius`（拠点周辺の召喚禁止）、`maxActiveBossesPerWorld`、`maxConcurrentAtomics = 1` で過剰負荷を防止できます。
+> 4. **PvP 安全管理**: `allowAtomicPvp = false`（Atomic 爆風の対人無効）および `pvpSkillDamageMultiplier`（既定 `0.5`）でPvPバランスを調整できます。
+> 5. **特定スキルの個別封印**: `disabledSkills`（例: `["all_range", "catastrophe_atomic"]`）にスキルIDまたは翻訳キーを入れるとサーバー全体で禁止（クライアント側も自動非表示）できます。
 
 ### 3.1 基本・Atomic・ワールド＆ボス挙動（22項目）
 
-| 設定キー | 型 | 既定値 (`v1.1.1`) | 許容範囲 | 詳細説明 |
+| 設定キー | 型 | 既定値 (`v1.1.5`) | 許容範囲 | 詳細説明 |
 | :--- | :---: | :---: | :---: | :--- |
 | `blastRadius` | Int | **`48`** | `8 〜 100` | 通常『I am Atomic.』の爆発・消滅半径（ブロック数）。*All-Range Atomic* はこの値の125%（既定 `60`、最大 `125`、ハードキャップ `127`）。 |
 | `expandSpeed` | Double | `1.0` | `0.1 〜 4.0` | 『I am Atomic.』の球体ドームが1 tickあたりに膨張するブロック数（`1.0` = 1 tickに1層ずつ消去）。 |
@@ -129,7 +148,7 @@ flowchart LR
 | `slimeSuitMaxAbsorption` | Double | `0.55` | `0.0 〜 1.0` | フル Tier-2 スライムスーツの被ダメMP変換上限（Tier-1/装束も同率でスケール）。 |
 | `manaRegenMultiplier` | Double | `1.0` | `0.1 〜 5.0` | プレイヤーの自然MP回復速度のグローバル倍率。 |
 | `enableShadowDash` | Boolean | `true` | `true / false` | 2段ジャンプ瞬駆／連閃ダッシュを許可するかどうか（クライアント同期）。 |
-| `enableJustGuardParry` | Boolean | `true` | `true / false` | Shiftスライムガード＆ジャストガード・パリィを許可するかどうか。 |
+| `enableJustGuardParry` | Boolean | `true` | `true / false` | スライムガード（`X`キー）＆ジャストガード・パリィを許可するかどうか。 |
 | `enableShadowRankBonuses` | Boolean | `true` | `true / false` | ボス初撃破による Shadow Rank 恒久パッシブボーナスを適用するかどうか。 |
 | `originGrantsStarterWeapons` | Boolean | **`false`** | `true / false` | Origin 初回選択時に代表武器まで配布するか（既定 `false` でバニラ進行を尊重、クライアント同期）。 |
 | `originGrantsStarterAttire` | Boolean | `true` | `true / false` | Origin 初回選択時に専用装束4部位を配布するかどうか（クライアント同期）。 |
@@ -143,6 +162,23 @@ flowchart LR
 | `companionDamageMultiplier` | Double | `0.75` | `0.1 〜 5.0` | 味方仲間の攻撃・スキルダメージ倍率。 |
 | `allowPossessedChurchSpawns` | Boolean | `true` | `true / false` | バニラ村の教会内に悪魔憑きを出現させるかどうか。 |
 | `bossSummonSpawnProtectionRadius` | Int | `0` | `0 〜 10000` | Overworld スポーン地点周辺での共鳴核によるボス召喚禁止半径（ブロック単位、`0` で無効）。 |
+
+### 3.3 影格納・模擬戦サーバー管理設定（`v1.1.2` 追加4項目 → 計50項目）
+
+| 設定キー | 型 | 既定値 | 許容範囲 | 詳細説明 |
+| :--- | :---: | :---: | :---: | :--- |
+| `maxShadowStoredNpcs` | Int | `12` | `1 〜 32` | プレイヤー1人あたり影格納リストに保存できるナンバーズ／仲間の最大数。 |
+| `maxSimultaneousSummonedNpcs` | Int | `5` | `1 〜 16` | 影格納からフィールドへ同時に召喚・展開できる最大人数。 |
+| `shadowSummonReviveCooldownTicks` | Int | `2400` | `0 〜 24000` | 影格納メンバーが戦闘不能で撤退してから再召喚できるまでの回復クールダウン（`2400 ticks = 2分`）。 |
+| `sparringDefaultNonLethal` | Boolean | `true` | `true / false` | 模擬戦設定GUIにおける「非致死安全保護」トグルの初期状態。 |
+
+### 3.4 クライアント操作＆HUD設定（`eminence_shadow-client.toml`）
+
+| 設定キー | 型 | 既定値 | 選択可能値 | 詳細説明 |
+| :--- | :---: | :---: | :--- | :--- |
+| `controlMode` | Enum | `CLASSIC` | `CLASSIC`, `COMBAT_HOTBAR` | `CLASSIC`（`Z`＋右クリック）または `COMBAT_HOTBAR`（`R` キーで即時切替、ホットバー1〜9をスキルバー化）。 |
+| `hudPlacement` | Enum | `BOTTOM_LEFT` | `BOTTOM_LEFT`, `TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_RIGHT`, `HOTBAR_ABOVE` | 魔力HUDの画面表示位置（攻略録「06 設定」からもリアルタイムプレビュー付きで変更可能）。 |
+| `guardUseShiftFallback` | Boolean | `false` | `true / false` | `true` にすると専用ガードキー（既定 `X`）に加えてスニーク（`Shift`）でもスライムガード・ジャストガードが発動します。 |
 
 ---
 
@@ -158,7 +194,9 @@ flowchart LR
    - 円環・爆風・レーザーラインを数十バイトの軽量ペイロードへ集約してクライアント展開し、7大戦闘刻印も `int` ビットマスクへパッキングして変化時のみ同期します。
 4. **プロシージャル合成音響＆著作権クリーン設計**:
    - 抽出音声を一切含まず、バニラ効果音のピッチ・位相制御による波形合成のみで構成されています。
+5. **統一レスポンシブUI（`EminenceUiTheme`）・シェーダー互換＆モジュール化 (`v1.1.5`)**:
+   - 全5画面＋2 HUDを Scale 4 の狭小画面でも崩れないクランプ配置へ統一し、`AtomicRenderTypes.GLOW` の Iris/Oculus 半透明互換調整・共有 `resonator_core.obj` 統合・防具クラスのクライアント非依存化を実施しています。
 
 ---
 
-[⬅ 前章：07. 全64種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home-JA.md) ｜ [🇺🇸 Read in English](08-Commands-Config-and-Advancements-EN.md)
+[⬅ 前章：07. 全66種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home-JA.md) ｜ [🇺🇸 Read in English](08-Commands-Config-and-Advancements-EN.md)

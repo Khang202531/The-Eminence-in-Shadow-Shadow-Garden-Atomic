@@ -1,4 +1,78 @@
-# Changelog — v1.1.1, v1.1.0, v1.0.8 & Previous Releases (Forge 1.20.1)
+# Changelog — v1.1.5, v1.1.2, v1.1.1, v1.1.0 & Previous Releases (Forge 1.20.1 / NeoForge 1.21.1)
+
+## [1.1.5] - Combat Overhaul, Responsive UI/HUD, Boss AI Styles & Cross-Edition Parity (Forge 1.20.1 / NeoForge 1.21.1)
+
+> **Platform Parity**: `v1.1.5` establishes unified gameplay, asset, UI, balance, and regression-verified parity across **Minecraft Forge 1.20.1 (`47.4.28`)** and **Minecraft NeoForge 1.21.1 (`21.1.252`)**.
+
+### English
+- **Phase P0 — Security, Anti-Grief, Sparring Safety & Lore Accuracy**:
+  - **Multiplayer Validation**: Hardened all C2S network handlers (`SelectCharacterOrigin`, `ShadowRosterAction`, `StartSparring`, `Dash`, etc.) with `isSpectator()`, `isAlive()`, item/ownership checks, server-enforced look vectors, and per-player cooldown/rate limits.
+  - **World & Companion Protection**: `SphereDestroyer` / `DirectionalDestroyer` now respect `mobGriefing`, fire `BlockEvent.BreakEvent`, use `Clearable.tryClear` before clearing containers, allow clearing Nether Portals cleanly, and honor Overworld spawn protection on hostile Shadow spawns.
+  - **Sparring & Friendly Fire Guards**: Non-lethal sparring tracks starting HP cleanly (closing 1-tick heal loopholes), protects players from any fatal hit mid-duel, resets combat marks/delayed coin bombs on duel end, removes accidental empty-hand `Shift + Right-Click` sparring trigger, and prevents Shadow from targeting protected allies/companions.
+  - **Canon Lore & Tooltip Cleanups**: Fixed Gamma's villager race kinship to **Elf** (excluding Elisabeth from Human), eliminated inaccurate *"Locust Shell"* / `v1.1.0` stale tooltips & meta lines (`99%`, `buff`, etc.), unified *"Cicada Shell"* / *"Utsusemi"* translations across EN/JA (`1,145` synchronized keys), and added dedicated drops for Ragnarok.
+- **Phase P1 — Progression Rebalance, Control Unification & Full 9-Skill Loadout**:
+  - **Tier-Aligned Gear & Crafting**: Rebalanced early/mid progression (`Plain Sword` `6.0`, `Yukime's Iron Fan` & `Micro-Thread` `7.5`, restricted `+500 MP` weapon resonance to Slime/Seven Shadows/Shadow armaments, updated `14` recipes including Tier-2 Slime Bodysuit & legendary relics, and required `40 MP` scaled to cure Demon Possessed while preventing unique 664/665/Omega/Chi/Pi clones).
+  - **Canon Boss & Seven Shadows Hierarchy**: Updated boss ladders (`Ragnarok 370`, `Aurora 340`, `John Smith 340`, `Elisabeth 325`, `Olivier 310`, `Alpha 310`, `Fenrir 295`, `Beatrix 295`, `Delta 270`, `Zeta 260`, `Epsilon 210`, `Annerose 205`, `Lambda 195`, `Gamma 185`, `Nu 180`, `Beta 175`, `Nelson 175`, `Claire 165`, `Eta 155`) and fixed Olivier (`18.0` counter) & John Smith/Alpha tuning mismatches.
+  - **Dedicated Guard Key (`X`) & Combat Hotbar Refinement**: Separated Slime Guard / Just-Guard Parry onto the dedicated **`X`** key (`key.eminence_shadow.slime_guard`, optional `guardUseShiftFallback = false` default), blocked accidental `Shift` conflicts during Atomic charge, required both hands empty for Slime Sword materialization, barred Air Dash (`max 2` charges) while gliding/submerged, and fixed `SkillLoadout` / `SkillLoadoutScreen` to persist and display **up to 9 skills** cleanly in Full Mode.
+- **Phase P2 — Responsive UI Design System (`EminenceUiTheme`), VFX/Audio Safety & Boss AI Styles**:
+  - **Unified Responsive UI & HUD (`EminenceUiTheme`, `ManaHudLayout`)**: Rebuilt all GUIs (`CharacterSelectionScreen`, `ShadowChronicleScreen`, `SkillLoadoutScreen`, `ShadowStorageScreen`, `SparringSetupScreen`) and HUD overlays (`ManaHudOverlay`, `CombatHotbarOverlay`) with clamping/overflow safety down to narrow GUI Scale 4 viewports, 2-step **Confirm Release** in Shadow Storage, and non-overlapping centered banners/charge bars.
+  - **Atomic VFX, Audio & Shader Compatibility**: Scoped pause-silence to finite range without muting UI/ambient/mod sounds, auto-scaled long translated chants inside narrow viewports, clamped Atomic camera FOV zoom safely when scoped, guarded GUI `flush()` around HUD Z-offset, and routed `AtomicRenderTypes.GLOW` cleanly for Iris/Oculus shader pipelines.
+  - **Kagemasu 17-Archetype Combat AI & World Polish**: Differentiated `KagemasuHeroEntity` into `RANGED_CASTER`, `COUNTER_GUARDIAN`, and `MELEE_RUSHER` engagement behaviors with telegraphed signature ultimates (`>= 14 ticks` windup, bounded range), improved Race Village path orientation/roofs/plaza offsets (keeping `3×3` centerpieces clear), and cached `PossessedChurchSpawns` chunk scans.
+- **Phase P3 — Code Modularization, Zero-Allocation Models & `1.21.1` NeoForge Sync**:
+  - Modularized heavy classes into clean helpers (`AtomicBlastLogic`, `CraterDestructionHelper`, `SlimeCombatMath`, `PlayerManaSerializer`, `SlimeEquipmentTracker`, `ShadowRosterService`, `ManaHudLayout`), moved all 3D coat/attire physics models to zero-allocation scratch structs, removed dead `KagemasuAttireModel` & duplicate resonator OBJs in favor of shared `resonator_core.obj` (`mtl_override`), kept armor items strictly client-free, and synchronized every change across **Forge 1.20.1** and **NeoForge 1.21.1**.
+
+### 日本語
+- **Phase P0 — セキュリティ・荒らし対策・模擬戦安全保護・原作考証修正**:
+  - **マルチプレイ検証強化**: 全C2Sパケットへ `isSpectator()`・`isAlive()`・アイテム/所有権チェック・サーバー強制視線・クールダウン検証を導入しました。
+  - **ワールド破壊＆仲間保護**: `SphereDestroyer` / `DirectionalDestroyer` で `mobGriefing` 厳守・`BlockEvent.BreakEvent` 発火・`Clearable.tryClear`（チェスト中身散乱防止）・ネザーポータル破壊・スポーン保護・仲間/味方誤射遮断を実装しました。
+  - **模擬戦＆原作修正**: 模擬戦中の全致死ダメ保護＋終了時タイマー/遅発弾リセット＋素手誤開始廃止を実施。ガンマをエルフ判定へ訂正、エリザベート人間判定除外、`Locust Shell` や古い `v1.1.0` 誤説明・メタ台詞を一掃（日英 `1,145` キー完全一致）、ラグナロク固有ドロップを追加しました。
+- **Phase P1 — 進行バランス再編・操作統合・Full Mode 9スキル対応**:
+  - **装備/レシピ＆進行適正化**: `Plain Sword` (`6.0`)・`ユキメの鉄扇`/`極細鋼糸` (`7.5`) 再調整、`+500 MP` 共鳴のスライム系限定、Tier-2 スーツや伝説武器など14種レシピ見直し、悪魔憑き治療への `40 MP` 要件追加、固有隊員（664/665/オメガ/カイ/パイ）複製防止を行いました。
+  - **ボス序列再編**: 原作準拠の HP/ATK 階層（ラグナロク `370` ＞ アウロラ `340` / ジョン・スミス `340` ＞ エリザベート `325` ＞ オリヴィエ `310` / アルファ `310` ＞ フェンリル `295` / ベアトリクス `295` 等）へ統一し、オリヴィエ反撃（`18.0`）等の未調整箇所を修正しました。
+  - **専用ガードキー (`X`) ＆ 操作整理**: スライムガードを **`X` キー**（既定 `guardUseShiftFallback = false`）へ分離し `Shift` 競合を解消。両手空時の武器具現化、滑空/水中ダッシュ抑止、空中瞬駆2回上限、および `SkillLoadoutScreen` の **Full Mode 最大9スキル保存/表示** に対応しました。
+- **Phase P2 — 共通レスポンシブUI（`EminenceUiTheme`）・VFX/音響最適化・カゲマス17体AI差別化**:
+  - 全5画面＋2 HUDを小解像度（Scale 4）でもはみ出し・重なりゼロの動的レイアウトへ刷新し、影格納GUI「解放」へ2段階確認を追加しました。
+  - Atomic 静寂半径限定・UI/環境音保護・詠唱字幕幅自動縮小・望遠FOV安全クランプ・Iris/Oculus 互換描画を実装しました。
+  - カゲマス17体を **遠距離型 (`RANGED_CASTER`)・反撃守護型 (`COUNTER_GUARDIAN`)・近接突撃型 (`MELEE_RUSHER`)**＋予備動作テレグラフ付き奥義へ差別化し、種族村の建築向き/広場オフセットおよび廃教会チャンク走査キャッシュを改善しました。
+- **Phase P3 — モジュール分割・ゼロアロケーション化・`1.21.1` NeoForge 完全同期**:
+  - `AtomicBlastLogic` / `SlimeCombatMath` / `PlayerManaSerializer` / `SlimeEquipmentTracker` / `ManaHudLayout` 等のヘルパー分割、全3D衣装モデルのゼロアロケーション計算化、未使用アセット削減＆ `resonator_core.obj` 共通化、防具クラスのクライアント依存排除を実施し、**Forge 1.20.1 / NeoForge 1.21.1** の両版を完全同期しました。
+
+## [1.1.2] - Shadow Legion Storage, Improved Sparring, Chargeable Atomic, Dual Controls & Chronicle Hub (Forge 1.20.1 / NeoForge 1.21.1)
+
+> **Platform Parity**: This `v1.1.2` specification targets **Minecraft Forge 1.20.1 (`47.4.28`)** and **Minecraft NeoForge 1.21.1 (`21.1.252`)**.
+
+### English
+- **Shadow NPC Storage & Squad Summoning (`shadow_summon_seal`, `ShadowRoster`, `ShadowStorageScreen`, `N` Key)**:
+  - Craft the **Shadow Summon Seal** (`shadow_summon_seal`, custom 3D emblem + glow model) to store purified **Shadow Garden Numbers** operatives and owned companions inside your shadow (`PlayerMana` persistent NBT across dimensions and death, default `maxShadowStoredNpcs = 12` / `maxSimultaneousSummonedNpcs = 5`).
+  - Open `ShadowStorageScreen` via **`N`** or Seal Right-Click to **Deploy Squad** in formation around you, **Recall All**, deploy/recall individual allies, cycle AI mode (`Guard` / `Hunt` / `Hold`), rest-heal (`+1 HP / 100t`), and monitor death retreat recovery cooldowns (`shadowSummonReviveCooldownTicks = 2400`).
+  - Upgraded `ShadowGardenMemberEntity` with signature combat loadouts (`numbers_slime_sword` / `plain_sword`), ranged `ManaBoltEntity` support against flying bosses like the Ender Dragon & Warden, non-friendly-fire checks, and stale entity deduplication (`ShadowRosterService#handleEntityJoinLevel`).
+- **Improved Sparring System (`SparringSetupScreen` & `sparring_baton`)**:
+  - Replaced immediate Sneak+Right-Click sparring with **`SparringSetupScreen`** featuring **3 Min / 5 Min / Unlimited** timers (with live Bossbar `[Sparring MM:SS]` countdown), **Phase 1 vs. Awakened** intensity, and **Non-Lethal Safety Guard** (`sparringDefaultNonLethal = true`) preserving `ownerUUID` and ending duels cleanly at `1.0 HP` for both player (`LivingDamageEvent`) and NPC (`actuallyHurt`).
+  - Ignored accidental Sneak+Right-Click mid-sparring and added the craftable 3D **Shadow Sparring Baton** (`sparring_baton`) to configure duels or halt active matches anytime via left-click, right-click, or air-use.
+- **Chargeable `I am Atomic.` (`AtomicChargeHelper` & Crosshair Charge Bar)**:
+  - Added hold Right-Click charging across `AtomicSwordItem` (`RECOVERY_ATOMIC`, `I_AM_ATOMIC`, `ALL_RANGE_ATOMIC`), `BlackSlimeOrbItem` (`ALL_RANGE_ATOMIC`), and `ArchetypeBladeItem` (`ARCHETYPE_ATOMIC`, `CATASTROPHE_ATOMIC`): **`20t` min / `60t` full** (Recovery **`15t` min / `40t` full**).
+  - Scales damage/recovery (`0.55×–1.00×`), blast radius (`0.50×–1.00×`), and MP cost (`0.65×–1.00×`) with camera FOV convergence, singularity lock, and a dedicated crosshair Charge Bar; releasing before minimum charge cancels cleanly with `0 MP` and no cooldown.
+- **Dual Skill Control System (`CLASSIC` vs. `COMBAT_HOTBAR`) & 5-Position HUD Placement (`ClientConfig`)**:
+  - Added `eminence_shadow-client.toml` with `controlMode` (`CLASSIC` / `COMBAT_HOTBAR`) and `hudPlacement` (`BOTTOM_LEFT`, `TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_RIGHT`, `HOTBAR_ABOVE`).
+  - In `COMBAT_HOTBAR` mode, pressing **`R`** swaps the vanilla hotbar for **`CombatHotbarOverlay`**, casting/selecting weapon skills directly on slots `1–9` and cycling via mouse wheel.
+- **Shadow Garden Chronicle Hub Upgrades (`ShadowChronicleScreen` Chapter `06 Settings` + Official Wiki Link)**:
+  - Added persistent footer **Official Wiki** link (`ConfirmLinkScreen` auto-selecting EN `/Home` or JA `/Home-JA`) and Chapter **`06 Settings`** to switch Character Origin safely **without duplicating starter items** (`REATTUNE_ONLY`), toggle Control Mode, and preview all 5 Mana HUD placements live.
+- **Assets, Configs & Verification**: Expanded `eminence_shadow-common.toml` & all 4 server presets to **50 options**, added **2 new recipes (`66` total)** unlocked in `slime_core_recipes.json`, and added `Version112UpdateTest.java`.
+
+### 日本語
+- **影格納＆精鋭部隊召喚システム（`shadow_summon_seal` / `ShadowRoster` / `ShadowStorageScreen` / `N`キー）**:
+  - 3D発光モデル付きの **『影召喚の印章』** を追加。救出したナンバーズ隊員や仲間の七陰をプレイヤーの影（`PlayerMana` NBT永続保存、既定格納上限 `12` 人・同時出撃上限 `5` 人）へ格納・展開・帰還・AI切替・回復待機管理できます。
+  - ナンバーズ隊員（`ShadowGardenMemberEntity`）に制式武器装備、エンダードラゴン／ウォーデン等の遠距離・浮遊敵へ向けた **`ManaBoltEntity` 遠距離支援攻撃**、同士討ち防止、次元移動時などの重複自動回収を実装しました。
+- **模擬戦（手合わせ）システムの抜本改善（`SparringSetupScreen` ＆ `sparring_baton`）**:
+  - `Shift + 右クリック` による即戦を廃止し、**3分 / 5分 / 無制限タイマー**（ボスバー残時間表示）・**第1段階 / 覚醒**・**非致死安全保護**（既定 `ON`、双方とも `HP 1.0` で安全勝敗決着＆所有権維持）を選べる **模擬戦設定GUI** を実装しました。
+  - 試合中の誤 `Shift + 右クリック` を無視し、**『手合わせ訓練バトン』**（攻撃・右クリック・空中使用）でいつでも即中止可能にしました。
+- **チャージ式『I am Atomic.』（`AtomicChargeHelper` ＆ 照準チャージバー）**:
+  - 通常・Recovery・All-Range・Archetype・Catastrophe を **右クリック長押しチャージ制**（通常 `20t` 最小 / `60t` 最大、Recovery `15t` 最小 / `40t` 最大）へ刷新。チャージ率に応じ出力（`0.55×〜1.00×`）・範囲（`0.50×〜1.00×`）・消費MP（`0.65×〜1.00×`）が変動し、最小時間未満の解除は **0 MP・CTなし** で安全キャンセルされます。
+- **2種類のスキル操作切替（`CLASSIC` / `COMBAT_HOTBAR`）＆ HUD 5箇所配置設定（`ClientConfig`）**:
+  - クライアント設定 `eminence_shadow-client.toml` を新設。**戦闘ホットバー (`COMBAT_HOTBAR`)** 選択時は **`R` キー** でホットバー `1〜9` をスキル直接発動バーへ切替＋ホイール順送りが可能です。さらに魔力HUDを **5箇所** から自由配置できます。
+- **『シャドウガーデン攻略録』第6章「設定・切替」＆公式Wikiボタン追加**:
+  - 日英自動対応の **公式Wikiボタン**（確認画面付き）と第6章を追加し、**初期アイテム非複製の起源切替**・操作方式切替・HUD配置ライブプレビューをゲーム内で完結させました。
+- **設定・レシピ・テスト拡充**: 共通コンフィグ計50項目＋4種プリセット更新、新レシピ2種（合計 `66` 種）、`Version112UpdateTest.java` を追加しました。
 
 ## [1.1.1] - Vanilla-Aligned Progression Rebalance & Extensive Server Configs (Forge 1.20.1)
 

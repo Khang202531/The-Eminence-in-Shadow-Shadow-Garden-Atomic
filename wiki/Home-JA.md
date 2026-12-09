@@ -1,92 +1,90 @@
 # 🌑 The Eminence in Shadow: Shadow Garden & Atomic — 公式Wiki (Japanese Wiki)
 
 <div align="center">
-<img src="../docs/images/icon.png" alt="Shadow Garden Icon" width="140" />
+<img src="../docs/images/icon.png" alt="Shadow Garden Icon" width="130" />
 
-**『陰の実力者になりたくて！』Minecraft アクション＆RPG MOD (`v1.1.1` — Forge 1.20.1) 公式攻略＆仕様Wikiへようこそ！**
+**『陰の実力者になりたくて！』Minecraft アクション＆RPG MOD (`v1.1.5` — Forge 1.20.1 / NeoForge 1.21.1) 公式Wikiへようこそ！**
 
 🌐 **Language / 言語切替**: **[🇺🇸 English Wiki (Switch to English)](Home.md)** ｜ **🇯🇵 日本語 Wiki (現在)**
 </div>
 
 ---
 
-## 1.1.1の更新内容
+## 📸 ゲーム内イメージ（Visual Highlights）
 
-- **バニラ進行・バランス準拠の全面再調整**: 陰実の世界観・格付け（シャドウ `400 HP` ＞ ラグナロク `380 HP` ＞ アウロラ `345 HP` ＞ エリザベート `320 HP` ＞ アルファ `310 HP` 等）と 3段階の魔力伝導率（`10% → 50% → 85%/99%`）を維持しつつ、武器攻撃力（`6.0〜12.0`）・スキルダメージ・防具防御力（`11/15/20`）・MP吸収上限（Tier-2 既定 `55%`）・Origin初期特典（既定では装束のみ配布・代表武器はボス撃破等で獲得）をバニラ Minecraft の進行・緊張感と調和するよう調整しました。
-- **ゲーム内ガイド本『シャドウガーデン攻略録』（`shadow_chronicle`）**: 初回ワールド参加時に自動配布（`starterGuideBook` で切替可・**本＋石炭**でいつでも作成可）され、進行4ステップ・実キー割り当て対応の基本操作・魔力伝導＆パリィ・主要ギア・推奨攻略順＆有効なサーバー設定を最低限かつ視認性の高い陰実風UIで1画面にまとめて閲覧できます。
-- **サーバー向け設定（`eminence_shadow-common.toml`）を計46項目へ拡充**: PvP / プレイヤー / 仲間ダメージ倍率、MP消費・CT倍率、Atomic許可ディメンション＆リスポーン保護、スラィム吸収上限・MP回復倍率・瞬駆/パリィ/Rankボーナス有効化、初期武器/装束/攻略録配布、黒スライム球All-Rangeのシャドウ討伐条件、ボスHP倍率・自然回復・同時湧き上限・仲間勧誘/上限・教会湧きなどの管理設定を備え、4種のサーバー用プリセットも同梱しました。
-- **1.1.0主要機能（継続搭載）**: 16キャラ起源選択（`origin_selector`）・`black_slime_orb`・`slime_multitool` / `slime_dart` / `super_slime_block` / `skill_tuning_table`・種族村/廃村・悪魔憑き治療・一般隊員スーツ→正規スライムスーツ強化ルート・`/shadowbuild`（全12種建築）もすべて利用できます。
-
-[導入環境](01-Getting-Started-and-Controls.md) ｜ [天頂アトミック](04-I-Am-Atomic.md) ｜ [武器の性能](05-Weapons-and-Artifacts.md) ｜ [ボス攻略](06-Bosses-and-Companions.md)
+| 3D造形シャドウコート＆魔力HUD | 『I am the All-Range Atomic.』魔法陣＆収束詠唱 |
+| :---: | :---: |
+| ![99% Slime Suit & Shadow Morph](../docs/images/screenshot_2_slime_suit.png) | ![Atomic Chant & Magic Circle](../docs/images/screenshot_3_atomic_chant.png) |
 
 ---
 
-## 🧭 日本語 Wiki 全章インデックス（Japanese Chapters）
+## ✨ 1.1.5の主な特徴・更新内容
+
+> **対応環境**: Minecraft **Forge 1.20.1** および **NeoForge 1.21.1** の両環境で共通仕様・同一検証済み品質として対応しています。詳細な数値・計算式・コンフィグ一覧は各詳細章および統合マスター仕様書に集約しています。
+
+- **専用ガードキー（`X`）＆ 9枠ロードアウト完全対応**: スライムガード／パリィを **`X` キー** へ分離して `Shift` 競合を解消し（任意で `guardUseShiftFallback` 併用可）、`SkillLoadoutScreen` の Full Mode **最大9スキル選択・永続化**、両手空限定での漆黒剣具現化、空中瞬駆2回上限・滑空/水中誤発動抑止を実装しました。
+- **統一レスポンシブUI/HUD（`EminenceUiTheme` / `ManaHudLayout`）**: 全5画面＋2 HUDを狭小画面（GUI Scale 4）でもはみ出し・重なりゼロへ刷新し、影格納GUI（`N`）の「解放」に **2段階安全確認** を追加しました。
+- **カゲマス17体 固有AIスタイル＆予備動作テレグラフ**: 17体のカゲマス・英雄・教団ボスを **遠距離型 / 反撃守護型 / 近接突撃型** へ差別化し、予備動作付き奥義と原作準拠のボス序列へ再編。ガンマのエルフ判定修正や『空蝉（Cicada Shell）』等の翻訳・ツールチップを全面適正化しました。
+- **VFX/音響/シェーダー互換 ＆ マルチセキュリティ強化**: 距離限定静寂・詠唱字幕縮小・Iris/Oculus 互換発光・全C2Sパケット検証・非致死模擬戦ガード・モジュール分割と3D衣装の完全ゼロアロケーション化を実現しています。
+
+<details>
+<summary>継続搭載されているこれまでの特徴（v1.1.2 以前の機能もすべて同梱）</summary>
+
+- **影格納＆精鋭部隊召喚（`N`キー / 『影召喚の印章』）**: ナンバーズ隊員や仲間七陰を影へ格納・陣形召喚・休養回復管理（エンダードラゴン/ウォーデン対応の遠距離支援付き）。
+- **模擬戦設定UI ＆ 溜め発動『I am Atomic.』**: 3分/5分/無制限タイマー・覚醒切替・非致死保護付きの模擬戦設定、`Right-Click` 長押しチャージ式 Atomic（途中キャンセルは 0 MP）。
+- **2種類の操作切替（`R`キー戦闘バー）・攻略録『06 設定』・4種サーバープリセット**: 16起源選択、種族村＆悪魔憑き治療、建築12種、共通設定50項目＋プリセット4種を収録。
+
+</details>
+
+---
+
+## 🎯 目的別の最短ルート
+
+- **初見プレイヤー**: ゲーム内『シャドウガーデン攻略録』＋ **[01. 導入・操作・攻略チャート](01-Getting-Started-and-Controls.md)**
+- **戦闘・ビルドを詰めたい人**: **[02. 魔力・スーツ](02-Mana-and-Slime-Bodysuit.md)** 〜 **[05. 武器・魔道具図鑑](05-Weapons-and-Artifacts.md)**（魔力伝導・パリィ・奥義・武器図鑑）
+- **サーバー管理者・MODパック制作者**: **[08. コマンド・Config・プリセット比較](08-Commands-Config-and-Advancements.md)** ＋ **[統合版マスター仕様書 (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** *（※MODパック制作・KubeJS / FTB Quests / データパック連携用の全データ一括検索リファレンス）*
+
+[導入環境](01-Getting-Started-and-Controls.md) ｜ [I am Atomic 形態](04-I-Am-Atomic.md) ｜ [武器図鑑](05-Weapons-and-Artifacts.md) ｜ [ボス＆仲間ガイド](06-Bosses-and-Companions.md)
+
+---
+
+## 🧭 日本語 Wiki 全章インデックス
 
 > 🇺🇸 For the English Wiki chapters, please visit **[English Wiki Home (`Home.md`)](Home.md)**.
 
-| 章 | 日本語ページリンク (Japanese) | English Page Link | 収録内容 |
+| 章 | 日本語ページリンク (Japanese) | English Page Link | 主な内容・体験ガイド |
 | :-: | :--- | :--- | :--- |
-| **01** | **[導入・操作方法・推奨攻略チャート](01-Getting-Started-and-Controls.md)** | **[EN Chap. 01](01-Getting-Started-and-Controls-EN.md)** | インストール手順、全キーバインド詳細、**第七席イータから陰の実力者シャドウへ至る8ステップ攻略ガイド** |
-| **02** | **[魔力（MP）・魔力伝導率99%・スライムスーツ](02-Mana-and-Slime-Bodysuit.md)** | **[EN Chap. 02](02-Mana-and-Slime-Bodysuit-EN.md)** | 魔力伝導率（`10% → 50%/85% → 99%`）と実消費MPの数式、最大MP `3,800` 共鳴スケーリング、魔力変換シールド（`1 DMG = 15 MP`・Tier-2 既定吸収 `55%`）、**3D造形シャドウコート（3関節9パネル裾＆発光レイヤー）**＆日常服偽装（`V`） |
-| **03** | **[アクション戦闘・パリィ・体勢崩し・7大刻印](03-Combat-Parry-and-Status-Marks.md)** | **[EN Chap. 03](03-Combat-Parry-and-Status-Marks-EN.md)** | スライムガード、ジャストガード・パリィ（`7 ticks`受付＆6大恩恵）、【体勢崩し（Posture Break）】倍率計算、高速移動（瞬駆/連閃）、7大刻印（**双牙・出血・鋼糸・業火・絶禍・堕落・魔力阻害**） |
-| **04** | **[究極奥義『I am Atomic.』全形態＆空間消滅エンジン](04-I-Am-Atomic.md)** | **[EN Chap. 04](04-I-Am-Atomic-EN.md)** | 詠唱タイムライン＆中西演出（爆発前無音）、**発動姿勢による3形態（通常球体 / 第5話・指向性貫通ビーム / 第20話・天頂ドームと魔法陣）**、全5種Atomic比較表 |
-| **05** | **[武器・魔道具・アイテム図鑑](05-Weapons-and-Artifacts.md)** | **[EN Chap. 05](05-Weapons-and-Artifacts-EN.md)** | シャドウ/シド系（黒スライムオーブ含む）、**七陰専用武器7種**、三英雄・魔女・血の女王・妖狐・剣聖・教団幹部・ラムダ武器12種、ミツゴシ＆スライムギアの全ステータス＆全スキル数値 |
-| **06** | **[全26体 ボス＆村・悪魔憑き・盟約](06-Bosses-and-Companions.md)** | **[EN Chap. 06](06-Bosses-and-Companions-EN.md)** | **最高峰「シャドウ」 (`400 HP`)**・七陰・ジョン・スミス・カゲマス＆教団17体のパラメータ、山賊・教団員・悪魔憑き・一般隊員・3種族村、**仲間化（盟約）・AI戦術・模擬戦** |
-| **07** | **[全64種 クラフトレシピ完全一覧](07-Crafting-Recipes.md)** | **[EN Chap. 07](07-Crafting-Recipes-EN.md)** | 一般隊員/正規スライムスーツ各4部位、武器・黒スライムオーブ・攻略録・魔道具・ミツゴシ食品・スライムギア、正典8＆カゲマス18ボス共鳴核の計64種レシピ一覧 |
-| **08** | **[進捗・コマンド・Config・最適化仕様](08-Commands-Config-and-Advancements.md)** | **[EN Chap. 08](08-Commands-Config-and-Advancements-EN.md)** | ゲームプレイ進捗19種＋レシピ解放6種、`/mana`・`/shadowbuild` コマンド構文、`eminence_shadow-common.toml` 全46項目＆プリセット、LUT＆ゼロアロケーション描画・非同期クレーター生成 |
-| **📄** | **[1ファイル統合版マスター仕様書 (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** | — | 全8章のデータを単一ファイルで検索・閲覧できるマスタードキュメント |
+| **01** | **[導入・操作方法・推奨攻略チャート](01-Getting-Started-and-Controls.md)** | **[EN Chap. 01](01-Getting-Started-and-Controls-EN.md)** | 導入環境、操作方法（クラシック＆戦闘バー）、サバイバル序盤〜終盤の攻略チャート |
+| **02** | **[魔力（MP）・魔力伝導率・スライムスーツ](02-Mana-and-Slime-Bodysuit.md)** | **[EN Chap. 02](02-Mana-and-Slime-Bodysuit-EN.md)** | スライム装備による魔力伝導、魔力変換シールド、魔力圧縮、3Dシャドウ変身＆日常服偽装（`V`） |
+| **03** | **[アクション戦闘・パリィ・体勢崩し・7大刻印](03-Combat-Parry-and-Status-Marks.md)** | **[EN Chap. 03](03-Combat-Parry-and-Status-Marks-EN.md)** | ジャストガードで受け流して反撃できるパリィ、体勢崩し、瞬駆/連閃、7大戦闘刻印の詳細 |
+| **04** | **[究極奥義『I am Atomic.』全形態ガイド](04-I-Am-Atomic.md)** | **[EN Chap. 04](04-I-Am-Atomic-EN.md)** | チャージ仕様、姿勢（立ち・スニーク・上向き）による3形態変化、全5種Atomicの特徴と比較 |
+| **05** | **[武器・魔道具・アイテム図鑑](05-Weapons-and-Artifacts.md)** | **[EN Chap. 05](05-Weapons-and-Artifacts-EN.md)** | シャドウ系・七陰武器・英雄/教団武器・各種スライムギアの性能＆全スキル数値データ |
+| **06** | **[ボス攻略・村・悪魔憑き・盟約（※ネタバレ注意）](06-Bosses-and-Companions.md)** | **[EN Chap. 06](06-Bosses-and-Companions-EN.md)** | 全ボスのパラメータ・攻略法・格付けランク成長・悪魔憑き治療・種族村・影格納・模擬戦仕様 |
+| **07** | **[クラフトレシピ完全一覧](07-Crafting-Recipes.md)** | **[EN Chap. 07](07-Crafting-Recipes-EN.md)** | スライムスーツ・各種武器・攻略録・影召喚の印章・訓練バトン・共鳴核の全レシピ配置 |
+| **08** | **[進捗・コマンド・サーバープリセット・Config](08-Commands-Config-and-Advancements.md)** | **[EN Chap. 08](08-Commands-Config-and-Advancements-EN.md)** | 進捗一覧、`/mana`・`/shadowbuild`、**4種サーバープリセット比較表**・荒らし防止＆全Config詳細 |
+| **📄** | **[1ファイル統合版マスター仕様書 (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** | — | ※MODパック制作・KubeJS / FTB Quests / データパック連携用の全データ一括検索リファレンス |
 
 ---
 
-## 🗺️ システム全体アーキテクチャ（System Overview）
+## 🔄 基本ゲームサイクル（Progression Loop）
 
 ```mermaid
-flowchart TD
-    subgraph PlayerCore["1. 魔力・スライムスーツ基盤 (Chap. 02)"]
-        Suit["スライムスーツ 4部位<br/>魔力伝導率 10% → 50% → 85% / 99%"]
-        Shield["魔力変換シールド<br/>1 DMG = 15 MP / Tier-2 既定55%吸収"]
-        Morph["3D造形シャドウコート & 偽装 (V)<br/>3関節9パネル裾・発光レイヤー・剣具現化"]
-    end
-
-    subgraph CombatCore["2. アクション戦闘・7大刻印 (Chap. 03)"]
-        Parry["ジャストガード・パリィ (Shift 7t)<br/>+20 MP & 飛び道具反射 & 固有反撃"]
-        Break["体勢崩し (Posture Break)<br/>硬化・霧化・隠密解除 & 被ダメ1.45〜2.0倍"]
-        Marks["7大刻印・状態異常<br/>双牙 / 出血 / 鋼糸 / 業火 / 絶禍 / 堕落 / 魔力阻害"]
-    end
-
-    subgraph ArsenalCore["3. 3D武器・黒スライムオーブ & I am Atomic (Chap. 04 & 05)"]
-        Weapons["全3D武器・黒スライムオーブ・魔道具・ギア<br/>Zキーでマルチスキル切替"]
-        Atomic["究極奥義『I am Atomic.』<br/>3つの姿勢制御 (球体/第5話ビーム/第20話ドーム&天蓋ピラー) × 5種"]
-    end
-
-    subgraph BossCore["4. 全26体ボス(頂点HP 400) & シャドウガーデンの盟約 (Chap. 06)"]
-        Rank["正典8ボス制覇 & 格付けRank (0→8)<br/>攻撃+24% / MP+800 / 回復+16/s / 軽減+12%"]
-        Allies["全22名 仲間化（盟約）& 村・悪魔憑き・山賊<br/>追従護衛 / 積極索敵 / 待機 / 模擬戦 / 連携奥義"]
-    end
-
-    Suit --> Shield
-    Suit --> Morph
-    Suit --> Weapons
-    Parry --> Break
-    Break --> Rank
-    Marks --> Rank
-    Weapons --> Atomic
-    Atomic --> Rank
-    Rank --> Allies
+flowchart LR
+    Origin["1. 起源選択<br/>＆スライム素材確保"] --> Mana["2. 魔力伝導・<br/>スライムスーツ強化"]
+    Mana --> Combat["3. 戦闘・パリィ<br/>＆刻印連携"]
+    Combat --> Bosses["4. ボス討伐・<br/>盟約＆影格納部隊"]
+    Bosses --> Atomic["5. 奥義『I am Atomic.』<br/>解放・使い分け"]
+    Atomic --> Bosses
 ```
 
 ---
 
-## 📊 コンテンツ収録数サマリー
+## 📊 コンテンツ概要
 
-| カテゴリ | 収録数 | 内訳・備考 |
-| :--- | :---: | :--- |
-| **専用3D武器・魔道具・ギア・消費アイテム** | **39種** | シャドウ/シド系（漆黒のスライム球含む）10種 ＋ 七陰専用7種 ＋ 三英雄・魔女・血の女王・妖狐・剣聖・教団・ラムダ系12種 ＋ 起源の魔導書・攻略録・スライムギア・ブロック・食品10種 |
-| **防具シリーズ（3段階）** | **12部位** | 専用装束16種対応（4部位・`50%`伝導/`15%`吸収）、一般隊員スーツ（4部位・`85%`伝導/`30%`吸収）、正規スライムスーツ（4部位・`99%`伝導/既定`55%`吸収＆3D造形シャドウコート変身） |
-| **多段階覚醒ボスエンティティ** | **26体** | 最高峰「シャドウ」（`400 HP`）＋ 七陰7名 ＋ ジョン・スミス ＋ カゲマス英雄・ナンバーズ・教団幹部17体 |
-| **一般敵・悪魔憑き・NPC・村** | **8種＋構造物** | 山賊・山賊弓兵・教団員・悪魔憑き・一般隊員・獣人/エルフ/人間村人（廃村・治療ギミック含む） |
-| **仲間化（盟約）可能キャラクター** | **22名** | 教団幹部3体（フェンリル・ラグナロク・ネルソン）とシャドウ本人を除く全22名が仲間化＆模擬戦対応 |
-| **ボス召喚用・共鳴核＆スポーンエッグ** | **各26種＋** | 共鳴核26種 ＋ スポーンエッグ（ボス26種＋一般敵/NPC 8種） |
-| **サバイバル・クラフトレシピ** | **64種** | レシピブック自動解放（レシピ解放進捗6種）＆JEI完全対応 |
-| **カスタム進捗（Advancements）** | **19種** | 起源覚醒・スライムスーツ製作・悪魔憑き救出・超反発バウンス・七陰全席制覇・シャドウ撃破・`I am Atomic.` まで |
+| 分野 | 主な要素 | 詳細ページ |
+| :--- | :--- | :--- |
+| **起源＆3D変身** | 16キャラクターの転生起源、専用装束・3Dシャドウコート変身、日常服偽装（`V`） | [第01章](01-Getting-Started-and-Controls.md) ・ [第02章](02-Mana-and-Slime-Bodysuit.md) |
+| **武器・魔道具** | 固有スキル付きの3D武器・黒スライム球・影召喚の印章・手合わせ訓練バトン | [第05章](05-Weapons-and-Artifacts.md) ・ [第07章](07-Crafting-Recipes.md) |
+| **アクション戦闘** | ジャストガード・パリィ反撃、体勢崩し、戦闘バー（`R`）、チャージ式3形態奥義 | [第03章](03-Combat-Parry-and-Status-Marks.md) ・ [第04章](04-I-Am-Atomic.md) |
+| **強敵・世界・仲間** | 固有3Dモデル持ちの多段階ボス群、種族村＆悪魔憑き、盟約・影格納部隊・模擬戦 | [第06章](06-Bosses-and-Companions.md) |
+| **マルチ・管理支援** | 前提MOD不要、4種サーバープリセット同梱、荒らし防止・権限・建築コマンド | [第08章](08-Commands-Config-and-Advancements.md) ・ [統合仕様書](../WIKI_SPECIFICATION.md) |

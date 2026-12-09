@@ -54,3 +54,9 @@ maxCompanionsPerPlayer = 0
 companionDamageMultiplier = 1.25
 allowPossessedChurchSpawns = true
 bossSummonSpawnProtectionRadius = 0
+
+# v1.1.2 Shadow Storage & Sparring Controls
+maxShadowStoredNpcs = 20
+maxSimultaneousSummonedNpcs = 8
+shadowSummonReviveCooldownTicks = 600
+sparringDefaultNonLethal = true

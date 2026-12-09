@@ -3,18 +3,18 @@
 <img src="docs/images/icon.png" alt="The Eminence in Shadow: Shadow Garden & Atomic" width="180" />
 
 # The Eminence in Shadow: Shadow Garden & Atomic
-### 『陰の実力者になりたくて！』アクション＆RPGオーバーホールMOD (`v1.1.1`)
+### 『陰の実力者になりたくて！』アクション＆RPGオーバーホールMOD (`v1.1.5`)
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A?style=for-the-badge&logo=minecraft)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
-[![Loader](https://img.shields.io/badge/Loader-Forge%2047.2%2B%20(47.4.28)-D95B43?style=for-the-badge)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
-[![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
-[![Version](https://img.shields.io/badge/Version-1.1.1-8A2BE2?style=for-the-badge)](CHANGELOG.md)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-62B47A?style=for-the-badge&logo=minecraft)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
+[![Loader](https://img.shields.io/badge/Loader-Forge%2047.4.28%20%7C%20NeoForge%2021.1.252-D95B43?style=for-the-badge)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
+[![Java](https://img.shields.io/badge/Java-17%20%2F%2021-ED8B00?style=for-the-badge&logo=openjdk)](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic)
+[![Version](https://img.shields.io/badge/Version-1.1.5-8A2BE2?style=for-the-badge)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-7B2CBF?style=for-the-badge)](LICENSE)
 
 > *"I lurk in the shadows and hunt the shadows..."*  
 > *「陰に潜み、陰を狩る者――」*
 
-[**🇺🇸 English Wiki Home**](wiki/Home.md) ｜ [**🇯🇵 日本語 Wiki Home**](wiki/Home-JA.md) ｜ [**📖 全仕様書 (1ファイル完全版)**](WIKI_SPECIFICATION.md) ｜ [**🗡️ 武器・魔道具図鑑 (JA/EN)**](wiki/05-Weapons-and-Artifacts.md) ｜ [**👑 全26体 ボス＆村＆盟約 (JA/EN)**](wiki/06-Bosses-and-Companions.md) ｜ [**🛠️ 全64種 レシピ (JA/EN)**](wiki/07-Crafting-Recipes.md)
+[**🇺🇸 English Wiki Home**](wiki/Home.md) ｜ [**🇯🇵 日本語 Wiki Home**](wiki/Home-JA.md) ｜ [**📖 全仕様書 (1ファイル完全版)**](WIKI_SPECIFICATION.md) ｜ [**🗡️ 武器・魔道具図鑑 (JA/EN)**](wiki/05-Weapons-and-Artifacts.md) ｜ [**👑 全26体 ボス＆村＆盟約 (JA/EN)**](wiki/06-Bosses-and-Companions.md) ｜ [**🛠️ 全66種 レシピ (JA/EN)**](wiki/07-Crafting-Recipes.md)
 
 </div>
 
@@ -40,16 +40,16 @@
 
 | 章 | 🇺🇸 English Wiki Page (English) | 🇯🇵 日本語 Wiki ページ (Japanese) | 内容ハイライト / Highlights |
 | :-: | :--- | :--- | :--- |
-| **🏠** | **[English Wiki Home](wiki/Home.md)** | **[日本語 Wiki Home](wiki/Home-JA.md)** | 全体アーキテクチャ図・最新更新内容・コンテンツ早見表 |
+| **🏠** | **[English Wiki Home](wiki/Home.md)** | **[日本語 Wiki Home](wiki/Home-JA.md)** | 読者別ルート案内・v1.1.5ハイライト・ゲームループ全体図・コンテンツ早見表 |
 | **01** | **[01. Getting Started & Controls](wiki/01-Getting-Started-and-Controls-EN.md)** | **[01. 導入・操作方法・推奨攻略チャート](wiki/01-Getting-Started-and-Controls.md)** | 開始起源選択（16キャラ）、全キーバインド一覧、イータからシャドウ(`400 HP`)へ至る攻略フロー |
 | **02** | **[02. Mana, 99% Conductivity & Suit](wiki/02-Mana-and-Slime-Bodysuit-EN.md)** | **[02. 魔力（MP）・伝導率99%・スライムスーツ](wiki/02-Mana-and-Slime-Bodysuit.md)** | 専用装束(50%)＆隊員(85%)＆正規(99%)伝導率、魔力変換シールド、**3D造形＆発光シャドウコート**＆日常服偽装（`V`） |
 | **03** | **[03. Combat, Parry & Status Marks](wiki/03-Combat-Parry-and-Status-Marks-EN.md)** | **[03. アクション戦闘・パリィ・体勢崩し・7大刻印](wiki/03-Combat-Parry-and-Status-Marks.md)** | ジャストガード・パリィ（`7 ticks`受付）、【体勢崩し】内部倍率、瞬駆/連閃、7大刻印 |
 | **04** | **[04. Ultimate Art: "I am Atomic."](wiki/04-I-Am-Atomic-EN.md)** | **[04. 究極奥義『I am Atomic.』全形態＆空間消滅エンジン](wiki/04-I-Am-Atomic.md)** | 発動姿勢による3形態（通常球体 / 第5話・指向性ビーム / **第20話・天頂ドーム**）、全5種Atomic比較表 |
 | **05** | **[05. Weapons, Artifacts & Gadgets](wiki/05-Weapons-and-Artifacts-EN.md)** | **[05. 武器・魔道具・アイテム図鑑](wiki/05-Weapons-and-Artifacts.md)** | シャドウ/シド系（**『漆黒のスライム球』**含む）、七陰専用7種、三英雄/教団/ラムダ12種、スライムギア＆ブロック・食品9種 |
-| **06** | **[06. All 26 Bosses, World Mobs & Allies](wiki/06-Bosses-and-Companions-EN.md)** | **[06. 全26体 ボス・世界Mob＆盟約](wiki/06-Bosses-and-Companions.md)** | **頂点ボス「シャドウ」(`400 HP`)**、七陰・ジョン・スミス・カゲマス17体、山賊/教団員/悪魔憑き/種族村、仲間化22名 |
-| **07** | **[07. All 64 Crafting Recipes](wiki/07-Crafting-Recipes-EN.md)** | **[07. 全64種 クラフトレシピ完全一覧](wiki/07-Crafting-Recipes.md)** | 一般隊員スーツ・正規スーツ強化・武器・魔道具・ギア・共鳴核26種の全64レシピ図 |
-| **08** | **[08. Advancements, Commands & Config](wiki/08-Commands-Config-and-Advancements-EN.md)** | **[08. 進捗・コマンド・コンフィグ＆最適化仕様](wiki/08-Commands-Config-and-Advancements.md)** | 進捗19種＋レシピ解放6種、`/mana`＆`/shadowbuild`、`eminence_shadow-common.toml` 全46項目＋サーバープリセット4種 |
-| **📄** | **[Master Spec (`WIKI_SPECIFICATION.md`)](WIKI_SPECIFICATION.md)** | **[1ファイル完全統合版 仕様書 (`WIKI_SPECIFICATION.md`)](WIKI_SPECIFICATION.md)** | 上記全8章を1つのMarkdownファイルに完全統合したマスター仕様書 |
+| **06** | **[06. All 26 Bosses, World Mobs & Allies](wiki/06-Bosses-and-Companions-EN.md)** | **[06. 全26体 ボス・世界Mob＆盟約](wiki/06-Bosses-and-Companions.md)** | **頂点ボス「シャドウ」(`400 HP`)**、七陰・カゲマス17体、**影格納＆部隊召喚**、**設定UI付模擬戦** |
+| **07** | **[07. All 66 Crafting Recipes](wiki/07-Crafting-Recipes-EN.md)** | **[07. 全66種 クラフトレシピ完全一覧](wiki/07-Crafting-Recipes.md)** | 一般隊員/正規スーツ・武器・魔道具・影召喚の印章・訓練バトン・共鳴核26種の全66レシピ |
+| **08** | **[08. Advancements, Commands & Config](wiki/08-Commands-Config-and-Advancements-EN.md)** | **[08. 進捗・コマンド・コンフィグ＆最適化仕様](wiki/08-Commands-Config-and-Advancements.md)** | 4種サーバープリセット比較＆荒らし防止設定、進捗19種＋レシピ6種、`/mana`＆`/shadowbuild`、共通50項目＋クライアント2項目 |
+| **📄** | **[Master Spec (`WIKI_SPECIFICATION.md`)](WIKI_SPECIFICATION.md)** | **[1ファイル完全統合版 仕様書 (`WIKI_SPECIFICATION.md`)](WIKI_SPECIFICATION.md)** | **MODパック・KubeJS・FTB Quests・データパック製作者向け** 全データ一括検索（Ctrl+F / AI読み込み対応）マスター仕様書 |
 
 ---
 
@@ -59,9 +59,11 @@
 - **通常球体（直立発動）**: 術者を中心に万象を消し飛ばす半径48m（`blastRadius` で設定可能）の青紫の球状クレーターを穿ちます（既定固定 `200` ダメージ）。
 - **指向性貫通ビーム（`Shift` スニーク＋発動 / アニメ第5話再現）**: 術者の背後36m以内と味方を一切傷つけず、前方扇状コーンのみを貫通消滅させます。
 - **天頂アトミック（上空 `Pitch <= -45°` を見上げて発動）**。原子核・電子軌道・電子回路が紫のドームを包み、地面にはドームと同じ大きさの魔法陣が広がります。解放直前にドームと魔法陣が収縮し、直後の紫白の光が雨・雷雨を晴らします。ダメージは0で地形は保たれます。
-- **All-Range Atomic (`300` DMG / 半径`48m`) ＆ Recovery Atomic (味方全体100%浄化・満腹度回復＋耐性II＆再生II＆移動速度I＋`+300 MP`＋村人ゾンビ・悪魔憑き浄化 / ボス敵に`35` DMG)**: さらに『開闢の漆黒剣』では **I am Archetype Atomic.**（`150` DMG・味方誤射なし・地形非破壊・クロノバースト＋自動パリィ3チャージ＋アルファ連動【アトミック・ユニゾン】）および **I am Catastrophe Atomic.**（`250` DMG）も行使可能です。
+- **All-Range Atomic (`300` DMG / 半径`60m`) ＆ Recovery Atomic (味方全体100%浄化・満腹度回復＋耐性II＆再生II＆移動速度I＋`+300 MP`＋村人ゾンビ・悪魔憑き浄化 / ボス敵に`35` DMG)**: さらに『開闢の漆黒剣』では **I am Archetype Atomic.**（`150` DMG・味方誤射なし・地形非破壊・クロノバースト＋自動パリィ3チャージ＋アルファ連動【アトミック・ユニゾン】）および **I am Catastrophe Atomic.**（`250` DMG）も行使可能です。
 
-- **`v1.1.1` バニラ準拠バランス＆46項目サーバーコンフィグ**: 全武器・3段階防具・ボス26体（頂点「シャドウ」`400 HP`）・一般敵・スキル威力をバニラ生存進行に調和させ、序盤の起源選択も専用装束のみ付与（`originGrantsStarterWeapons = false`）に調整しました。さらに全46項目のサーバー設定（PvP制限・ディメンション/スポーン保護・MP吸収上限・仲間上限・ボス体力倍率など）と4種類のプリセット（[SERVER_TESTING_GUIDE.md](docs/SERVER_TESTING_GUIDE.md) / `lore-overpowered` 含む）を備えています。
+- **`v1.1.5`（Forge 1.20.1 / NeoForge 1.21.1 共通仕様）洗練＆オーバーホール**:
+  - **操作とUI/HUDの全面刷新**: 専用スライムガードキー **`X`**（`Shift` 競合を分離、`guardUseShiftFallback` 切替可）、`SkillLoadoutScreen` の **Full Mode 最大9スキル対応**、小画面でも崩れない統一テーマ **`EminenceUiTheme` / `ManaHudLayout`**、影格納GUI「解放」2段階確認、Atomic 詠唱の距離限定静音＆字幕縮小＆シェーダー互換を実装しました。
+  - **原作準拠AI・進行・マルチ保護**: カゲマス17体を **遠距離型・反撃守護型・近接突撃型＋予備動作付き奥義** へ差別化し、七陰＆ボス序列・進行レシピ・種族親和（ガンマ＝エルフ等）を再編。さらに全C2Sパケット検証、模擬戦非致死安全保護、影格納＆部隊召喚（`N`キー / 印章）、デュアル操作（`CLASSIC` / `R`キー `COMBAT_HOTBAR`）、右クリック溜めAtomicを備えています。
 - **空蝉と二振りの鎌**。『魔剣『血牙』』の空蝉の血牙では5本の剣が追尾し、『魔剣『血牙』』と『漆黒の剣』の空蝉の亜斗美吊苦では上向きの剣が1本ずつ9体の龍へ変わります。『魔女の大鎌』は赤い魔力球の噴射と暗紅紫の斬撃を放ち、『血の女王の鎌』は空中の血溜まりから追尾槍を放ちます。
 
 ### 2. 3段階魔力伝導率（50% → 85% → 99%）・3D造形スライムスーツ変身＆『漆黒の剣』具現化
@@ -85,11 +87,12 @@
 
 | アクション | デフォルトキー | 説明 |
 | :--- | :---: | :--- |
-| **スキル / 射撃モード切替** | `Z`（逆順 `Shift + Z`） | 武器・魔道具の選択中スキルを切り替えます |
-| **スキル発動** | `右クリック` | 選択中のスキルをMPを消費して発動します |
-| **スライムガード ＆ パリィ** | `Shift` 長押し | 攻撃着弾の瞬間（7 ticks以内）に押すとジャストガード・パリィ反撃（`+20 MP` ＆ 体勢崩し） |
-| **高速移動（瞬駆 / 連閃）** | 地上・空中で `Space × 2` | 『漆黒の剣』またはフルスーツ素手で無制限瞬駆、『陰の剣（アルファ）』で3チャージ連閃 |
-| **『漆黒の剣』具現化 / 収納** | フルスーツ＋**素手で `Shift + 右クリック`** | シャドウ撃破後、`Shift + 右クリック` で具現化、技9「スライム収納」でスーツへ収納（`+150 MP`） |
+| **スキル / 射撃モード切替** | `Z`（逆順 `Shift + Z`） / `R` | `Z` で技循環。攻略録[06 設定]で戦闘ホットバー有効時は `R` で `1–9` 直接スキルバーへ切替 |
+| **影格納・部隊一覧GUI** | `N` キー | 影へ格納したナンバーズや仲間七陰の一斉展開・帰還・AI切替・回復状況を確認 |
+| **スキル発動 / Atomicチャージ** | `右クリック` / `長押し` | 選択スキルを発動（Atomic系奥義は右クリック長押し `20t〜60t` でチャージ解放、早期解除で0 MPキャンセル） |
+| **スライムガード ＆ パリィ** | **`X` キー**長押し | 攻撃着弾の瞬間（7 ticks以内）に押すとジャストガード・パリィ反撃（`+20 MP` ＆ 体勢崩し）。`guardUseShiftFallback = true` 時のみ `Shift` 併用可 |
+| **高速移動（瞬駆 / 連閃）** | 地上・空中で `Space × 2` | 『漆黒の剣』またはフルスーツ素手で瞬駆（空中最大2回・滑空/水中除外）、『陰の剣（アルファ）』で3チャージ連閃 |
+| **『漆黒の剣』具現化 / 収納** | フルスーツ＋**両手素手で `Shift + 右クリック`** | シャドウ撃破後、`Shift + 右クリック` で具現化、技9「スライム収納」でスーツへ収納（`+150 MP`） |
 | **シャドウ外装 / 日常服偽装切替** | `V` キー | フルスーツ着用時の3Dシャドウ外装と通常スキン見た目を切替（99%伝導率は維持） |
 
 ---
@@ -98,6 +101,7 @@
 
 ### 動作環境
 - **Forge 1.20.1 版**: Minecraft `1.20.1` / Forge `47.2.0+` (`47.4.28` 推奨) / **Java 17**
+- **NeoForge 1.21.1 版（共通 `v1.1.5` 仕様）**: Minecraft `1.21.1` / NeoForge `21.1.252` / **Java 21**
 - **前提MOD**: なし（単体で完全動作。レシピ確認用に `JEI` の併用を推奨）
 
 ### ソースからのビルド手順

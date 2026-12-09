@@ -44,8 +44,8 @@ $$\text{Base Regen (MP/s)} = 10.0 + \text{ArmorRegen} + \text{WeaponRegen} + 2.0
   - Max MP **`+1,000`** / Base Regeneration **`+10.0 MP/s`**
 - **Holding *Jet-Black Slime Orb* (`black_slime_orb`) without *Jet-Black Sword***:
   - Max MP **`+750`** / Base Regeneration **`+8.0 MP/s`**
-- **Holding Any Other Mod Skill Weapon (Seven Shadows weapons, *Archetype Shadow Blade*, Three Heroes weapons, etc.)**:
-  - Max MP **`+500`** / Base Regeneration **`+5.0 MP/s`**
+- **Holding Slime/Shadow-Garden Weapons (Seven Shadows weapons, *Archetype Shadow Blade*, Numbers Slime Blade, etc.)**:
+  - Max MP **`+500`** / Base Regeneration **`+5.0 MP/s`** *(Non-slime early weapons such as Plain Sword and Yukime's Fan are excluded)*
 
 ### Conductivity Regeneration Amplification (Up to `+50%`)
 Higher Slime Bodysuit conductivity accelerates internal mana circulation, multiplying your base regeneration rate by up to **1.50× (+50%)**:
@@ -57,7 +57,7 @@ $$\text{Effective Regen (MP/s)} = \text{Base Regen} \times \left(1.0 + 0.50 \tim
 | State / Buff / Debuff | Regen Multiplier | Trigger Condition |
 | :--- | :---: | :--- |
 | **Full Slime Bodysuit Equipped (Passive)** | **$\times 1.50$** | Permanent resonance bonus at 99% Mana Conductivity |
-| **Meditation (Staged) / Sleeping** | **$\times 1.50 \rightarrow 2.00 \rightarrow 2.75$** | Stationary sneaking out of hit-stun (`×1.50` immediately → `×2.00` after 1s → `×2.75` Deep Meditation after 3s + `+8%/s` compression up to `50%`); sleeping uses `×2.00–2.75` immediately (`×1.15` extra for Shadow Origin) |
+| **Meditation (Staged) / Sleeping** | **$\times 1.50 \rightarrow 2.00 \rightarrow 2.75$** | Stationary sneaking while out of hit-stun and not actively charging Atomic (`×1.50` immediately → `×2.00` after 1s → `×2.75` Deep Meditation after 3s + `+8%/s` compression up to `50%`); sleeping uses `×2.00–2.75` immediately (`×1.20` extra for Shadow Origin) |
 | **Mana Compression (Tier 1 / Tier 2)** | **$\times 1.15$ / $\times 1.30$** | Active while Mana Compression is `40%+` (Tier 1) or `80%+` (Tier 2 Overdrive) |
 | **Chrono Burst** | **$\times 1.50$** | Active for 15 seconds (`300 ticks`) after casting *I am Archetype Atomic.* with the *Archetype Shadow Blade* |
 | **Steel Thread Mana Suppression** | **$\times 0.15$ (-85%)** | Inflicted for 6 seconds (`120 ticks`) by boss John Smith's Mana Disruption Wave |
@@ -124,10 +124,9 @@ Every piece of the Slime Bodysuit is **fireproof (cannot burn in lava or fire)**
 
 ### 3.2 The 5 Special Mechanics of the Slime Bodysuit
 
-1. **Mana Conversion Shield Defense (`1.0 Damage = 15.0 MP`)**:
-   - When you take damage, the game first applies your **Origin defensive traits, Shadow Garden Rank mitigation (up to 12%), Slime Barrier mitigation (50%), and Slime Guard mitigation (up to 60%)**, then converts up to your suit's absorption cap into MP drain at a rate of **`1.0 Damage (0.5 Hearts) = 15.0 MP`**:
-   - **Default Caps (`slimeSuitMaxAbsorption = 0.55`)**: Full **Character Attire** absorbs up to **`15%`**, full **Operative Slime Suit** absorbs up to **`30%`**, and full **Tier-2 Slime Bodysuit** absorbs up to **`55%`**, with the remaining damage reaching HP cleanly to preserve vanilla survival pacing.
-   - *Server Option*: Setting `slimeSuitMaxAbsorption = 1.0` restores classic 100% post-armor/Protection MP absorption.
+1. **Post-Armor Mana Conversion Shield (`1.0 Damage = 15.0 MP`)**:
+   - When you take damage, vanilla armor, enchantments, **Origin defensive traits, Shadow Garden Rank mitigation (up to 12%), Slime Barrier (50%), and Slime Guard (up to 60%)** are applied first; the suit then absorbs up to its cap out of that final post-armor damage at **`1.0 Damage = 15.0 MP`** (guaranteeing lower absorption caps never spend more MP than 100%; total combined offensive multipliers are capped at **`1.65×`**).
+   - **Default Caps (`slimeSuitMaxAbsorption = 0.55`)**: Full **Character Attire** absorbs up to **`15%`**, full **Operative Slime Suit** absorbs up to **`30%`**, and full **Tier-2 Slime Bodysuit** absorbs up to **`55%`**, with the remainder cleanly reaching HP. *(Passive/environmental hazards—fire, cactus, magma, drowning, starvation, freezing, cramping, wither, thorns, `combat_mark`, or indirect magic DoT—do not drain Shield MP.)*
 2. **Slime Gel Fall Cushioning**:
    - Wearing at least 1 piece cushions up to `min(75%, 25% + cap)` of fall damage at **`8.0 MP` per point of damage** (or 100% of fall damage for `max(10 MP, damage × 8 MP)` when `slimeSuitMaxAbsorption = 1.0`).
 3. **Bio-Mana Assist & Living Gel Self-Repair**:
@@ -139,8 +138,8 @@ Every piece of the Slime Bodysuit is **fireproof (cannot burn in lava or fire)**
    - **3-Stage Giant Flared Wing Collar, Glowing Amethyst Brooch & 3-Joint Ribbons**: Features a 45°-rotated gold-bezel amethyst throat brooch (`throat_brooch_bezel` / `throat_brooch_gem`) that glows in the dark, 3-joint articulated hood ribbons with gold aglet tips (`hood_ribbon_top -> bot -> aglet`), and a 3-stage purple-lined wing collar swept wide to frame the face.
    - **3-Joint 9-Panel Billowing Skirt Physics & 2-Stage Slime Glider Wings**: Driven by zero-allocation travelling sine-wave physics that react to sprinting, strafing, falling, sneaking, sword swings, and Atomic chanting, all 9 lower-coat panels (including front sweeps `skirt_front_left/right`, each articulated across `_top -> _bot -> _tip` joints) and the 2-stage dorsal slime glider wings (`slime_wing -> slime_wing_outer`) billow smoothly in 3D. Also includes a 3D chevron slime chestplate, X-crossed golden waist belts, 2-stage flared bell cuffs, diamond-filigree thigh plates, and 3D V-winged knee boots.
    - Pressing **`V` (Toggle Slime Suit Exterior / Disguise)** while wearing the full suit switches your visual appearance (and first-person arms) back to your normal player skin (**Civilian Disguise**) across both singleplayer and multiplayer while keeping **99% Mana Conductivity and all shield protections 100% active** (persisting across dimension travel and respawn). Tier-2 Slime Bodysuits also seamlessly preserve your claimed non-Shadow Character Origin's 3D attire, skin morph, and unique traits.
-5. **Empty-Hand Sneak Right-Click "Jet-Black Sword" Materialization**:
-   - Once you defeat Lord Shadow to unlock mastery, wearing the full suit and pressing **`Shift + Right-Click` with an empty main hand** spends `10 MP` to materialize the *Jet-Black Sword* directly from your suit at any time. Use Skill 9 (*Absorb into Suit*) to absorb it back into the suit and recover `+150 MP`.
+5. **Both-Hands-Empty Sneak Right-Click "Jet-Black Sword" Materialization**:
+   - Once you defeat Lord Shadow to unlock mastery, wearing the full suit with **both main hand and offhand empty** and pressing **`Shift + Right-Click`** in the air spends `10 MP` to materialize the *Jet-Black Sword* directly from your suit at any time. Skill 9 (*Absorb into Suit*) refunds `10 MP` (`20-tick` cooldown).
 
 ---
 
