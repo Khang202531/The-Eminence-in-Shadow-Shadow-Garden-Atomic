@@ -3,7 +3,7 @@
 <div align="center">
 <img src="../docs/images/icon.png" alt="Shadow Garden Icon" width="130" />
 
-**『陰の実力者になりたくて！』Minecraft アクション＆RPG MOD (`v1.1.5` — Forge 1.20.1 / NeoForge 1.21.1) 公式Wikiへようこそ！**
+**『陰の実力者になりたくて！』Minecraft アクション＆RPG MOD (`v1.1.6` — Forge 1.20.1 / NeoForge 1.21.1) 公式Wikiへようこそ！**
 
 🌐 **Language / 言語切替**: **[🇺🇸 English Wiki (Switch to English)](Home.md)** ｜ **🇯🇵 日本語 Wiki (現在)**
 </div>
@@ -18,21 +18,20 @@
 
 ---
 
-## ✨ 1.1.5の主な特徴・更新内容
+## ✨ 1.1.6の主な特徴・更新内容
 
 > **対応環境**: Minecraft **Forge 1.20.1** および **NeoForge 1.21.1** の両環境で共通仕様・同一検証済み品質として対応しています。詳細な数値・計算式・コンフィグ一覧は各詳細章および統合マスター仕様書に集約しています。
 
-- **専用ガードキー（`X`）＆ 9枠ロードアウト完全対応**: スライムガード／パリィを **`X` キー** へ分離して `Shift` 競合を解消し（任意で `guardUseShiftFallback` 併用可）、`SkillLoadoutScreen` の Full Mode **最大9スキル選択・永続化**、両手空限定での漆黒剣具現化、空中瞬駆2回上限・滑空/水中誤発動抑止を実装しました。
-- **統一レスポンシブUI/HUD（`EminenceUiTheme` / `ManaHudLayout`）**: 全5画面＋2 HUDを狭小画面（GUI Scale 4）でもはみ出し・重なりゼロへ刷新し、影格納GUI（`N`）の「解放」に **2段階安全確認** を追加しました。
-- **カゲマス17体 固有AIスタイル＆予備動作テレグラフ**: 17体のカゲマス・英雄・教団ボスを **遠距離型 / 反撃守護型 / 近接突撃型** へ差別化し、予備動作付き奥義と原作準拠のボス序列へ再編。ガンマのエルフ判定修正や『空蝉（Cicada Shell）』等の翻訳・ツールチップを全面適正化しました。
-- **VFX/音響/シェーダー互換 ＆ マルチセキュリティ強化**: 距離限定静寂・詠唱字幕縮小・Iris/Oculus 互換発光・全C2Sパケット検証・非致死模擬戦ガード・モジュール分割と3D衣装の完全ゼロアロケーション化を実現しています。
+- **PvPバランス再設計 ＆ `pvp-competitive` プリセット追加**: 15 ticks以内の連続ヒット減衰（`1.00 → 0.65 → 0.45 → 0.30`）、PvP貫通スケール（`pvpArmorPierceScale = 0.35`）、暗闇/盲目・鈍足に対する厳格な上限・逓減・免疫ウィンドウ（`PvpDebuffPolicy`）、出血（対人上限 `1.35×`）＆魔力阻害（対人回復下限 `0.55×`）のPvP調整に加え、第5のサーバープリセット **`pvp-competitive`** を同梱しました。
+- **魔力経済再構築（1〜3分対戦ペース・`combatManaRegenMultiplier = 0.40`）**: 基礎回復（`5.0 MP/s`）・伝導補正（最大 `+25%`）・最大MP（素体 `1,000`〜最大 `2,400 MP`）・シールド（`20.0 MP/DMG`）・ガード（`10.0 MP/hit`）を見直し、6秒間（`120t`）の **戦闘時自然回復倍率（`0.40×`）**・`maxManaMultiplier` を導入。1 MP 小技連打を廃止し全武器の消費MP・CTを最適化しました。
+- **技別個別クールダウン・全員統一3回チャージダッシュ・直接発動キー（6種）**: 武器全体のロックを廃しゼロアロケーションの **技別個別CT（`SkillCooldownTracker`）＋ 8t GCD** ＆HUDタイマー表示へ刷新。武器/起源固有ダッシュと無制限ダッシュを廃止し、地上/空中共通・全プレイヤー統一の **3回チャージ制シャドウダッシュ**（`60t / 3.0s` で1回復・`22/C` 上限 `36 MP`・HUD `◆◆◆ (3/3)` 表示）と、**専用ダッシュキー＋技1〜4・奥義の直接発動キー（初期未割当・6種）** を追加しました。
+- **14系統アニメ戦闘モーション＆3D空間VFX・Public API・修正**: 手首軸一人称＆全身三人称の **14武器系統** 剣戟モーション（`enableCustomWeaponAnimations = true`）、ゼロアロケーション3D空間VFX（`CombatVfxRenderer` / `enableCombatVfxTrails = true`）、2DリソースパックGUI自動バイパス（`EminenceItemRenderer`）、外部MOD/KubeJS連携用 Public API（`EminenceShadowApi`）を搭載し、ダッシュ時カメラ傾き不具合を修正（`enableCombatCameraTilt = false` 既定）。`NoAI:1b` 展示個体のボスバー自動非表示（`ShowBossBarWhenNoAI` NBT）、シャドウコート腕幅（`4px`）＆起源発光目のZファイティング修正、起源初期武器の初回限定化（`originStarterWeaponsClaimed` ＋ `/mana origin grant_weapons`）にも対応しています。
 
 <details>
-<summary>継続搭載されているこれまでの特徴（v1.1.2 以前の機能もすべて同梱）</summary>
+<summary>継続搭載されているこれまでの特徴（v1.1.5 以前の機能もすべて同梱）</summary>
 
-- **影格納＆精鋭部隊召喚（`N`キー / 『影召喚の印章』）**: ナンバーズ隊員や仲間七陰を影へ格納・陣形召喚・休養回復管理（エンダードラゴン/ウォーデン対応の遠距離支援付き）。
-- **模擬戦設定UI ＆ 溜め発動『I am Atomic.』**: 3分/5分/無制限タイマー・覚醒切替・非致死保護付きの模擬戦設定、`Right-Click` 長押しチャージ式 Atomic（途中キャンセルは 0 MP）。
-- **2種類の操作切替（`R`キー戦闘バー）・攻略録『06 設定』・4種サーバープリセット**: 16起源選択、種族村＆悪魔憑き治療、建築12種、共通設定50項目＋プリセット4種を収録。
+- **専用ガードキー（`X`）＆ レスポンシブUI/HUD（`EminenceUiTheme` / `ManaHudLayout`）**: パリィ/ガードを `X` キーへ分離し GUI Scale 4 に対応、フルモード9スキル選択・影格納（`N`）2段階確認を実装。
+- **カゲマス17体AI差別化・模擬戦UI・溜め発動『I am Atomic.』**: 3系統AI、3分/5分/無制限の模擬戦設定UI（`sparring_baton`）、長押しチャージ Atomic、16起源、共通59項目＋クライアント6項目設定、**5種サーバープリセット**、建築12種を収録。
 
 </details>
 
@@ -61,7 +60,7 @@
 | **05** | **[武器・魔道具・アイテム図鑑](05-Weapons-and-Artifacts.md)** | **[EN Chap. 05](05-Weapons-and-Artifacts-EN.md)** | シャドウ系・七陰武器・英雄/教団武器・各種スライムギアの性能＆全スキル数値データ |
 | **06** | **[ボス攻略・村・悪魔憑き・盟約（※ネタバレ注意）](06-Bosses-and-Companions.md)** | **[EN Chap. 06](06-Bosses-and-Companions-EN.md)** | 全ボスのパラメータ・攻略法・格付けランク成長・悪魔憑き治療・種族村・影格納・模擬戦仕様 |
 | **07** | **[クラフトレシピ完全一覧](07-Crafting-Recipes.md)** | **[EN Chap. 07](07-Crafting-Recipes-EN.md)** | スライムスーツ・各種武器・攻略録・影召喚の印章・訓練バトン・共鳴核の全レシピ配置 |
-| **08** | **[進捗・コマンド・サーバープリセット・Config](08-Commands-Config-and-Advancements.md)** | **[EN Chap. 08](08-Commands-Config-and-Advancements-EN.md)** | 進捗一覧、`/mana`・`/shadowbuild`、**4種サーバープリセット比較表**・荒らし防止＆全Config詳細 |
+| **08** | **[進捗・コマンド・サーバープリセット・Config](08-Commands-Config-and-Advancements.md)** | **[EN Chap. 08](08-Commands-Config-and-Advancements-EN.md)** | 進捗一覧、`/mana`・`/shadowbuild`、**5種サーバープリセット比較表**・荒らし防止＆全Config詳細 |
 | **📄** | **[1ファイル統合版マスター仕様書 (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** | — | ※MODパック制作・KubeJS / FTB Quests / データパック連携用の全データ一括検索リファレンス |
 
 ---
@@ -87,4 +86,4 @@ flowchart LR
 | **武器・魔道具** | 固有スキル付きの3D武器・黒スライム球・影召喚の印章・手合わせ訓練バトン | [第05章](05-Weapons-and-Artifacts.md) ・ [第07章](07-Crafting-Recipes.md) |
 | **アクション戦闘** | ジャストガード・パリィ反撃、体勢崩し、戦闘バー（`R`）、チャージ式3形態奥義 | [第03章](03-Combat-Parry-and-Status-Marks.md) ・ [第04章](04-I-Am-Atomic.md) |
 | **強敵・世界・仲間** | 固有3Dモデル持ちの多段階ボス群、種族村＆悪魔憑き、盟約・影格納部隊・模擬戦 | [第06章](06-Bosses-and-Companions.md) |
-| **マルチ・管理支援** | 前提MOD不要、4種サーバープリセット同梱、荒らし防止・権限・建築コマンド | [第08章](08-Commands-Config-and-Advancements.md) ・ [統合仕様書](../WIKI_SPECIFICATION.md) |
+| **マルチ・管理支援** | 前提MOD不要、5種サーバープリセット同梱、荒らし防止・権限・建築コマンド | [第08章](08-Commands-Config-and-Advancements.md) ・ [統合仕様書](../WIKI_SPECIFICATION.md) |

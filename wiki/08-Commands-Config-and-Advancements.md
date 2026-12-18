@@ -75,7 +75,7 @@ flowchart LR
 | `/mana max <amount>` | レベル `2`（OP） | 実行プレイヤーの基礎最大MPを指定値（`>= 10.0`）に変更します（その上にスーツ・武器・Rankボーナスが加算されます）。 |
 | `/mana regen <rate>` | レベル `2`（OP） | 実行プレイヤーの基礎MP自然回復速度（`MP/秒`、`>= 0.0`）を変更します。 |
 | `/mana compression <percent>` | レベル `2`（OP） | 実行プレイヤーの魔力圧縮率を指定値（`0.0 〜 100.0%`）に設定します。 |
-| `/mana origin reset` / `/mana origin set <origin>` | レベル `2`（OP） | 選択中キャラ起源のリセット（新規魔導書再配布）または指定起源への切替・装束更新を行います。 |
+| `/mana origin reset [<targets>]` / `set <origin> [<targets>]` / `grant_weapons [<targets>]` | レベル `2`（OP） | 選択中キャラ起源のリセット、指定起源への切替・装束更新、または起源の専用武器（`originStarterWeaponsClaimed`）の明示配布を行います。 |
 | `/shadowbuild list` | レベル `0`（全員可） | 配置可能な全12種の原作建築テンプレート（アレクサンドリア・ミツゴシ・学園・武心祭・紅の塔・白の塔・黒の塔・聖域・オリアナ宮殿・教団地下・運河屋敷・カゲノー邸）を一覧表示します。 |
 | `/shadowbuild info <building>` | レベル `0`（全員可） | 指定建築物のサイズ・推奨設置位置・特徴の詳細情報を表示します。 |
 | `/shadowbuild <building> [<pos> [<rot> [<anchor>]]]` | レベル `2`（OP） | 指定建築物を配置します（座標省略時は現在の向き・足元へ自動配置。`rot`: `auto/none/cw_90/180/ccw_90`、`anchor`: `front/center/corner`）。 |
@@ -83,21 +83,22 @@ flowchart LR
 
 ---
 
-## 3. コンフィグ設定（`common` 全50項目 ＋ `client` 3項目）
+## 3. コンフィグ設定（`common` 全59項目 ＋ `client` 6項目）
 
-サーバーおよびシングルプレイの `config/eminence_shadow-common.toml`（**全50項目**）と `config/eminence_shadow-client.toml`（**3項目**）をチューニングできます。MODパック制作・KubeJS / FTB Quests / データパック連携で全ID・全計算式を一括検索したい場合は、**[統合版マスター仕様書 (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** *（※Ctrl+F・AI読み込み対応の単一ファイルリファレンス）* も併せてご活用ください。
-なお、サーバー運用時は **`SyncServerRulesPayload` により主要7ルール（`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`）がログイン時と設定リロード時に全クライアントへ自動同期** されます。
+サーバーおよびシングルプレイの `config/eminence_shadow-common.toml`（**全59項目**）と `config/eminence_shadow-client.toml`（**6項目**）をチューニングできます。MODパック制作・KubeJS / FTB Quests / データパック連携で全ID・全計算式を一括検索したい場合は、**[統合版マスター仕様書 (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** *（※Ctrl+F・AI読み込み対応の単一ファイルリファレンス）* も併せてご活用ください。
+なお、サーバー運用時は **`SyncServerRulesPayload` により主要11ルール（`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`, `maxManaMultiplier`, `universalShadowDash`, `combatTimingPreset`, `combatRecoveryScale`）がログイン時と設定リロード時に全クライアントへ自動同期** されます。
 
 ### 3.0 サーバープリセット比較表 ＆ 荒らし防止（Anti-Grief）の要点
 
-リポジトリ内の [`docs/server-presets/`](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/tree/main/docs/server-presets) には用途別の4プリセットが同梱されており、`config/eminence_shadow-common.toml` へ上書きコピーするだけで即座に運用できます（手順チェックリストは [SERVER_TESTING_GUIDE.md](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/blob/main/docs/SERVER_TESTING_GUIDE.md) 参照）。
+リポジトリ内の [`docs/server-presets/`](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/tree/main/docs/server-presets) には用途別の **5プリセット** が同梱されており、`config/eminence_shadow-common.toml` へ上書きコピーするだけで即座に運用できます（手順チェックリストは [SERVER_TESTING_GUIDE.md](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/blob/main/docs/SERVER_TESTING_GUIDE.md) 参照）。
 
 | プリセット名 (`docs/server-presets/`) | 向いている環境・サーバー規模 | Atomic 威力 / 半径 | 地形破壊 / 初期スポーン保護 | スーツ吸収 / 初期武器配布 | 技制限 / PvP制限 | ボス・仲間・影格納上限 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **`default`** | シングル・少人数協力（バニラ進行準拠の標準） | `200.0` / `48m` | 破壊 `ON` / 保護 `0m` | `55%` / 武器 `OFF` | 全技解放 / Atomic PvP `ON` (`0.5×`) | 同時ボス無制限 / 仲間 `3` / 格納 `12`・展開 `5` |
-| **`multiplayer-safe`** | **公開SMP・建築保護重視サーバー**（荒らし防止） | `200.0` / `48m` | **破壊 `OFF`** / Atomic保護 `256m`・召喚保護 `128m` | `55%` / 武器 `OFF` | 全技解放 / **Atomic PvP `OFF`** (`0.35×`) | 同時ボス `2` / 仲間 `2` / 格納 `8`・展開 `3` |
+| **`default`** | シングル・少人数協力（バニラ進行準拠の標準） | `200.0` / `48m` | 破壊 `ON` / 保護 `0m` | `55%` / 武器 `OFF` | 全技解放 / Atomic PvP `ON` (`0.5×`, `TACTICAL`, 減衰`ON`) | 同時ボス無制限 / 仲間 `3` / 格納 `12`・展開 `5` |
+| **`multiplayer-safe`** | **公開SMP・建築保護重視サーバー**（荒らし防止） | `200.0` / `48m` | **破壊 `OFF`** / Atomic保護 `256m`・召喚保護 `128m` | `55%` / 武器 `OFF` | 全技解放 / **Atomic PvP `OFF`** (`0.35×`, `TACTICAL`) | 同時ボス `2` / 仲間 `2` / 格納 `8`・展開 `3` |
 | **`multiplayer-simple`** | **初心者混合・ライト層向け協力サーバー** | `200.0` / `40m` | **破壊 `OFF`** / Atomic保護 `192m`・召喚保護 `96m` | `55%` / 武器 `OFF` | **3+1簡易化 (`true`)・All-Range禁止** / Atomic PvP `OFF` | ボスHP・火力 `0.85×` / 同時ボス `2` / 仲間 `2` / 格納 `12`・展開 `5` |
 | **`lore-overpowered`** | **身内無双・原作準拠ハイパワー環境**（旧v1.1.0級） | **`1000.0` / `96m`** | 破壊 `ON` / 保護 `0m` | **`100%`** / **武器配布 `ON`** | 全技解放・球All-Range無条件 / Atomic PvP `ON` | ボスHP `2.5×`・火力 `2.0×` / 仲間無制限 / 格納 `20`・展開 `8` |
+| **`pvp-competitive`** | **対人PvP・競技決闘サーバー**（`v1.1.6`） | `150.0` / `40m` | **破壊 `OFF`** / Atomic保護 `256m`・召喚保護 `128m` | `50%` / 武器 `ON` *(初回限定)* | PvP `0.45×` / 最大MP `0.75×` / 戦時回復 `0.30×` / 消費 `1.25×` / 貫通 `0.30×` | 同時ボス `2` / 仲間 `2` / 格納 `8`・展開 `3` |
 
 > [!IMPORTANT]
 > **荒らし防止・マルチ安全設定の5大ポイント**:
@@ -109,7 +110,7 @@ flowchart LR
 
 ### 3.1 基本・Atomic・ワールド＆ボス挙動（22項目）
 
-| 設定キー | 型 | 既定値 (`v1.1.5`) | 許容範囲 | 詳細説明 |
+| 設定キー | 型 | 既定値 (`v1.1.6`) | 許容範囲 | 詳細説明 |
 | :--- | :---: | :---: | :---: | :--- |
 | `blastRadius` | Int | **`48`** | `8 〜 100` | 通常『I am Atomic.』の爆発・消滅半径（ブロック数）。*All-Range Atomic* はこの値の125%（既定 `60`、最大 `125`、ハードキャップ `127`）。 |
 | `expandSpeed` | Double | `1.0` | `0.1 〜 4.0` | 『I am Atomic.』の球体ドームが1 tickあたりに膨張するブロック数（`1.0` = 1 tickに1層ずつ消去）。 |
@@ -163,7 +164,7 @@ flowchart LR
 | `allowPossessedChurchSpawns` | Boolean | `true` | `true / false` | バニラ村の教会内に悪魔憑きを出現させるかどうか。 |
 | `bossSummonSpawnProtectionRadius` | Int | `0` | `0 〜 10000` | Overworld スポーン地点周辺での共鳴核によるボス召喚禁止半径（ブロック単位、`0` で無効）。 |
 
-### 3.3 影格納・模擬戦サーバー管理設定（`v1.1.2` 追加4項目 → 計50項目）
+### 3.3 影格納・模擬戦サーバー管理設定（`v1.1.2` 追加4項目）
 
 | 設定キー | 型 | 既定値 | 許容範囲 | 詳細説明 |
 | :--- | :---: | :---: | :---: | :--- |
@@ -172,13 +173,30 @@ flowchart LR
 | `shadowSummonReviveCooldownTicks` | Int | `2400` | `0 〜 24000` | 影格納メンバーが戦闘不能で撤退してから再召喚できるまでの回復クールダウン（`2400 ticks = 2分`）。 |
 | `sparringDefaultNonLethal` | Boolean | `true` | `true / false` | 模擬戦設定GUIにおける「非致死安全保護」トグルの初期状態。 |
 
-### 3.4 クライアント操作＆HUD設定（`eminence_shadow-client.toml`）
+### 3.4 PvP・魔力経済・汎用ダッシュ＆起源制限（`v1.1.6` 追加9項目 → 計59項目）
+
+| 設定キー | 型 | 既定値 | 許容範囲 | 詳細説明 |
+| :--- | :---: | :---: | :---: | :--- |
+| `maxManaMultiplier` | Double | `1.0` | `0.25 〜 3.0` | 全ビルドの最大MPに掛かるグローバル倍率（クライアント同期対象）。 |
+| `combatManaRegenMultiplier` | Double | **`0.40`** | `0.10 〜 1.00` | 戦闘被弾またはスキル消費後の戦闘状態（`120 ticks / 6.0秒`）中に適用されるMP自然回復倍率。 |
+| `pvpMultiHitDecayEnabled` | Boolean | `true` | `true / false` | 対人戦において `15 ticks` 以内の多段ヒットによるHPダメージ＆シールド消耗を減衰させるかどうか（`1.00 → 0.65 → 0.45 → 0.30`）。 |
+| `pvpArmorPierceScale` | Double | `0.35` | `0.00 〜 1.00` | 対プレイヤー時の防御貫通追撃保証に掛かるスケール倍率。 |
+| `pvpDebuffDurationMultiplier` | Double | `0.50` | `0.10 〜 1.00` | 対人戦で付与する一般的な有害ポーション効果の効果時間倍率（暗闇/鈍足には別途免疫ウィンドウあり）。 |
+| `universalShadowDash` | Boolean | `true` | `true / false` | クライアント同期用の互換フラグ。現在は全プレイヤー統一の3回チャージ制シャドウダッシュへ統合済み（`enableShadowDash` で一括切替）。 |
+| `combatTimingPreset` | Enum | `TACTICAL` | `TACTICAL`, `CLASSIC` | `TACTICAL` 時はダッシュ短無敵（`5t`）と柔らかい硬直・後隙ウィンドウを適用、`CLASSIC` は旧仕様タイミング（クライアント同期）。 |
+| `combatRecoveryScale` | Double | `1.0` | `0.00 〜 2.00` | タクティカルな後隙・硬直ウィンドウの長さ倍率（クライアント同期）。 |
+| `originGrimoireAlwaysGrantsStarterKit` | Boolean | `false` | `true / false` | `false`（既定）時、起源の専用武器は初回選択時1回のみ付与され（`originStarterWeaponsClaimed` 記録）、起源切替時の武器複製を防ぎます。 |
+
+### 3.5 クライアント操作・HUD＆演出設定（`eminence_shadow-client.toml` 6項目）
 
 | 設定キー | 型 | 既定値 | 選択可能値 | 詳細説明 |
 | :--- | :---: | :---: | :--- | :--- |
 | `controlMode` | Enum | `CLASSIC` | `CLASSIC`, `COMBAT_HOTBAR` | `CLASSIC`（`Z`＋右クリック）または `COMBAT_HOTBAR`（`R` キーで即時切替、ホットバー1〜9をスキルバー化）。 |
 | `hudPlacement` | Enum | `BOTTOM_LEFT` | `BOTTOM_LEFT`, `TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_RIGHT`, `HOTBAR_ABOVE` | 魔力HUDの画面表示位置（攻略録「06 設定」からもリアルタイムプレビュー付きで変更可能）。 |
 | `guardUseShiftFallback` | Boolean | `false` | `true / false` | `true` にすると専用ガードキー（既定 `X`）に加えてスニーク（`Shift`）でもスライムガード・ジャストガードが発動します。 |
+| `enableCustomWeaponAnimations` | Boolean | `true` | `true / false` | 一人称手首軸・三人称全身同期のアニメ準拠戦闘モーション（14系統コンボ・ガード構え・ダッシュ・詠唱姿勢・体勢崩し）を有効にします。 |
+| `enableCombatVfxTrails` | Boolean | `true` | `true / false` | 3D空間斬撃リボン（幾何学回路帯）・パリィ黄金閃光・衝撃波・鋼糸格子・ダッシュ速度線・刀身発光エッジ（`CombatVfxRenderer`）を有効にします。 |
+| `enableCombatCameraTilt` | Boolean | **`false`** | `true / false` | 重斬撃時の控えめな視点カメラ傾き演出（ダッシュ時は常に無効・既定 `false`）。 |
 
 ---
 
@@ -194,8 +212,22 @@ flowchart LR
    - 円環・爆風・レーザーラインを数十バイトの軽量ペイロードへ集約してクライアント展開し、7大戦闘刻印も `int` ビットマスクへパッキングして変化時のみ同期します。
 4. **プロシージャル合成音響＆著作権クリーン設計**:
    - 抽出音声を一切含まず、バニラ効果音のピッチ・位相制御による波形合成のみで構成されています。
-5. **統一レスポンシブUI（`EminenceUiTheme`）・シェーダー互換＆モジュール化 (`v1.1.5`)**:
-   - 全5画面＋2 HUDを Scale 4 の狭小画面でも崩れないクランプ配置へ統一し、`AtomicRenderTypes.GLOW` の Iris/Oculus 半透明互換調整・共有 `resonator_core.obj` 統合・防具クラスのクライアント非依存化を実施しています。
+5. **統一レスポンシブUI・個別CTトラッカー＆アニメ剣戟/3D VFX エンジン (`v1.1.6`)**:
+   - 全5画面＋2 HUDを Scale 4 の狭小画面でも崩れないクランプ配置へ統一し、`AtomicRenderTypes.GLOW` の Iris/Oculus 半透明互換調整に加え、ゼロアロケーションの技別CT管理（`SkillCooldownTracker` ＋ `SyncSkillCooldownsPayload`）を実装しています。
+   - **戦闘モーション＆空間VFX**: 純粋補間曲線と14武器スタイルを定義する `CombatAnimMath`、スーツ未変身プレイヤーおよび全26体以上のNPCへ全身動作を同期する `AnimatedCombatPlayerModel`、ならびに固定リングバッファ（48/24/24）で三日月斬撃リボン・衝撃リング・速度線を描画する `CombatVfxRenderer` を備え、毎フレームのヒープ割り当てを発生させません。
+
+---
+
+## 5. MODパック／アドオン連携用 Public API（`EminenceShadowApi`, `v1.1.6`）
+
+Epic Fight のアニメーション連携や KubeJS サーバー側スクリプト等から安全にスキル・ダッシュ・スライムガードを呼び出せるよう、`com.khang.eminenceshadow.api.EminenceShadowApi` を Forge `1.20.1` / NeoForge `1.21.1` 完全共通シグネチャで公開しています（追加前提MOD不要）。
+
+| 分類 | 公開メソッド | 仕様・挙動 |
+| :--- | :--- | :--- |
+| **スキル照会** | `getWeaponSkills(stack, player)`, `getActiveSkillIds(stack, player)`, `getSelectedSkillId(stack, player)`, `selectSkill(serverPlayer, hand, skillId)` | `ISkillWeapon` の全技情報・有効スキルID配列の取得や、発動なしでの技選択変更を行います。 |
+| **スキル発動** | `canCastSkill(serverPlayer, hand, skillId[, instantReleaseCharge])`, `castSkill(serverPlayer, hand, skillId[, options])`, `castSelectedSkill(serverPlayer, hand[, options])` | 副作用なしの事前判定とサーバー検証付き発動を実行し、`CastResult`（`SUCCESS` / `CHARGE_STARTED` / `ON_COOLDOWN` / `NOT_ENOUGH_MANA` / `SKILL_LOCKED` 等）を返します。`CastOptions`（`EXTERNAL_ANIM` / `EXTERNAL_ANIM_INSTANT` 定数あり）で選択スキル維持・Atomic等のチャージ技即時解放・本MOD側アニメパケット抑制を制御できます。 |
+| **ダッシュ** | `triggerDash(serverPlayer[, broadcastModAnim])` | 統一3回チャージ制シャドウダッシュをサーバー側から発動します（`ANIM_DASH_SURGE` 抑制指定可）。 |
+| **ガード／ジャストガード** | `setBlocking(serverPlayer, blocking)`, `startBlockingForTicks(serverPlayer, durationTicks, openJustGuardWindow)`, `openJustGuardWindow(serverPlayer, windowTicks[, respectParryCooldown])`, `isBlocking(player)`, `isInJustGuardWindow(player)` | クライアントのキー入力パケットに上書きされない独立した外部ガード状態（最大 `200t`、ジャストガード窓最大 `20t`、死亡・ログアウト時自動解除）を制御します。 |
 
 ---
 

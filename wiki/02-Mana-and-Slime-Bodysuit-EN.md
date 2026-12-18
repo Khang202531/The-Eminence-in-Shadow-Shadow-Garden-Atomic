@@ -13,51 +13,51 @@ Faithfully modeling the canon lore of *The Eminence in Shadow*—where ordinary 
 $$\text{Actual MP Cost} = \frac{\text{Base Skill MP Cost}}{\max(0.05,\ \text{Mana Conductivity } C)}$$
 
 - **3-Tier Armor Conductivity & Shield Absorption Caps**:
-  - **Character Attire (`character_attire_*`)**: **`+10.0%`** per piece (**`50%`** full 4-piece set, `+50 Max MP`/pc, `+0.5 MP/s`/pc, **`15%`** Mana Shield cap).
-  - **Tier-1 Operative Suit (`member_slime_suit_*`)**: **`+18.75%`** per piece (**`85%`** full 4-piece set, `+125 Max MP`/pc, `+1.5 MP/s`/pc, **`30%`** Mana Shield cap).
-  - **Tier-2 Slime Bodysuit (`slime_suit_*`)**: **`+22.25%`** per piece (**`99%`** full 4-piece set, `+250 Max MP`/pc, `+3.0 MP/s`/pc, default **`55%`** Mana Shield cap, configurable `0.0–1.0` via `slimeSuitMaxAbsorption`).
+  - **Character Attire (`character_attire_*`)**: **`+10.0%`** per piece (**`50%`** full 4-piece set, `+40 Max MP`/pc, `+0.30 MP/s`/pc, **`15%`** Mana Shield cap).
+  - **Tier-1 Operative Suit (`member_slime_suit_*`)**: **`+18.75%`** per piece (**`85%`** full 4-piece set, `+80 Max MP`/pc, `+0.65 MP/s`/pc, **`30%`** Mana Shield cap).
+  - **Tier-2 Slime Bodysuit (`slime_suit_*`)**: **`+22.25%`** per piece (**`99%`** full 4-piece set, `+150 Max MP`/pc, `+1.25 MP/s`/pc, default **`55%`** Mana Shield cap, configurable `0.0–1.0` via `slimeSuitMaxAbsorption`).
 - **Effective Conductivity $C_{\text{eff}}$ when Holding the *Mithril Sword***:
   $$C_{\text{eff}} = \max(C_{\text{armor}},\ 0.50)$$
 
-| Armor Tier / Pieces Equipped | Mana Conductivity $C$ | Cost Multiplier | Actual Cost of *"I am Atomic."* (Base 500 MP) | Actual Cost of Light Skills (Base 0.99 MP) |
+| Armor Tier / Pieces Equipped | Mana Conductivity $C$ | Cost Multiplier | Actual Cost of *"I am Atomic."* (Base 500 MP) | Actual Cost of Light Skills (Base 9.9 MP) |
 | :---: | :---: | :---: | :---: | :---: |
-| **0 Pieces (Unarmored / Normal Armor)** | **10%** (`0.1000`) | 10.00× (90% loss) | `5,000 MP` | `10 MP` |
-| **1 Tier-2 Slime Suit Piece** | **32%** (`0.3225`) | ~3.10× | `1,550 MP` | `3 MP` |
-| **0–1 Pieces + Mithril Sword / 4 Character Attire** | **50%** (`0.5000`) | 2.00× | `1,000 MP` | `2 MP` |
-| **2 Tier-2 Slime Suit Pieces** | **55%** (`0.5450`) | ~1.83× | `917 MP` | `2 MP` |
-| **3 Tier-2 Slime Suit Pieces** | **77%** (`0.7675`) | ~1.30× | `651 MP` | `1 MP` |
-| **4 Tier-1 Pieces (Member Suit)** | **85%** (`0.8500`) | ~1.18× | `588 MP` | `1 MP` |
-| **4 Tier-2 Pieces (Full Slime Bodysuit)** | **99%** (`0.9900`) | **1.01× (Only 1% loss)** | **`505 MP`** | **`1 MP`** |
+| **0 Pieces (Unarmored / Normal Armor)** | **10%** (`0.1000`) | 10.00× (90% loss) | `5,000 MP` | `99 MP` |
+| **1 Tier-2 Slime Suit Piece** | **32%** (`0.3225`) | ~3.10× | `1,550 MP` | `31 MP` |
+| **0–1 Pieces + Mithril Sword / 4 Character Attire** | **50%** (`0.5000`) | 2.00× | `1,000 MP` | `20 MP` |
+| **2 Tier-2 Slime Suit Pieces** | **55%** (`0.5450`) | ~1.83× | `917 MP` | `18 MP` |
+| **3 Tier-2 Slime Suit Pieces** | **77%** (`0.7675`) | ~1.30× | `651 MP` | `13 MP` |
+| **4 Tier-1 Pieces (Member Suit)** | **85%** (`0.8500`) | ~1.18× | `588 MP` | `12 MP` |
+| **4 Tier-2 Pieces (Full Slime Bodysuit)** | **99%** (`0.9900`) | **1.01× (Only 1% loss)** | **`505 MP`** | **`10 MP`** |
 
 ---
 
 ## 2. Dynamic Max MP & Mana Regeneration Scaling
 
-Your Maximum MP and natural regeneration rate (`MP/s`) scale dynamically in real time based on: **① Base Stats (`1,000 MP` / `10.0 MP/s`)**, **② Equipped Slime Bodysuit / Attire Pieces**, **③ Held Weapon Resonance**, **④ Shadow Garden Ranking ($\text{Rank} \in [0, 8]$)**, and **⑤ Active Character Origin Bonus**. Equipment resonance and your current MP fill percentage (`%`) persist cleanly across hotbar swaps, dimension transitions, and respawn.
+Your Maximum MP and natural regeneration rate (`MP/s`) scale dynamically in real time based on: **① Base Stats (`1,000 MP` / `5.0 MP/s`)**, **② Equipped Slime Bodysuit / Attire Pieces**, **③ Held Weapon Resonance**, **④ Shadow Garden Ranking ($\text{Rank} \in [0, 8]$)**, and **⑤ Active Character Origin Bonus**, scaled globally by `maxManaMultiplier` (default `1.0`). Equipment resonance and your current MP fill percentage (`%`) persist cleanly across hotbar swaps, dimension transitions, and respawn.
 
-$$\text{Max MP} = 1,000 + \text{ArmorBonus} + \text{WeaponBonus} + 100 \times \text{Rank} + \text{OriginBonus}$$
+$$\text{Max MP} = (1,000 + \text{ArmorBonus} + \text{WeaponBonus} + 50 \times \text{Rank} + \text{OriginBonus}) \times \text{maxManaMultiplier}$$
 
-$$\text{Base Regen (MP/s)} = 10.0 + \text{ArmorRegen} + \text{WeaponRegen} + 2.0 \times \text{Rank} + \text{OriginRegen}$$
+$$\text{Base Regen (MP/s)} = 5.0 + \text{ArmorRegen} + \text{WeaponRegen} + 0.6 \times \text{Rank} + \text{OriginRegen}$$
 
 ### Weapon Resonance Bonuses ($\text{WeaponBonus}$ / $\text{WeaponRegen}$)
 - **Holding *Jet-Black Sword* (`atomic_sword`) in Main Hand or Offhand**:
-  - Max MP **`+1,000`** / Base Regeneration **`+10.0 MP/s`**
+  - Max MP **`+400`** / Base Regeneration **`+3.5 MP/s`**
 - **Holding *Jet-Black Slime Orb* (`black_slime_orb`) without *Jet-Black Sword***:
-  - Max MP **`+750`** / Base Regeneration **`+8.0 MP/s`**
+  - Max MP **`+300`** / Base Regeneration **`+2.5 MP/s`**
 - **Holding Slime/Shadow-Garden Weapons (Seven Shadows weapons, *Archetype Shadow Blade*, Numbers Slime Blade, etc.)**:
-  - Max MP **`+500`** / Base Regeneration **`+5.0 MP/s`** *(Non-slime early weapons such as Plain Sword and Yukime's Fan are excluded)*
+  - Max MP **`+200`** / Base Regeneration **`+1.8 MP/s`** *(Non-slime early weapons such as Plain Sword and Yukime's Fan are excluded)*
 
-### Conductivity Regeneration Amplification (Up to `+50%`)
-Higher Slime Bodysuit conductivity accelerates internal mana circulation, multiplying your base regeneration rate by up to **1.50× (+50%)**:
+### Conductivity Regeneration Amplification (Up to `+25%`)
+Higher Slime Bodysuit conductivity accelerates internal mana circulation, multiplying your base regeneration rate by up to **1.25× (+25%)**:
 
-$$\text{Effective Regen (MP/s)} = \text{Base Regen} \times \left(1.0 + 0.50 \times \frac{C - 0.10}{0.99 - 0.10}\right)$$
+$$\text{Effective Regen (MP/s)} = \text{Base Regen} \times \left(1.0 + 0.25 \times \frac{C - 0.10}{0.99 - 0.10}\right)$$
 
 ### State & Buff Regeneration Multipliers
 
 | State / Buff / Debuff | Regen Multiplier | Trigger Condition |
 | :--- | :---: | :--- |
-| **Full Slime Bodysuit Equipped (Passive)** | **$\times 1.50$** | Permanent resonance bonus at 99% Mana Conductivity |
-| **Meditation (Staged) / Sleeping** | **$\times 1.50 \rightarrow 2.00 \rightarrow 2.75$** | Stationary sneaking while out of hit-stun and not actively charging Atomic (`×1.50` immediately → `×2.00` after 1s → `×2.75` Deep Meditation after 3s + `+8%/s` compression up to `50%`); sleeping uses `×2.00–2.75` immediately (`×1.20` extra for Shadow Origin) |
+| **In-Combat Tag (`combatManaRegenMultiplier`)** | **$\times 0.40$ (-60%)** | Active for **`120 ticks (6.0s)`** after taking combat damage or spending combat MP (`0.10× – 1.00×` configurable) |
+| **Meditation (Staged) / Sleeping** | **$\times 1.50 \rightarrow 2.00 \rightarrow 2.75$** | Stationary sneaking while out of hit-stun and not actively charging Atomic (`×1.50` immediately → `×2.00` after 1s → `×2.75` Deep Meditation after 3s + `+8%/s` compression up to `50%`); sleeping uses `×2.00–2.75` immediately (`×1.15` extra for Shadow Origin) |
 | **Mana Compression (Tier 1 / Tier 2)** | **$\times 1.15$ / $\times 1.30$** | Active while Mana Compression is `40%+` (Tier 1) or `80%+` (Tier 2 Overdrive) |
 | **Chrono Burst** | **$\times 1.50$** | Active for 15 seconds (`300 ticks`) after casting *I am Archetype Atomic.* with the *Archetype Shadow Blade* |
 | **Steel Thread Mana Suppression** | **$\times 0.15$ (-85%)** | Inflicted for 6 seconds (`120 ticks`) by boss John Smith's Mana Disruption Wave |
@@ -66,13 +66,13 @@ $$\text{Effective Regen (MP/s)} = \text{Base Regen} \times \left(1.0 + 0.50 \tim
 
 ### Quick Reference: MP Stats by Loadout & Rank (Base without Origin Bonus)
 
-| Player Loadout & Rank | Conductivity | Max MP | Active Natural Regen | Stationary Sneak Meditation Regen |
-| :--- | :---: | :---: | :---: | :---: |
-| Base State (No Suit, Unarmed, Rank 0) | `10%` | `1,000 MP` | `10.0 MP/s` | `20.0 MP/s` |
-| Full Slime Bodysuit Only (Unarmed, Rank 0) | `99%` | `2,000 MP` | `33.0 MP/s` | `66.0 MP/s` |
-| Full Suit + Seven Shadows Weapon (Rank 0) | `99%` | `2,500 MP` | `40.5 MP/s` | `81.0 MP/s` |
-| Full Suit + Jet-Black Sword (Rank 0) | `99%` | `3,000 MP` | `48.0 MP/s` | `96.0 MP/s` |
-| **Full Suit + Jet-Black Sword (Rank 8 Master)** | **`99%`** | **`3,800 MP`** | **`72.0 MP/s`** | **`144.0 MP/s`** |
+| Player Loadout & Rank | Conductivity | Max MP | Out-of-Combat Regen | In-Combat Regen (`0.40×`) | Sneak Meditation (`×2.0`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Base State (No Suit, Unarmed, Rank 0) | `10%` | `1,000 MP` | `5.0 MP/s` | `2.0 MP/s` | `10.0 MP/s` |
+| Full Slime Bodysuit Only (Unarmed, Rank 0) | `99%` | `1,600 MP` | `12.5 MP/s` | `5.0 MP/s` | `25.0 MP/s` |
+| Full Suit + Seven Shadows Weapon (Rank 0) | `99%` | `1,800 MP` | `14.8 MP/s` | `5.9 MP/s` | `29.5 MP/s` |
+| Full Suit + Jet-Black Sword (Rank 0) | `99%` | `2,000 MP` | `16.9 MP/s` | `6.8 MP/s` | `33.8 MP/s` |
+| **Full Suit + Jet-Black Sword (Rank 8 Master)** | **`99%`** | **`2,400 MP`** | **`22.9 MP/s`** | **`9.2 MP/s`** | **`45.8 MP/s`** |
 
 *(Plus `+50` to `+150` Max MP and `+1.0` to `+3.0 MP/s` base regen depending on your active Character Origin.)*
 
@@ -87,9 +87,9 @@ Casting skills (`+6%–18%`), landing charged melee hits (`+8%` / crit `+14%`), 
 
 | Compression Tier | Density Range | Skill Damage | Melee Damage | Skill MP Cost | Regen Multiplier | Shield Cost |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Tier 0 (Normal)** | `0% – 39%` | `1.00×` | `1.00×` | `1.00×` | `1.00×` | `15.0 MP / DMG` |
-| **Tier 1 (Compression I)** | `40% – 79%` | **`1.10×` (+10%)** | **`1.05×` (+5%)** | **`0.90×` (-10%)** | **`1.15×` (+15%)** | `15.0 MP / DMG` |
-| **Tier 2 (Overdrive II)** | `80% – 100%` | **`1.22×` (+22%)** | **`1.10×` (+10%)** | **`0.80×` (-20%)** | **`1.30×` (+30%)** | **`12.0 MP / DMG` (-20%)** |
+| **Tier 0 (Normal)** | `0% – 39%` | `1.00×` | `1.00×` | `1.00×` | `1.00×` | `20.0 MP / DMG` |
+| **Tier 1 (Compression I)** | `40% – 79%` | **`1.10×` (+10%)** | **`1.05×` (+5%)** | **`0.90×` (-10%)** | **`1.15×` (+15%)** | `20.0 MP / DMG` |
+| **Tier 2 (Overdrive II)** | `80% – 100%` | **`1.22×` (+22%)** | **`1.10×` (+10%)** | **`0.80×` (-20%)** | **`1.30×` (+30%)** | **`16.0 MP / DMG` (-20%)** |
 
 ### Charged Melee Mana Siphon & Slimeball Infusion Cost
 - **Charged Melee Siphon**: Landing a melee strike (`>= 85%` attack charge, `10-tick` cooldown) while holding a mod weapon restores **`4.0 + 6.0 × C` MP** (`4.6 MP` at 10% → `9.94 MP` at 99% Slime Suit, **`1.35×` = up to `13.4 MP`** on critical strikes) and builds compression.
@@ -124,8 +124,8 @@ Every piece of the Slime Bodysuit is **fireproof (cannot burn in lava or fire)**
 
 ### 3.2 The 5 Special Mechanics of the Slime Bodysuit
 
-1. **Post-Armor Mana Conversion Shield (`1.0 Damage = 15.0 MP`)**:
-   - When you take damage, vanilla armor, enchantments, **Origin defensive traits, Shadow Garden Rank mitigation (up to 12%), Slime Barrier (50%), and Slime Guard (up to 60%)** are applied first; the suit then absorbs up to its cap out of that final post-armor damage at **`1.0 Damage = 15.0 MP`** (guaranteeing lower absorption caps never spend more MP than 100%; total combined offensive multipliers are capped at **`1.65×`**).
+1. **Post-Armor Mana Conversion Shield (`1.0 Damage = 20.0 MP`)**:
+   - When you take damage, vanilla armor, enchantments, **Origin defensive traits, Shadow Garden Rank mitigation (up to 12%), Slime Barrier (50%), and Slime Guard (up to 60%)** are applied first; the suit then absorbs up to its cap out of that final post-armor damage at **`1.0 Damage = 20.0 MP`** (guaranteeing lower absorption caps never spend more MP than 100%; total combined offensive multipliers are capped at **`1.65×`**).
    - **Default Caps (`slimeSuitMaxAbsorption = 0.55`)**: Full **Character Attire** absorbs up to **`15%`**, full **Operative Slime Suit** absorbs up to **`30%`**, and full **Tier-2 Slime Bodysuit** absorbs up to **`55%`**, with the remainder cleanly reaching HP. *(Passive/environmental hazards—fire, cactus, magma, drowning, starvation, freezing, cramping, wither, thorns, `combat_mark`, or indirect magic DoT—do not drain Shield MP.)*
 2. **Slime Gel Fall Cushioning**:
    - Wearing at least 1 piece cushions up to `min(75%, 25% + cap)` of fall damage at **`8.0 MP` per point of damage** (or 100% of fall damage for `max(10 MP, damage × 8 MP)` when `slimeSuitMaxAbsorption = 1.0`).

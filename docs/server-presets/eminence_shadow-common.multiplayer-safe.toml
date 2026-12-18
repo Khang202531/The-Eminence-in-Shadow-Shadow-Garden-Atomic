@@ -61,3 +61,14 @@ maxShadowStoredNpcs = 8
 maxSimultaneousSummonedNpcs = 3
 shadowSummonReviveCooldownTicks = 2400
 sparringDefaultNonLethal = true
+
+# v1.1.6 PvP Balance, Mana Economy, Combat Timing & Origin Controls
+maxManaMultiplier = 0.85
+combatManaRegenMultiplier = 0.35
+pvpMultiHitDecayEnabled = true
+pvpArmorPierceScale = 0.30
+pvpDebuffDurationMultiplier = 0.45
+universalShadowDash = true
+combatTimingPreset = "TACTICAL"
+combatRecoveryScale = 1.0
+originGrimoireAlwaysGrantsStarterKit = false

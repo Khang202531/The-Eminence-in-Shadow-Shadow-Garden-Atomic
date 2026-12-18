@@ -1,4 +1,4 @@
-### 🌑 Shadow Garden Wiki (`v1.1.5`)
+### 🌑 Shadow Garden Wiki (`v1.1.6`)
 
 * 🇺🇸 **[English Wiki Home](Home.md)**
 * 🇯🇵 **[日本語 Wiki ホーム](Home-JA.md)**

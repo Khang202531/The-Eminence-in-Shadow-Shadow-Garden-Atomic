@@ -75,7 +75,7 @@ Stored under `data/eminence_shadow/advancements/recipes/`, automatically unlocki
 | `/mana max <amount>` | Level `2` (OP) | Sets the executing player's base Max MP (`>= 10.0`, before Slime Suit, weapon resonance, and Rank bonuses). |
 | `/mana regen <rate>` | Level `2` (OP) | Sets the executing player's base natural MP regeneration rate (`MP/s`, `>= 0.0`). |
 | `/mana compression <percent>` | Level `2` (OP) | Sets the executing player's Mana Compression density (`0.0 – 100.0%`). |
-| `/mana origin reset` / `/mana origin set <origin>` | Level `2` (OP) | Resets claimed Character Origin (granting a new Origin Grimoire) or switches active Origin & attire. |
+| `/mana origin reset [<targets>]` / `set <origin> [<targets>]` / `grant_weapons [<targets>]` | Level `2` (OP) | Resets claimed Character Origin, switches active Origin & attire, or explicitly grants Origin starter weapons (`originStarterWeaponsClaimed`). |
 | `/shadowbuild list` | Level `0` (All Players) | Lists all 12 built-in architectural structures (Alexandria, Mitsugoshi Flagship, Midgar Academy, Colosseum, Crimson/White/Black Towers, Sanctuary Cathedral, Oriana Palace, Diabolos Underground, Canal Townhouse, Baron Kagenou Manor). |
 | `/shadowbuild info <building>` | Level `0` (All Players) | Displays dimensions, recommended placement, and feature summary for the specified structure. |
 | `/shadowbuild <building> [<pos> [<rot> [<anchor>]]]` | Level `2` (OP) | Places a structure (defaults to current facing & position when optional args omitted; `rot`: `auto/none/cw_90/180/ccw_90`, `anchor`: `front/center/corner`). |
@@ -83,21 +83,22 @@ Stored under `data/eminence_shadow/advancements/recipes/`, automatically unlocki
 
 ---
 
-## 3. Configuration Files (`50` Common Options + `3` Client Options)
+## 3. Configuration Files (`59` Common Options + `6` Client Options)
 
-All **50 common options** in `config/eminence_shadow-common.toml` and **3 client options** in `config/eminence_shadow-client.toml` can be customized freely. If you are building a modpack or integrating KubeJS / FTB Quests / datapacks, check the **[Master Specification (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** *(Single-file full data lookup reference — Ctrl+F & AI-ready)*.
-In multiplayer, **`SyncServerRulesPayload` automatically syncs 7 client-facing rules (`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`)** on login and config reload.
+All **59 common options** in `config/eminence_shadow-common.toml` and **6 client options** in `config/eminence_shadow-client.toml` can be customized freely. If you are building a modpack or integrating KubeJS / FTB Quests / datapacks, check the **[Master Specification (`WIKI_SPECIFICATION.md`)](../WIKI_SPECIFICATION.md)** *(Single-file full data lookup reference — Ctrl+F & AI-ready)*.
+In multiplayer, **`SyncServerRulesPayload` automatically syncs 11 client-facing rules (`simpleWeaponSkillsOnly`, `disabledSkills`, `originGrantsStarterWeapons`, `originGrantsStarterAttire`, `enableShadowDash`, `skillManaCostMultiplier`, `enableManaCompression`, `maxManaMultiplier`, `universalShadowDash`, `combatTimingPreset`, `combatRecoveryScale`)** on login and config reload.
 
 ### 3.0 Bundled Server Presets Comparison & Anti-Grief Essentials
 
-Four ready-to-use server presets are bundled under [`docs/server-presets/`](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/tree/main/docs/server-presets)—copy your preferred `.toml` directly to `<server>/config/eminence_shadow-common.toml` (see [SERVER_TESTING_GUIDE.md](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/blob/main/docs/SERVER_TESTING_GUIDE.md) for a multiplayer checklist).
+Five ready-to-use server presets are bundled under [`docs/server-presets/`](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/tree/main/docs/server-presets)—copy your preferred `.toml` directly to `<server>/config/eminence_shadow-common.toml` (see [SERVER_TESTING_GUIDE.md](https://github.com/Khang202531/The-Eminence-in-Shadow-Shadow-Garden-Atomic/blob/main/docs/SERVER_TESTING_GUIDE.md) for a multiplayer checklist).
 
 | Preset (`docs/server-presets/`) | Best Suited For | Atomic Power / Radius | Block Destruction / Spawn Guard | Suit Cap / Starter Weapons | Skill & PvP Policy | Boss / Companion / Shadow Caps |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **`default`** | Singleplayer & vanilla-paced small co-op | `200.0` / `48m` | `true` / Spawn guard `0m` | `55%` / Weapons `false` | All skills / Atomic PvP `true` (`0.5×`) | Unlimited bosses / `3` allies / `12` stored, `5` active |
-| **`multiplayer-safe`** | **Public SMP & build-safe servers** (anti-grief) | `200.0` / `48m` | **`false`** / Atomic `256m`, Boss `128m` | `55%` / Weapons `false` | All skills / **Atomic PvP `false`** (`0.35×`) | `2` active bosses / `2` allies / `8` stored, `3` active |
+| **`default`** | Singleplayer & vanilla-paced small co-op | `200.0` / `48m` | `true` / Spawn guard `0m` | `55%` / Weapons `false` | All skills / Atomic PvP `true` (`0.5×`, `TACTICAL`, decay `true`) | Unlimited bosses / `3` allies / `12` stored, `5` active |
+| **`multiplayer-safe`** | **Public SMP & build-safe servers** (anti-grief) | `200.0` / `48m` | **`false`** / Atomic `256m`, Boss `128m` | `55%` / Weapons `false` | All skills / **Atomic PvP `false`** (`0.35×`, `TACTICAL`) | `2` active bosses / `2` allies / `8` stored, `3` active |
 | **`multiplayer-simple`** | **Mixed-skill co-op & beginner servers** | `200.0` / `40m` | **`false`** / Atomic `192m`, Boss `96m` | `55%` / Weapons `false` | **3+1 Simple (`true`) & All-Range disabled** / Atomic PvP `false` | Boss `0.85×` / `2` bosses / `2` allies / `12` stored, `5` active |
 | **`lore-overpowered`** | **Private anime-power fantasy** (classic `v1.1.0` scale) | **`1000.0` / `96m`** | `true` / Spawn guard `0m` | **`100%`** / **Weapons `true`** | All skills & free Orb Atomic / Atomic PvP `true` | Boss `2.5×` HP & `2.0×` ATK / Unlimited allies / `20` stored, `8` active |
+| **`pvp-competitive`** | **Competitive PvP & dueling arenas** (`v1.1.6`) | `150.0` / `40m` | **`false`** / Atomic `256m`, Boss `128m` | `50%` / Weapons `true` *(1st claim)* | `0.45×` PvP / `0.75×` Max MP / `0.30×` Combat Regen / `1.25×` Skill Cost / `0.30×` Pierce | `2` active bosses / `2` allies / `8` stored, `3` active |
 
 > [!IMPORTANT]
 > **5 Essential Anti-Grief & World-Safety Controls**:
@@ -109,7 +110,7 @@ Four ready-to-use server presets are bundled under [`docs/server-presets/`](http
 
 ### 3.1 Core, Atomic, World & Boss Behavior (22 Options)
 
-| Config Key | Type | Default (`v1.1.5`) | Valid Range | Detailed Description |
+| Config Key | Type | Default (`v1.1.6`) | Valid Range | Detailed Description |
 | :--- | :---: | :---: | :---: | :--- |
 | `blastRadius` | Int | **`48`** | `8 – 100` | Explosion and crater radius (in blocks) of standard `I am Atomic.`. *All-Range Atomic* scales to 125% (default `60`, up to `125`, hard cap `127`). |
 | `expandSpeed` | Double | `1.0` | `0.1 – 4.0` | Blocks the `I am Atomic.` singularity dome expands per tick (`1.0` = 1 radial shell per tick). |
@@ -163,7 +164,7 @@ Four ready-to-use server presets are bundled under [`docs/server-presets/`](http
 | `allowPossessedChurchSpawns` | Boolean | `true` | `true / false` | Whether Demon Possessed can spawn inside vanilla village churches. |
 | `bossSummonSpawnProtectionRadius` | Int | `0` | `0 – 10000` | Horizontal radius in blocks around Overworld world spawn where hostile bosses cannot be summoned via resonators (`0` = disabled). |
 
-### 3.3 Shadow Storage & Sparring Limits (`v1.1.2`, 4 Common Options -> 50 Total)
+### 3.3 Shadow Storage & Sparring Limits (`v1.1.2`, 4 Common Options)
 
 | Config Key | Type | Default | Valid Range | Detailed Description |
 | :--- | :---: | :---: | :---: | :--- |
@@ -172,13 +173,30 @@ Four ready-to-use server presets are bundled under [`docs/server-presets/`](http
 | `shadowSummonReviveCooldownTicks` | Int | `2400` | `0 – 24000` | Recovery cooldown in ticks before a fallen shadow-stored operative can be redeployed (`2400 ticks = 2 min`). |
 | `sparringDefaultNonLethal` | Boolean | `true` | `true / false` | Default state for the Sparring Setup GUI's non-lethal safety protection toggle. |
 
-### 3.4 Client UI & Controls Config (`eminence_shadow-client.toml`)
+### 3.4 PvP Balance, Mana Economy, Dash & Origin Controls (`v1.1.6`, +9 Common Options -> 59 Total)
+
+| Config Key | Type | Default | Valid Range | Detailed Description |
+| :--- | :---: | :---: | :---: | :--- |
+| `maxManaMultiplier` | Double | `1.0` | `0.25 – 3.0` | Global multiplier scaling player Max MP pools across builds (`SyncServerRulesPayload` synced). |
+| `combatManaRegenMultiplier` | Double | **`0.40`** | `0.10 – 1.00` | Natural MP regeneration multiplier applied for `120 ticks (6.0s)` while in active combat. |
+| `pvpMultiHitDecayEnabled` | Boolean | `true` | `true / false` | Scales down damage & Slime Shield drain across rapid multi-hits in PvP (`1.00 → 0.65 → 0.45 → 0.30` within `15t`). |
+| `pvpArmorPierceScale` | Double | `0.35` | `0.00 – 1.00` | Scaling factor applied to armor-piercing skill follow-up floors against other players. |
+| `pvpDebuffDurationMultiplier` | Double | `0.50` | `0.10 – 1.00` | Duration multiplier for general harmful Potion effects inflicted in PvP (Darkness/Slowness also enforce immunity windows). |
+| `universalShadowDash` | Boolean | `true` | `true / false` | Legacy rule synced to clients; all players now share the unified 3-charge dash (`enableShadowDash` toggles dashes globally). |
+| `combatTimingPreset` | Enum | `TACTICAL` | `TACTICAL`, `CLASSIC` | `TACTICAL` grants short dash i-frames (`5t`) and soft recovery windows; `CLASSIC` preserves legacy timing (synced to clients). |
+| `combatRecoveryScale` | Double | `1.0` | `0.00 – 2.00` | Multiplier scaling tactical skill/dash recovery windows (synced to clients). |
+| `originGrimoireAlwaysGrantsStarterKit` | Boolean | `false` | `true / false` | If `false` (default), Origin starter weapons grant only once per player (`originStarterWeaponsClaimed`) rather than on every Origin switch. |
+
+### 3.5 Client UI, Controls & Animation Config (`eminence_shadow-client.toml`, 6 Options)
 
 | Config Key | Type | Default | Valid Values | Detailed Description |
 | :--- | :---: | :---: | :--- | :--- |
 | `controlMode` | Enum | `CLASSIC` | `CLASSIC`, `COMBAT_HOTBAR` | `CLASSIC` uses `Z` + Right-Click; `COMBAT_HOTBAR` lets the `R` key toggle directly into hotbar `1–9` skill casting. |
 | `hudPlacement` | Enum | `BOTTOM_LEFT` | `BOTTOM_LEFT`, `TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_RIGHT`, `HOTBAR_ABOVE` | Screen anchor corner/position for the Mana HUD overlay (also configurable live in Chronicle `06 Settings`). |
 | `guardUseShiftFallback` | Boolean | `false` | `true / false` | When `true`, sneaking (`Shift`) also triggers Slime Guard / Just-Guard Parry alongside the dedicated Guard key (`X` by default). |
+| `enableCustomWeaponAnimations` | Boolean | `true` | `true / false` | Enables wrist-pivoted 1st-person and full-body 3rd-person anime combat choreography (14 weapon-class combos, guard stance, dash surge, Atomic stances, posture stagger). |
+| `enableCombatVfxTrails` | Boolean | `true` | `true / false` | Enables zero-allocation 3D combat VFX trails (crescent slash ribbons, golden parry starbursts, shock rings, steel-thread lattices, dash streaks, and active blade gleam via `CombatVfxRenderer`). |
+| `enableCombatCameraTilt` | Boolean | **`false`** | `true / false` | Adds subtle dynamic camera tilt during heavy weapon swings (strictly never during dashes; disabled by default). |
 
 ---
 
@@ -194,8 +212,22 @@ Four ready-to-use server presets are bundled under [`docs/server-presets/`](http
    - Batches geometric particle rings, shockwaves, and laser lines into compact S2C payloads expanded on the client, and packs all 7 Combat Marks into a single `int` bitmask synchronized only on state change.
 4. **Procedural Audio Synthesis & Copyright-Clean Engineering**:
    - Contains zero ripped audio assets—all sound effects are procedurally synthesized in real time by layering pitch- and phase-controlled vanilla sound events.
-5. **Responsive `EminenceUiTheme` UI/HUD, Shader Compatibility & Modular Helpers (`v1.1.5`)**:
-   - Clamps all 5 screens and both HUDs down to narrow GUI Scale 4 viewports without overlap, routes `AtomicRenderTypes.GLOW` cleanly for Iris/Oculus shaders, shares `resonator_core.obj` via `mtl_override`, and isolates client classes completely away from armor items.
+5. **Responsive `EminenceUiTheme` UI/HUD, Per-Skill Cooldowns & Anime Combat/VFX Engine (`v1.1.6`)**:
+   - Clamps all 5 screens and both HUDs down to narrow GUI Scale 4 viewports without overlap, routes `AtomicRenderTypes.GLOW` cleanly for Iris/Oculus shaders, and tracks per-skill cooldowns in a zero-allocation `Long2IntOpenHashMap` (`SkillCooldownTracker`) synced via `SyncSkillCooldownsPayload`.
+   - **Combat Choreography & Spatial VFX**: Driven by pure zero-allocation curves and 14 weapon styles in `CombatAnimMath`, unified 3rd-person player/NPC posing via `AnimatedCombatPlayerModel` (supporting both morphed and unmorphed player skins and 26+ NPCs), and fixed ring buffers (`48/24/24`) in `CombatVfxRenderer` for crescent slash ribbons, shock rings, and speed streaks without per-frame heap allocation.
+
+---
+
+## 5. Modpack & Addon Integration API (`EminenceShadowApi`, `v1.1.6`)
+
+External addons, compatibility bridges (e.g., Epic Fight animation events), or KubeJS server scripts can invoke skills, Shadow Dash, and Slime Guard cleanly via `com.khang.eminenceshadow.api.EminenceShadowApi` (identical package/signatures across Forge `1.20.1` and NeoForge `1.21.1`, zero extra mod dependencies):
+
+| Category | Public Methods | Behavior |
+| :--- | :--- | :--- |
+| **Skill Query** | `getWeaponSkills(stack, player)`, `getActiveSkillIds(stack, player)`, `getSelectedSkillId(stack, player)`, `selectSkill(serverPlayer, hand, skillId)` | Reads full skill metadata, loadout-filtered skill IDs, or selects a skill on an `ISkillWeapon`. |
+| **Skill Cast** | `canCastSkill(serverPlayer, hand, skillId[, instantReleaseCharge])`, `castSkill(serverPlayer, hand, skillId[, options])`, `castSelectedSkill(serverPlayer, hand[, options])` | Non-mutating preflight + server-validated execution returning `CastResult` (`SUCCESS`, `CHARGE_STARTED`, `ON_COOLDOWN`, `NOT_ENOUGH_MANA`, `SKILL_LOCKED`, etc.). `CastOptions` supports `preserveSelection`, `instantReleaseCharge` (instant full-charge launch on Atomic / Beta Bow / Orb), and `broadcastModAnim` (`EXTERNAL_ANIM` / `EXTERNAL_ANIM_INSTANT` presets suppress this mod's built-in `SyncCombatAnimPayload`). |
+| **Dash** | `triggerDash(serverPlayer[, broadcastModAnim])` | Triggers the unified 3-charge Shadow Dash with optional suppression of `ANIM_DASH_SURGE`. |
+| **Blocking / Just Guard** | `setBlocking(serverPlayer, blocking)`, `startBlockingForTicks(serverPlayer, durationTicks, openJustGuardWindow)`, `openJustGuardWindow(serverPlayer, windowTicks[, respectParryCooldown])`, `isBlocking(player)`, `isInJustGuardWindow(player)` | Controls server-authoritative external Slime Guard state isolated from client Shift/Guard key packets (`MAX_EXTERNAL_GUARD_TICKS = 200`, `MAX_JUST_GUARD_WINDOW_TICKS = 20`), auto-cleared on death or logout. |
 
 ---
 

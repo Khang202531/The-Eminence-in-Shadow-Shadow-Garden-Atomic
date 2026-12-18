@@ -1,0 +1,72 @@
+# PvP-Competitive Server Preset (v1.1.6: Tight Mana Economy, Multi-Hit Decay, Tactical Timing & CC Caps)
+# Copy to: <server>/config/eminence_shadow-common.toml
+
+blastRadius = 40
+expandSpeed = 1.0
+blastDamage = 150.0
+destroyBlocks = false
+blocksPerTick = 20000
+cooldownTicks = 1800
+casterImmune = true
+crossModNonPlayerScale = 1.25
+bossPowerMultiplier = 1.0
+bossSingleHitDamageCapRatio = 0.2
+challengeModdedBosses = false
+clientAuraDensity = 0.8
+fastCraterMode = true
+maxConcurrentAtomics = 1
+simpleWeaponSkillsOnly = false
+possessedNaturalSpawn = true
+superSlimeBounceMultiplier = 2.2
+disabledSkills = []
+spawnBuildingNpcs = true
+starterOriginSelector = true
+starterGuideBook = true
+commonEnemiesNaturalSpawn = true
+
+# v1.1.1 Combat & PvP Controls
+playerSkillDamageMultiplier = 1.0
+pvpSkillDamageMultiplier = 0.45
+skillManaCostMultiplier = 1.25
+skillCooldownMultiplier = 1.15
+allowAtomicPvp = false
+atomicAllowedDimensions = []
+atomicSpawnProtectionRadius = 256
+
+# v1.1.1 Defense, Mana, Movement & Progression Controls
+slimeSuitMaxAbsorption = 0.50
+manaRegenMultiplier = 0.70
+enableShadowDash = true
+enableJustGuardParry = true
+enableShadowRankBonuses = true
+originGrantsStarterWeapons = true
+originGrantsStarterAttire = true
+requireShadowMasteryForOrbAtomic = true
+enableManaCompression = true
+
+# v1.1.1 Boss, Companion & World Limit Controls
+bossHealthMultiplier = 1.0
+bossPassiveRegenEnabled = true
+maxActiveBossesPerWorld = 2
+allowCompanionRecruitment = true
+maxCompanionsPerPlayer = 2
+companionDamageMultiplier = 0.65
+allowPossessedChurchSpawns = true
+bossSummonSpawnProtectionRadius = 128
+
+# v1.1.2 Shadow Storage & Sparring Controls
+maxShadowStoredNpcs = 8
+maxSimultaneousSummonedNpcs = 3
+shadowSummonReviveCooldownTicks = 2400
+sparringDefaultNonLethal = true
+
+# v1.1.6 PvP Balance, Mana Economy, Combat Timing & Origin Controls
+maxManaMultiplier = 0.75
+combatManaRegenMultiplier = 0.30
+pvpMultiHitDecayEnabled = true
+pvpArmorPierceScale = 0.30
+pvpDebuffDurationMultiplier = 0.45
+universalShadowDash = true
+combatTimingPreset = "TACTICAL"
+combatRecoveryScale = 1.0
+originGrimoireAlwaysGrantsStarterKit = false

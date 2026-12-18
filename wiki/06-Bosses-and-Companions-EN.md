@@ -9,11 +9,11 @@
 ## 1. Shared Boss Specifications & Immunities (`v1.0.6` Dedicated 3D Models & Glow Maps)
 
 All 26 bosses are summoned 6 blocks in front of the player by `Right-Clicking` their corresponding **Resonator** item (all 26 creative Spawn Eggs are also included).
-In addition to Lord Shadow, the Seven Shadows, and John Smith, **all 17 Kagemasu & Anime characters (including Aurora, the 36-part 9×4-joint Golden Nine-Tailed Kitsune Yukime, and 256×256 Ultra-HD Elisabeth & Olivier) feature dedicated 3D attire models (`AbstractAttireModel`) and full-bright emissive glow textures (`*_attire_glow.png`)**.
+In addition to Lord Shadow, the Seven Shadows, and John Smith, **all 17 Kagemasu & Anime characters (including Aurora, the 36-part 9×4-joint Golden Nine-Tailed Kitsune Yukime, and 256×256 Ultra-HD Elisabeth & Olivier) feature dedicated 3D attire models (`AbstractAttireModel`) and full-bright emissive glow textures (`*_attire_glow.png`)**. All 26+ NPCs, bosses, and companions also animate through `AnimatedCombatPlayerModel` with archetype-authentic ready stances, skill choreography, Posture Break staggers, and combat-reactive cloth and hair physics impulses (`ShadowCoatModel` / `AbstractAttireModel`).
 
 - **Complete Anti-Cheese Environmental Immunity**: Immune to suffocation, drowning, fall damage, fire, lava, freezing, cactus, sweet berry bushes, and fly-into-wall kinetic damage. If a player attempts to pillar-camp or trap them in water/cobwebs, bosses use **Shadow Step (tactical teleportation)** to blink behind the player.
 - **Combat Mark DoT Bypass (`eminence_shadow:combat_mark`)**: Uses a dedicated damage type so percentage-based `[Hellfire]` and stack-based `[Bleed]` DoTs deal consistent damage to all fire/magic-resistant bosses (non-lethal, leaving 1 HP for a direct finishing blow).
-- **Anti-One-Shot Single-Hit Damage Cap**: Non-*Atomic* single hits are capped at **`20%` of a boss's Max HP (`28%` during [Posture Break])** (configurable via `bossSingleHitDamageCapRatio` in `eminence_shadow-common.toml`; set to `0.0` to disable).
+- **Anti-One-Shot Single-Hit Damage Cap & Exhibit Bossbar Auto-Hide**: Non-*Atomic* single hits are capped at **`20%` of a boss's Max HP (`28%` during [Posture Break])** (`bossSingleHitDamageCapRatio`). Shadow and Seven Shadows bosses also automatically hide their Boss Bar when summoned with `NoAI:1b` for showcases/exhibits (configurable via `HideBossBar` / `ShowBossBarWhenNoAI` NBT).
 
 ---
 
@@ -55,7 +55,7 @@ In addition to Lord Shadow, the Seven Shadows, and John Smith, **all 17 Kagemasu
 
 ## 3. The Seven Shadows (All 7 Bosses) Stats & Strategy Guide
 
-Defeating each member of the Seven Shadows drops **their exclusive 3D weapon (`1×`)**, `1× Diamond (+)`, `2× Mana-Infused Slime`, `3× Amethyst Shard (+)`, and `1× Golden Apple` (bosses with `>= 250 Max HP` also drop `1× Netherite Scrap`), while advancing your **Shadow Garden Ranking (Rank: `+3%` Attack/Skill damage per rank [up to `+24%`], `+1.5%` Slime Mitigation per rank [up to `+12%`], `+100 Max MP` [up to `+800`] & `+2.0 MP/s` [up to `+16.0/s`] per rank)**.
+Defeating each member of the Seven Shadows drops **their exclusive 3D weapon (`1×`)**, `1× Diamond (+)`, `2× Mana-Infused Slime`, `3× Amethyst Shard (+)`, and `1× Golden Apple` (bosses with `>= 250 Max HP` also drop `1× Netherite Scrap`), while advancing your **Shadow Garden Ranking (Rank: `+3%` Attack/Skill damage per rank [up to `+24%`], `+1.5%` Slime Mitigation per rank [up to `+12%`], `+50 Max MP` [up to `+400`] & `+0.6 MP/s` [up to `+4.8/s`] per rank)**.
 
 | Seat & Name (ID) | Recommended Order | Max HP | Attack | Armor (Tough) | Move Speed | Arrow Deflect | Slime Mitigation | Awaken HP | Signature Mechanics, Tag Synergies & Weakness (Counter Strategy) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |

@@ -1,4 +1,47 @@
-# Changelog — v1.1.5, v1.1.2, v1.1.1, v1.1.0 & Previous Releases (Forge 1.20.1 / NeoForge 1.21.1)
+# Changelog — v1.1.6, v1.1.5, v1.1.2, v1.1.1, v1.1.0 & Previous Releases (Forge 1.20.1 / NeoForge 1.21.1)
+
+## [1.1.6] - PvP Balance Overhaul, Mana Economy (1–3 Min Pacing), Unified 3-Charge Dash, Per-Skill Cooldowns, Anime Combat Choreography / 3D VFX & Public API (Forge 1.20.1 / NeoForge 1.21.1)
+
+> Released as a unified shared specification across **Minecraft `1.20.1` (Forge `47.4.28`)** and **Minecraft `1.21.1` (NeoForge `21.1.252`)** (`1,157` synchronized EN/JA keys).
+
+### English
+- **PvP Balance & Competitive Preset (`pvp-competitive`)**:
+  - Added 15-tick multi-hit damage & Slime Shield drain decay (`1.00× → 0.65× → 0.45× → 0.30×`) via `PvpCombatRules`, PvP armor-pierce scaling (`pvpArmorPierceScale = 0.35`), strict CC diminishing returns & immunity windows (`PvpDebuffPolicy`: Darkness/Blindness `30t` cap + `160t` immunity, Slowness max Lv II `35t` + `120t` immunity, Zeta melee `60t` internal CD, `pvpDebuffDurationMultiplier = 0.50`, plus Zeta parry, Lambda, Beatrix & Delta debuffs), Bleed PvP scaling cap (`1.35×`), Magic Inhibition PvP heal floor (`0.55×`), and Aurora/Elisabeth homing barrage rebalancing (armor-respecting player projectiles, `6.0`/`6.5` base damage with `0.70×` PvP homing scale, `24%`/`26%` pierce, `48 MP` / `52t` CD on *Crimson Lance Assault*, and `0.28` PvP turn-rate cap).
+  - Added the 5th bundled server preset: [`docs/server-presets/eminence_shadow-common.pvp-competitive.toml`](docs/server-presets/eminence_shadow-common.pvp-competitive.toml).
+- **Mana Economy (1–3 Min PvP Pacing) & In-Combat Regen Scaling**:
+  - Rebalanced Base MP Regen (`5.0 MP/s`), Slime Suit / Attire regen (`+1.25 / +0.65 / +0.30` per piece), armor/weapon Max MP (`1,000` base + `+150/+80/+40` armor + `+400/+300/+200` weapon, max `2,400 MP` at Rank 8), Shadow Rank (`+50 MP` & `+0.6 MP/s`), conductivity amplification (`+25%` at 99%), Slime Shield (`20.0 MP/DMG`, `16.0` at Overdrive Tier 2), Slime Guard (`10.0 MP/hit`), and added `maxManaMultiplier` + 6-second (`120t`) **in-combat regen scaling (`combatManaRegenMultiplier = 0.40`)**.
+  - Eliminated 1 MP small-skill spam (`10 MP` floor) and rebalanced MP costs and cooldowns across Alpha, Beta, Gamma, Delta, Epsilon, Zeta, Eta, Jet-Black Sword, Black Slime Orb, and all Relic weapons.
+- **Per-Skill Individual Cooldowns, Unified 3-Charge Shadow Dash & Direct Cast Keybinds**:
+  - Replaced single-item cooldown lockouts with zero-allocation per-(weapon, skill) cooldowns (`SkillCooldownTracker`, shared `atomicGroupKey`, `8t` default GCD) synced to HUD overlays (`SyncSkillCooldownsPayload`).
+  - Abolished weapon/origin-exclusive dashes and infinite dashes in favor of a **Unified 3-Charge Shadow Dash** shared across ground and air (`3` charges, `60t / 3.0s` recharge/charge, `22/C` capped `36 MP`, `6t` debounce, `7t` air hover, `5t` `TACTICAL` i-frames, client-synced soft recovery scaled by `combatRecoveryScale` + brief skill lock, HUD `◆◆◆ (3/3)` diamond meter), plus **6 unbound direct-cast & dash keys** (`shadow_dash`, `cast_skill_1..4`, `cast_ultimate`).
+- **Anime Combat Choreography Overhaul, Zero-Alloc 3D Combat VFX & Camera-Tilt Fix**:
+  - Upgraded the full animation stack (`CombatAnimMath`, `ClientCombatAnimCache`, `FirstPersonCombatAnimator`, `ThirdPersonCombatPoseApplier`, `AnimatedCombatPlayerModel`) with wrist-pivoted 1st-person 4-beat swings (`Anticipation -> Snap -> Zanshin -> Return`), zero-latency client melee/dash prediction (4-tick echo dedup), smooth Slime Guard blend & recoil, **14 weapon-class melee combos** across all 27 weapons (including dedicated `BEAST_CLAW` knuckle/claw flurry for Delta, rapid 8t combos for Zeta/Delta, and `ANIM_IAI_FLASH` for Phantom Blade), per-skill signatures (including all Seven Shadows, John Smith threads, Jack cards, Crowbar tonfa, and all 13 `KagemasuRelicSwordItem` themes), canon Atomic Sphere/Directional/Zenith stances, `[POSTURE BROKEN!]` stagger animation (`<= 120t`), unmorphed player 3rd-person sync, and full choreography across all 26+ NPCs & bosses (with `enableCombatCameraTilt = false` default and zero camera tilt on dashes).
+  - Added zero-allocation in-world 3D combat VFX (`CombatVfxRenderer`: 48/24/24 ring buffers for progressive crescent slash ribbons with geometric circuits, thrust cones, thread lattices, golden parry starbursts, shock rings, dash speed streaks — toggled via `enableCombatVfxTrails = true`), additive active blade-edge gleam (`EminenceItemRenderer`, with automatic GUI/hotbar bypass when resource packs supply 2D `separate_transforms` or flat 2D item models), additive combat cloth/hair impulses (`ShadowCoatModel`, `AbstractAttireModel`), and upgraded all 10 projectile/summon entity renderers.
+  - Auto-hid bossbars for `NoAI:1b` exhibits (`ShowBossBarWhenNoAI` NBT override), fixed `ShadowCoatLayer` classic `4px` arms and Origin emissive Z-fighting, added one-time starter weapon claim tracking (`originStarterWeaponsClaimed` + `originGrimoireAlwaysGrantsStarterKit`), and expanded `/mana origin reset|set|grant_weapons [<targets>]`.
+- **Addon & Modpack Public Integration API (`com.khang.eminenceshadow.api.EminenceShadowApi`)**:
+  - Added dependency-free server-side integration API across both `1.20.1` and `1.21.1` for external animation/combat mods (e.g., Epic Fight) and KubeJS scripts: non-mutating `canCastSkill(...)` preflight, `castSkill(...)` / `castSelectedSkill(...)` with `CastOptions` (`preserveSelection`, `instantReleaseCharge`, `broadcastModAnim` suppression), `triggerDash(...)`, and isolated external Slime Guard / Just-Guard parry window controls (`setBlocking`, `startBlockingForTicks`, `openJustGuardWindow`, `isBlocking`, `isInJustGuardWindow`).
+- **9 New Common Configs, 6 Client Configs & 11 Synced Rules**:
+  - Expanded common config to **59 options** and client config to **6 options** (`enableCombatVfxTrails` added alongside `enableCustomWeaponAnimations` and `enableCombatCameraTilt`), syncing 11 rules cleanly on login and config reload via `SyncServerRulesPayload`.
+
+### 日本語
+- **PvPバランス再構築 ＆ 第5プリセット `pvp-competitive` 追加**:
+  - `PvpCombatRules` による `15 ticks` 以内の連続ヒット（HPダメージ＆シールド消耗）減衰（`1.00× → 0.65× → 0.45× → 0.30×`）、PvP貫通倍率（`pvpArmorPierceScale = 0.35`）、`PvpDebuffPolicy` によるCC逓減＆免疫（暗闇/盲目 `30t`＋`160t`免疫、鈍足Lv II上限 `35t`＋`120t`免疫、ゼータ近接 `60t`CT、`pvpDebuffDurationMultiplier = 0.50`、さらにゼータ反撃・ラムダ・ベアトリクス・デルタの対人デバフ制御）を導入しました。
+  - 対人戦での『出血』共鳴上限（`1.35×`）・『魔力阻害』回復下限（`0.55×`）・アウロラ／エリザベート追尾弾（防具適用・基礎威力 `6.0`/`6.5`・対人倍率 `0.70×`・貫通 `24%`/`26%`・*Crimson Lance Assault* `48 MP`/`52t` CT・対人旋回上限 `0.28`）を調整し、競技PvP向けプリセット `pvp-competitive.toml` を同梱しています。
+- **魔力経済の全面再計算（平均1分・最大3分ペース）＆ 戦闘時自然回復補正 (`combatManaRegenMultiplier = 0.40`)**:
+  - 基礎自然回復（`5.0 MP/s`）・防具リジェネ（`+1.25/+0.65/+0.30`）・武器リジェネ（`+3.5/+2.5/+1.8`）・最大MP（素体 `1,000`＋防具 `+150/+80/+40`＋武器 `+400/+300/+200`・最大 `2,400 MP`）・ランク共鳴（`+50 MP` / `+0.6 MP/s`）・伝導増幅（最大 `+25%`）・シールド効率（`20.0 MP/DMG`・オーバードライブ時 `16.0`）・ガード（`10.0 MP/hit`）を見直し、`maxManaMultiplier` と 6秒間（`120t`）の戦闘時リジェネ倍率（`0.40×`）を導入しました。
+  - 小技の 1 MP 連打を廃止（基礎消費 `10 MP` 以上へ引き上げ）し、七陰・漆黒の剣・黒スライム球・各種レリックの消費MP・CTを最適化しています。
+- **技別個別クールダウン・全員統一3回チャージダッシュ・直接発動キー（6種）**:
+  - 武器全体の固定ロックを廃し、ゼロアロケーションの **技別個別クールダウン（`SkillCooldownTracker`）＋ 8t GCD** とHUDタイマー表示（`SyncSkillCooldownsPayload`）へ刷新。武器・起源固有ダッシュおよび無制限ダッシュを廃止し、地上/空中共通の **統一3回チャージ制シャドウダッシュ（3回分・`60t / 3.0秒` 毎に1回復・`22/C` 上限 `36 MP`・`6t` 連打防止・空中ホバー `7t`・`TACTICAL` 無敵 `5t`＋後隙・HUD `◆◆◆ (3/3)` 表示）** と、**専用影ダッシュ＋技1〜4・奥義の直接発動キー（初期未割当・6種）** を実装しました。
+- **アニメ準拠・剣戟モーション＆3D空間VFX刷新 ＆ ダッシュ時カメラ傾き修正・不具合修正**:
+  - 一人称/三人称アニメーション（`CombatAnimMath` / `ClientCombatAnimCache` / `FirstPersonCombatAnimator` / `ThirdPersonCombatPoseApplier` / `AnimatedCombatPlayerModel`）を全面刷新。手首軸の4拍子剣戟（溜め→斬り抜け→残心→復帰）、クライアント即時予測（`4t` 重複抑止）、スライムガード補間＆反動、全27種武器の **14系統近接コンボ**（デルタ専用 `BEAST_CLAW` 爪連撃、ゼータ/デルタの `8t` 高速連撃、ファントムブレード `ANIM_IAI_FLASH` 含む）＆全固有スキルモーション（七陰・鋼糸・トランプ・バール・カゲマス遺物13系統含む）、Atomic 3形態詠唱姿勢、体勢崩しよろめき（最大 `120t`）、スーツ未変身プレイヤーおよび全26体以上NPCへの全身同期を実装し、ダッシュ時の画面傾きを完全に廃止しました（`enableCombatCameraTilt` 既定 `false`）。
+  - ゼロアロケーション3D空間VFX（`CombatVfxRenderer`：幾何学回路帯付き三日月斬撃リボン・突進円錐・鋼糸格子・パリィ黄金閃光・衝撃波・速度線、`enableCombatVfxTrails = true` で切替可）・刀身発光エッジ（`EminenceItemRenderer`、2D `separate_transforms` / フラット2Dリソースパック使用時のGUI自動バイパス対応）・戦闘連動の加算型コート/裾/九尾/髪揺れインパルス・全10種魔力弾/召喚エンティティレンダラー強化を実装しています。
+  - `NoAI:1b` 展示個体のボスバー自動非表示（`HideBossBar` / `ShowBossBarWhenNoAI` NBT）、シャドウコート腕幅（`4px`）＆起源発光目のZファイティング修正、起源専用武器の初回限定付与（`originStarterWeaponsClaimed` ＋ `originGrimoireAlwaysGrantsStarterKit`）、`/mana origin reset|set|grant_weapons [<targets>]` に対応しています。
+- **外部連携用 Public API（`com.khang.eminenceshadow.api.EminenceShadowApi`）**:
+  - Epic Fight 等の外部戦闘・アニメーションMODや KubeJS サーバー側スクリプトから追加前提MODなしで連携できるよう、`1.20.1` / `1.21.1` 完全共通の公開APIを実装（副作用なしの事前判定 `canCastSkill(...)`、`CastOptions` で選択維持・チャージ技即時解放・本MODアニメパケット抑制を制御できる `castSkill(...)` / `castSelectedSkill(...)`、`triggerDash(...)`、クライアント入力パケットと競合しない外部ガード／ジャストガード窓制御 `setBlocking` / `startBlockingForTicks` / `openJustGuardWindow` / `isBlocking` / `isInJustGuardWindow`）。
+- **設定拡張＆同期（共通59項目・クライアント6項目・サーバー11ルール同期・日英 `1,157` キー一致）**:
+  - `eminence_shadow-common.toml` を59項目、`eminence_shadow-client.toml` を6項目（`enableCombatVfxTrails` 追加）へ拡張し、`SyncServerRulesPayload` による11ルールのログイン／リロード時同期と日英 `1,157` 翻訳キーの完全一致を達成しています。
+
+---
 
 ## [1.1.5] - Combat Overhaul, Responsive UI/HUD, Boss AI Styles & Cross-Edition Parity (Forge 1.20.1 / NeoForge 1.21.1)
 
